@@ -1,5 +1,7 @@
 .dropdown-container {
   position: relative;
+  align-items: flex-start;
+  justify-content: space-around;
 }
 
 .dropdown-menu {
@@ -15,7 +17,11 @@
   flex-direction: column;
 }
 
-.dropdown-menu a {
-  padding: 10px 20px;
-  white-space: nowrap;
+.dropdown-menu {
+  position: absolute;
+  top: 65%;
+  left: 0;
+  z-index: 10;
+  border-radius: 3px;
+  justify-content: space-evenly;
 }

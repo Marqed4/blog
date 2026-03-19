@@ -21,16 +21,27 @@ nav {
   display: flex;
   flex-direction: row;
   align-items: center;
-  margin: 0 auto;
+  margin: auto;
+}
+
+@media (max-width: 768px) {
+  .Navbar-links-container {
+    display: none;
+  }
 }
 
 .nav-logo-contianer img {
   width: 75px;
   height: 70px;
-  border-radius: 50%;
   object-fit: cover;
   border: #f0a500;
   border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  .Navbar-logo-container {
+    display: none;
+  }
 }
 
 .Navbar-links-container a:hover {
@@ -42,6 +53,7 @@ nav {
   height: 20px;
   vertical-align: middle;
   margin-right: 6px;
+
 }
 
 .details-link-icon {
@@ -77,9 +89,14 @@ nav {
   text-decoration: none;
   color: black;
   font-size: 22px;
-  margin: 0 10px;
+  margin: 10px;
   font-family: "Latin";
   text-shadow: 0px 2px 4px rgba(200, 55, 105, 1.4);
+
+  min-height: 0;
+
+  align-items: flex-start;
+  justify-content: space-evenly;
 }
 
 .home-link-icon,
@@ -90,4 +107,53 @@ nav {
   height: 35px;
   vertical-align: middle;
   margin-right: 6px;
+}
+
+@media (max-width: 768px) {
+  .Navbar-links-container a {
+    font-size: 22px;
+    margin: 5px;
+  }
+}
+
+.hamburger {
+  display: none;
+  font-size: 2rem;
+  cursor: pointer;
+  margin-left: auto;
+  width: 70px;
+}
+
+.mobile-menu {
+  position: absolute;
+  top: 60px;
+  right: 0;
+  width: 100px;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  z-index: 100;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.mobile-menu a {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  text-decoration: none;
+  color: black;
+  font-family: "Latin";
+  font-size: 18px;
+  text-shadow: 0px 2px 4px rgba(200, 55, 105, 1.4);
+}
+
+.mobile-menu a:hover {
+  color: #8400ff;
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
 }
