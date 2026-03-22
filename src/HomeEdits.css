@@ -13,7 +13,7 @@
     flex-shrink: 0;
 }
 
-.dropdown-toggle {
+.dropdown-toggle-edits {
     display: flex;
     text-decoration: none;
     color: black;
@@ -26,7 +26,7 @@
     cursor: pointer;
 }
 
-.dropdown-toggle:hover {
+.dropdown-toggle-edits:hover {
     color: #8400ff;
 }
 
@@ -64,7 +64,7 @@
     margin-top: 6px;
 }
 
-.play-button {
+.play-button-edits {
     background: none;
     border: none;
     cursor: pointer;
@@ -75,7 +75,7 @@
     padding: 0;
 }
 
-.play-button:hover {
+.play-button-edits:hover {
     color: #8400ff;
 }
 
@@ -84,7 +84,7 @@
     max-width: 600px;
 }
 
-.video-container {
+.video-container-edits {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -105,7 +105,7 @@
     flex-shrink: 0;
 }
 
-.dropdown-list {
+.dropdown-list-edits {
     position: absolute;
     top: 100%;
     left: 0;
