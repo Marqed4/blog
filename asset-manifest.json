@@ -1,21 +1,27 @@
 {
   "files": {
-    "main.css": "/static/css/main.98d5483f.css",
-    "main.js": "/static/js/main.2c2b9667.js",
-    "static/media/Orange Glob.gif": "/static/media/Orange Glob.a9c5deb75332fb8321d7.gif",
+    "main.css": "/static/css/main.eba35ff7.css",
+    "main.js": "/static/js/main.e858e9d3.js",
+    "static/media/Secular.webm": "/static/media/Secular.a514fa29472df3491d2a.webm",
+    "static/media/Orange Glob.gif": "/static/media/Orange Glob.5b7a08df1dbdce162d76.gif",
+    "static/media/Demands.webm": "/static/media/Demands.48950c6c9ced5f96b887.webm",
+    "static/media/Orange Marble Gradient.gif": "/static/media/Orange Marble Gradient.ce55b1ef20540ab72dbf.gif",
+    "static/media/MDR Labs Grooving.mp4": "/static/media/MDR Labs Grooving.d5f01a0387caadcdf4f8.mp4",
     "static/media/Spell.mp3": "/static/media/Spell.7bc833b9171e6bc39498.mp3",
     "static/media/Gospel.mp3": "/static/media/Gospel.8d14ae8c88bdb104dcc5.mp3",
     "static/media/Leni.mp3": "/static/media/Leni.cb37632fdd903dca91e1.mp3",
     "static/media/OnlinePersona.mp3": "/static/media/OnlinePersona.bc15bbaf551e258353ac.mp3",
-    "static/media/Profile.jpg": "/static/media/Profile.d177f9d60384c107145c.jpg",
+    "static/media/Demands.jpg": "/static/media/Demands.3d9df506974524487b3d.jpg",
+    "static/media/Secular.jpg": "/static/media/Secular.20c8ff688eb14aacbc50.jpg",
+    "static/media/Marqed 250.ico": "/static/media/Marqed 250.fc12f464358e7141b655.ico",
     "static/media/SouthCrew-VGw2e.ttf": "/static/media/SouthCrew-VGw2e.01dce8bdae38c3987920.ttf",
     "static/media/GitHub.png": "/static/media/GitHub.4eff9dca095e47cff9a7.png",
     "index.html": "/index.html",
-    "main.98d5483f.css.map": "/static/css/main.98d5483f.css.map",
-    "main.2c2b9667.js.map": "/static/js/main.2c2b9667.js.map"
+    "main.eba35ff7.css.map": "/static/css/main.eba35ff7.css.map",
+    "main.e858e9d3.js.map": "/static/js/main.e858e9d3.js.map"
   },
   "entrypoints": [
-    "static/css/main.98d5483f.css",
-    "static/js/main.2c2b9667.js"
+    "static/css/main.eba35ff7.css",
+    "static/js/main.e858e9d3.js"
   ]
 }
