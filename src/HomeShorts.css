@@ -1,4 +1,9 @@
-.EditsContainer {
+@font-face {
+  font-family: "Latin";
+  src: url("./Resources/fonts/SouthCrew-VGw2e.ttf") format("truetype");
+}
+
+.ShortsContainer {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
@@ -7,13 +12,13 @@
     padding-left: 20px;
 }
 
-.EditsDropdown {
-    position: relative;
-    width: 200px;
-    flex-shrink: 0;
+.ShortsWindow {
+    flex: 1;
+    max-width: 600px;
 }
 
-.dropdown-toggle {
+
+.dropdown-toggle-shorts {
     display: flex;
     text-decoration: none;
     color: black;
@@ -26,19 +31,8 @@
     cursor: pointer;
 }
 
-.dropdown-toggle:hover {
+.dropdown-toggle-shorts:hover {
     color: #8400ff;
-}
-
-.dropdown-list {
-    position: relative;
-    width: 180px;
-    display: flex;
-    flex-direction: column;
-    padding: 10px;
-    z-index: 100;
-    border-radius: 10px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
 }
 
 .video-player-item {
@@ -52,19 +46,21 @@
     cursor: pointer;
 }
 
-.video-player-item:hover {
+.video-player-item-shorts:hover {
     color: #8400ff;
 }
 
-.video-thumbnail {
-    width: 100%;
-    height: 80px;
+.shorts-thumbnail {
+    width: 80px;
+    height: auto;
+    aspect-ratio: 9 / 16;
     object-fit: cover;
     border-radius: 6px;
     margin-top: 6px;
+    display: block;
 }
 
-.play-button {
+.play-button-shorts {
     background: none;
     border: none;
     cursor: pointer;
@@ -75,16 +71,16 @@
     padding: 0;
 }
 
-.play-button:hover {
+.play-button-shorts:hover {
     color: #8400ff;
 }
 
-.EditsWindow {
+.ShortsWindow {
     flex: 1;
-    max-width: 600px;
+    max-width: 300px;
 }
 
-.video-container {
+.video-container-shorts {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -92,20 +88,20 @@
     z-index: 3;
 }
 
-.EditsWindow video {
+.ShortsWindow video {
     width: 100%;
     height: auto;
     border-radius: 10px;
     border-radius: 0 !important;
 }
 
-.EditsDropdown {
+.ShortsDropdown {
     position: relative;
     width: 200px;
-    flex-shrink: 0;
+    flex-shrink: 1;
 }
 
-.dropdown-list {
+.dropdown-list-shorts {
     position: absolute;
     top: 100%;
     left: 0;
