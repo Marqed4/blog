@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.d943bc2e.css",
-    "main.js": "/static/js/main.8ec70224.js",
+    "main.css": "/static/css/main.8fdf1277.css",
+    "main.js": "/static/js/main.a98a6938.js",
     "static/media/Opal Grain.gif": "/static/media/Opal Grain.aee24e5220806706ad8b.gif",
     "static/media/Orange Glob Marble.gif": "/static/media/Orange Glob Marble.a6abdb0fdedd9b46976a.gif",
     "static/media/Music Off.gif": "/static/media/Music Off.29181053b175715be2a0.gif",
@@ -19,6 +19,7 @@
     "static/media/GitHub Inactive.gif": "/static/media/GitHub Inactive.4e4341157d2428fcd2e9.gif",
     "static/media/Home Inactive.gif": "/static/media/Home Inactive.a97b2094f17c52853608.gif",
     "static/media/Details Active.gif": "/static/media/Details Active.7c76448e4129d15f34f6.gif",
+    "static/media/landing-page.png": "/static/media/landing-page.a900bb87df4fc680e85f.png",
     "static/media/Details Inactive.gif": "/static/media/Details Inactive.9b1d58e04df8b9197752.gif",
     "static/media/Years View.png": "/static/media/Years View.6da8a399201fda2487af.png",
     "static/media/YouTube Inactive.gif": "/static/media/YouTube Inactive.233842c28ee82a6dcfe7.gif",
@@ -26,6 +27,7 @@
     "static/media/YouTube Navbar Active.gif": "/static/media/YouTube Navbar Active.7e883cb6211699efe83b.gif",
     "static/media/Details Navbar Active.gif": "/static/media/Details Navbar Active.322f34d541d27a5717f2.gif",
     "static/media/GitHub Navbar Active.gif": "/static/media/GitHub Navbar Active.083b6cfb3e87b1ef8501.gif",
+    "static/media/Favicon.png": "/static/media/Favicon.954af5d5a7c3e07c8854.png",
     "static/media/Hide Shorts Active.gif": "/static/media/Hide Shorts Active.1beda100b563d0e72e19.gif",
     "static/media/Shorts Navbar Active.gif": "/static/media/Shorts Navbar Active.452da1ec1ecfbecbb188.gif",
     "static/media/YouTube Navbar Inactive.gif": "/static/media/YouTube Navbar Inactive.bb6aa8de617ccdb1e250.gif",
@@ -41,6 +43,7 @@
     "static/media/Editing Software Details Inactive.gif": "/static/media/Editing Software Details Inactive.b0e022715db76989a352.gif",
     "static/media/Hide Content Active.gif": "/static/media/Hide Content Active.c21f994244bf9efac8c9.gif",
     "static/media/Tech Stack.gif": "/static/media/Tech Stack.e6a1b6044ddd86405760.gif",
+    "static/media/Popular Vote.gif": "/static/media/Popular Vote.820f8d68815365a27f74.gif",
     "static/media/Preview Content Inactive.gif": "/static/media/Preview Content Inactive.d16692bf65ace2866865.gif",
     "static/media/Home Navbar Inactive.gif": "/static/media/Home Navbar Inactive.b24dde13f34fa530f1a4.gif",
     "static/media/Architecture Inactive.gif": "/static/media/Architecture Inactive.69b48919b32edc538d51.gif",
@@ -58,14 +61,17 @@
     "static/media/Features Inactive.gif": "/static/media/Features Inactive.7bd304528f3a8ab8848d.gif",
     "static/media/icon.png": "/static/media/icon.fa92551046846438d18d.png",
     "static/media/Made Inactive.gif": "/static/media/Made Inactive.da9e19063538fdb3d0d4.gif",
+    "static/media/participants-view-results-phase.png": "/static/media/participants-view-results-phase.6f377655b37211516a9a.png",
+    "static/media/hosts-view-results-phase.png": "/static/media/hosts-view-results-phase.baa800afbd55dd05a187.png",
     "static/media/Event View.png": "/static/media/Event View.3cb7ff4cbc2588f35179.png",
+    "static/media/open-session.png": "/static/media/open-session.3c2e3e5b63bf6dbc0f5c.png",
     "static/media/SouthCrew-VGw2e.ttf": "/static/media/SouthCrew-VGw2e.01dce8bdae38c3987920.ttf",
     "index.html": "/index.html",
-    "main.d943bc2e.css.map": "/static/css/main.d943bc2e.css.map",
-    "main.8ec70224.js.map": "/static/js/main.8ec70224.js.map"
+    "main.8fdf1277.css.map": "/static/css/main.8fdf1277.css.map",
+    "main.a98a6938.js.map": "/static/js/main.a98a6938.js.map"
   },
   "entrypoints": [
-    "static/css/main.d943bc2e.css",
-    "static/js/main.8ec70224.js"
+    "static/css/main.8fdf1277.css",
+    "static/js/main.a98a6938.js"
   ]
 }
