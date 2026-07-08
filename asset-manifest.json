@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.74097b9d.css",
-    "main.js": "/static/js/main.4ef5a18a.js",
+    "main.css": "/static/css/main.897a04f4.css",
+    "main.js": "/static/js/main.0931bc8f.js",
     "static/media/Orange Glob Marble.gif": "/static/media/Orange Glob Marble.a6abdb0fdedd9b46976a.gif",
     "static/media/Site.gif": "/static/media/Site.c78ea60fb3d2036cf57f.gif",
     "static/media/Music Off.gif": "/static/media/Music Off.29181053b175715be2a0.gif",
@@ -30,6 +30,7 @@
     "static/media/Years View.png": "/static/media/Years View.6da8a399201fda2487af.png",
     "static/media/YouTube Inactive.gif": "/static/media/YouTube Inactive.233842c28ee82a6dcfe7.gif",
     "static/media/Settings View.png": "/static/media/Settings View.fdb0ab1f8dd164afff0b.png",
+    "static/media/IMG_0987.jpg": "/static/media/IMG_0987.7e2e941f4ef305b6e59d.jpg",
     "static/media/YouTube Navbar Active.gif": "/static/media/YouTube Navbar Active.7e883cb6211699efe83b.gif",
     "static/media/Time_Rabbit.png": "/static/media/Time_Rabbit.69d41f424d443038e3f8.png",
     "static/media/Details Navbar Active.gif": "/static/media/Details Navbar Active.322f34d541d27a5717f2.gif",
@@ -54,15 +55,18 @@
     "static/media/Popular Vote.gif": "/static/media/Popular Vote.820f8d68815365a27f74.gif",
     "static/media/Preview Content Inactive.gif": "/static/media/Preview Content Inactive.d16692bf65ace2866865.gif",
     "static/media/Home Navbar Inactive.gif": "/static/media/Home Navbar Inactive.b24dde13f34fa530f1a4.gif",
+    "static/media/IMG_1222.jpg": "/static/media/IMG_1222.3bae278f1dcf26a1b57b.jpg",
     "static/media/Architecture Inactive.gif": "/static/media/Architecture Inactive.69b48919b32edc538d51.gif",
     "static/media/Screenshot_2026-06-21_034200.png": "/static/media/Screenshot_2026-06-21_034200.1d31aa924d0c56a14923.png",
     "static/media/Projects Active.gif": "/static/media/Projects Active.05db97ae2891d0f734fe.gif",
     "static/media/Chat View.png": "/static/media/Chat View.0887dad6ef97961c2cc7.png",
     "static/media/Gallery Active.gif": "/static/media/Gallery Active.bb71585201b1c80b6ca7.gif",
     "static/media/Projects Inactive.gif": "/static/media/Projects Inactive.411278085d5f34e37d79.gif",
+    "static/media/IMG_0510.jpg": "/static/media/IMG_0510.bf14a1e468686b86ef3b.jpg",
     "static/media/Edit Alarm View.png": "/static/media/Edit Alarm View.46190d651fdbd58ee94b.png",
     "static/media/Resume Details Inactive.gif": "/static/media/Resume Details Inactive.1bb417219fea5cade858.gif",
     "static/media/Calisigh.gif": "/static/media/Calisigh.a6876f2c1eab27766097.gif",
+    "static/media/IMG_0528.jpg": "/static/media/IMG_0528.471d0b8d025a3c847e1e.jpg",
     "static/media/Gallery Inactive.gif": "/static/media/Gallery Inactive.95fcd806e7ab1bcf6299.gif",
     "static/media/Education Details Inactive.gif": "/static/media/Education Details Inactive.c00e95698a423ca1dbaf.gif",
     "static/media/Add Alarm View.png": "/static/media/Add Alarm View.f8809ddadfa14faf7650.png",
@@ -71,17 +75,18 @@
     "static/media/Duplicate Date Selection.png": "/static/media/Duplicate Date Selection.14e742e5ef68ac8fdfaa.png",
     "static/media/Contacts Details Inactive.gif": "/static/media/Contacts Details Inactive.45fc53a4389f16851a84.gif",
     "static/media/Features Inactive.gif": "/static/media/Features Inactive.7bd304528f3a8ab8848d.gif",
+    "static/media/IMG_1213.jpg": "/static/media/IMG_1213.ee7a24cbc6105214ca9b.jpg",
     "static/media/view_app.png": "/static/media/view_app.982c2e79a5daec92c81d.png",
     "static/media/footer_infinity.gif": "/static/media/footer_infinity.a6f4bf38a64eff2b545e.gif",
     "static/media/icon.png": "/static/media/icon.fa92551046846438d18d.png",
     "static/media/Event View.png": "/static/media/Event View.3cb7ff4cbc2588f35179.png",
     "static/media/SouthCrew-VGw2e.ttf": "/static/media/SouthCrew-VGw2e.01dce8bdae38c3987920.ttf",
     "index.html": "/index.html",
-    "main.74097b9d.css.map": "/static/css/main.74097b9d.css.map",
-    "main.4ef5a18a.js.map": "/static/js/main.4ef5a18a.js.map"
+    "main.897a04f4.css.map": "/static/css/main.897a04f4.css.map",
+    "main.0931bc8f.js.map": "/static/js/main.0931bc8f.js.map"
   },
   "entrypoints": [
-    "static/css/main.74097b9d.css",
-    "static/js/main.4ef5a18a.js"
+    "static/css/main.897a04f4.css",
+    "static/js/main.0931bc8f.js"
   ]
 }
