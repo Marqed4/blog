@@ -5,6 +5,33 @@
   padding: 60px 20px;
 }
 
+.project-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+}
+
+.external-link-btn,
+.external-repo-btn {
+  position: absolute;
+  right: -8.5px;
+  cursor: pointer;
+  height: 35px;
+  width: auto;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+/* Default Link Position */
+.external-btn-slot-1 {
+  top: 10px;
+}
+
+/* Secondary Link Position */
+.external-btn-slot-2 {
+  top: 35px;
+}
+
 .projects-title {
   margin-bottom: 48px;
   font-size: 2rem;
@@ -33,6 +60,8 @@
   max-width: 300px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
   transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  z-index: 1;
 }
 
 .project-card:hover {
