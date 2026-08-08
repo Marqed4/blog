@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.7d133123.css",
-    "main.js": "/static/js/main.b5f495d1.js",
+    "main.css": "/static/css/main.b3ddc512.css",
+    "main.js": "/static/js/main.da9f0cc2.js",
     "static/media/Orange Glob Marble.gif": "/static/media/Orange Glob Marble.a6abdb0fdedd9b46976a.gif",
     "static/media/Site.gif": "/static/media/Site.c78ea60fb3d2036cf57f.gif",
     "static/media/Music Off.gif": "/static/media/Music Off.29181053b175715be2a0.gif",
@@ -86,11 +86,11 @@
     "static/media/Event View.png": "/static/media/Event View.3cb7ff4cbc2588f35179.png",
     "static/media/SouthCrew-VGw2e.ttf": "/static/media/SouthCrew-VGw2e.01dce8bdae38c3987920.ttf",
     "index.html": "/index.html",
-    "main.7d133123.css.map": "/static/css/main.7d133123.css.map",
-    "main.b5f495d1.js.map": "/static/js/main.b5f495d1.js.map"
+    "main.b3ddc512.css.map": "/static/css/main.b3ddc512.css.map",
+    "main.da9f0cc2.js.map": "/static/js/main.da9f0cc2.js.map"
   },
   "entrypoints": [
-    "static/css/main.7d133123.css",
-    "static/js/main.b5f495d1.js"
+    "static/css/main.b3ddc512.css",
+    "static/js/main.da9f0cc2.js"
   ]
 }
