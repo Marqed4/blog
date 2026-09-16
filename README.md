@@ -3,4 +3,7 @@
 <a href="https://marqed.it/">Live Website</a>
 
 • Programming  
-• Graphic Design
+• Graphic Design  
+
+• Edits  
+• Shorts
