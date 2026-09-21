@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.91e65d60.css",
-    "main.js": "/static/js/main.823d51dd.js",
+    "main.css": "/static/css/main.71f980bf.css",
+    "main.js": "/static/js/main.c6c329d9.js",
     "static/media/Orange Glob Marble.gif": "/static/media/Orange Glob Marble.a6abdb0fdedd9b46976a.gif",
     "static/media/Site.gif": "/static/media/Site.c78ea60fb3d2036cf57f.gif",
     "static/media/Music Off.gif": "/static/media/Music Off.29181053b175715be2a0.gif",
@@ -21,6 +21,7 @@
     "static/media/YouTube Active.gif": "/static/media/YouTube Active.e7542e1bf24637480aab.gif",
     "static/media/Orange Glob Marble Head.gif": "/static/media/Orange Glob Marble Head.d17b65c0a56acc38984c.gif",
     "static/media/Months View.png": "/static/media/Months View.6cf8019c2dc5f66e040e.png",
+    "static/media/IMG_0001.jpg": "/static/media/IMG_0001.b02a49cfc14e0aa0f6ea.jpg",
     "static/media/Spell.mp3": "/static/media/Spell.7bc833b9171e6bc39498.mp3",
     "static/media/Gospel.mp3": "/static/media/Gospel.8d14ae8c88bdb104dcc5.mp3",
     "static/media/Leni.mp3": "/static/media/Leni.cb37632fdd903dca91e1.mp3",
@@ -28,22 +29,28 @@
     "static/media/GitHub Inactive.gif": "/static/media/GitHub Inactive.4e4341157d2428fcd2e9.gif",
     "static/media/Home Inactive.gif": "/static/media/Home Inactive.a97b2094f17c52853608.gif",
     "static/media/Details Active.gif": "/static/media/Details Active.7c76448e4129d15f34f6.gif",
+    "static/media/IMG_0002.jpg": "/static/media/IMG_0002.11d1000fbdb394e8025e.jpg",
     "static/media/Details Inactive.gif": "/static/media/Details Inactive.9b1d58e04df8b9197752.gif",
     "static/media/video_tools.gif": "/static/media/video_tools.7e5de5ffce5fbb00b5b8.gif",
     "static/media/Years View.png": "/static/media/Years View.6da8a399201fda2487af.png",
     "static/media/YouTube Inactive.gif": "/static/media/YouTube Inactive.233842c28ee82a6dcfe7.gif",
+    "static/media/IMG_1844.jpg": "/static/media/IMG_1844.d6acf3b64116d970c207.jpg",
     "static/media/Settings View.png": "/static/media/Settings View.fdb0ab1f8dd164afff0b.png",
     "static/media/diva_icon.gif": "/static/media/diva_icon.82032fd03d76427ab01f.gif",
     "static/media/IMG_0987.jpg": "/static/media/IMG_0987.7e2e941f4ef305b6e59d.jpg",
+    "static/media/CISC-4900_PopularVote_Power_Point.gif": "/static/media/CISC-4900_PopularVote_Power_Point.e07aa7e2292a7d350d18.gif",
+    "static/media/CISC-4900_PopularVote_Time_Log.gif": "/static/media/CISC-4900_PopularVote_Time_Log.e86eef0577894d252981.gif",
     "static/media/YouTube Navbar Active.gif": "/static/media/YouTube Navbar Active.7e883cb6211699efe83b.gif",
     "static/media/Time_Rabbit.png": "/static/media/Time_Rabbit.69d41f424d443038e3f8.png",
     "static/media/Details Navbar Active.gif": "/static/media/Details Navbar Active.322f34d541d27a5717f2.gif",
+    "static/media/CISC-4900_PopularVote.gif": "/static/media/CISC-4900_PopularVote.1afd9d5e688687a97e82.gif",
     "static/media/GitHub Navbar Active.gif": "/static/media/GitHub Navbar Active.083b6cfb3e87b1ef8501.gif",
     "static/media/Favicon.png": "/static/media/Favicon.fe786262cff3816c9137.png",
     "static/media/Hide Shorts Active.gif": "/static/media/Hide Shorts Active.1beda100b563d0e72e19.gif",
     "static/media/Shorts Navbar Active.gif": "/static/media/Shorts Navbar Active.452da1ec1ecfbecbb188.gif",
     "static/media/YouTube Navbar Inactive.gif": "/static/media/YouTube Navbar Inactive.bb6aa8de617ccdb1e250.gif",
     "static/media/Hide Edits Active.gif": "/static/media/Hide Edits Active.941369ca28604fa60205.gif",
+    "static/media/Sudoku.gif": "/static/media/Sudoku.58918034101ea5c2dc79.gif",
     "static/media/Details Navbar Inactive.gif": "/static/media/Details Navbar Inactive.4d2d0c2ab775424cce3a.gif",
     "static/media/Show Shorts Inactive.gif": "/static/media/Show Shorts Inactive.f297cdd858fe0c27a98a.gif",
     "static/media/GitHub Navbar Inactive.gif": "/static/media/GitHub Navbar Inactive.102c2f67a6fe8ea5901a.gif",
@@ -51,7 +58,9 @@
     "static/media/Shorts Navbar Inactive.gif": "/static/media/Shorts Navbar Inactive.2235ceed25564ec83c16.gif",
     "static/media/Show Edits Inactive.gif": "/static/media/Show Edits Inactive.68e44fd9296d2c48fdb0.gif",
     "static/media/IMG_1309.jpg": "/static/media/IMG_1309.09bb628bb4e10ac1628a.jpg",
+    "static/media/IMG_1602.jpg": "/static/media/IMG_1602.7131ba62c6d0abaf5fc8.jpg",
     "static/media/Home Navbar Active.gif": "/static/media/Home Navbar Active.59b8cc3644798da634a0.gif",
+    "static/media/Diva FFMPEG.gif": "/static/media/Diva FFMPEG.8a8ff002c51378e1f8f1.gif",
     "static/media/Screenshot_2026-06-21_092112.png": "/static/media/Screenshot_2026-06-21_092112.b7be353e48800212073e.png",
     "static/media/Edits Navbar Inactive.gif": "/static/media/Edits Navbar Inactive.a1aaaa9f599096cd48fa.gif",
     "static/media/Editing Software Details Inactive.gif": "/static/media/Editing Software Details Inactive.b0e022715db76989a352.gif",
@@ -89,11 +98,11 @@
     "static/media/Event View.png": "/static/media/Event View.3cb7ff4cbc2588f35179.png",
     "static/media/SouthCrew-VGw2e.ttf": "/static/media/SouthCrew-VGw2e.01dce8bdae38c3987920.ttf",
     "index.html": "/index.html",
-    "main.91e65d60.css.map": "/static/css/main.91e65d60.css.map",
-    "main.823d51dd.js.map": "/static/js/main.823d51dd.js.map"
+    "main.71f980bf.css.map": "/static/css/main.71f980bf.css.map",
+    "main.c6c329d9.js.map": "/static/js/main.c6c329d9.js.map"
   },
   "entrypoints": [
-    "static/css/main.91e65d60.css",
-    "static/js/main.823d51dd.js"
+    "static/css/main.71f980bf.css",
+    "static/js/main.c6c329d9.js"
   ]
 }
