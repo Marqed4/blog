@@ -20,13 +20,52 @@ const SEMESTER_END = "2026-12-21";
 // 5. Only log days that have actually happened - don't log ahead of today.
 const entries = [
   {
+    date: "2026-10-08",
+    duration: 2.5,
+    category: "Design",
+    description: "Moved the project to a fresh Supabase database (v4900) and wrote its PostgreSQL schema script. Changed curators to jsonb and turned on row level security so the browser's anon key can only read a few public session columns and its own user rows. Documented it in a schema doc, put the Supabase schema screenshot into the README, design document and the PowerPoint's schema slide. In progress, transfering example sessions.",
+    challenges: "Both .env files still point at the old database, swap the keys, run the check script, and fix any policy that blocks sign-in or session history.",
+    reflection: "The old schema gave the anon key full access to every table, and that key ships in the frontend. Locking it down before the encrypted sessions go live was worth the extra time.",
+  },
+  {
+    date: "2026-10-07",
+    duration: 3.5,
+    category: "Coding",
+    description: "Wrote the client-side crypto module (ECDH key exchange, HKDF key wrapping, AES-GCM). Limited the server's room-key relay to the sender's own session and committed the Docker setup. Then wired the crypto into Home, Host and Participant: an encrypted checkbox on session creation, host key distribution, participant encrypt on submit, and host decrypt for the feed. The relay now also forwards the host's public key so joiners can unwrap the room key.",
+    challenges: "The host role is client-supplied, so any client can join as host and delete a session; added a P0 card. The wiring builds but I haven't run the live socket flow yet. Encrypted sessions can't cluster until client-side clustering (E2E-4) exists, and a refresh loses the room key (E2E-6).",
+    reflection: "Writing the known limits into the module header made the remaining E2E cards concrete.",
+  },
+  {
+    date: "2026-10-07",
+    duration: 0.5,
+    category: "Documentation",
+    description: "Added a Running with Docker section to the README and shortened the 10-02 entry.",
+    challenges: "Docker isn't installed locally, so the documented steps are untested.",
+    reflection: "Two or three sentences per field is enough for a log entry.",
+  },
+  {
+    date: "2026-10-06",
+    duration: 1,
+    category: "Coding",
+    description: "Containerized the app with a multi-stage Dockerfile (Node builds the Vite frontend, Python 3.12 runs gunicorn with one eventlet worker), a docker-compose.yml, and a .dockerignore. Chose Docker over Kubernetes, Rust and Snowflake.",
+    challenges: "Docker isn't installed here, so the build is untested. Compose maps port 6967 to 2167 because the CORS allowlist only permits localhost:6967, and the backend must stay at one worker since session state is in memory.",
+    reflection: "Kubernetes and Snowflake add overhead for a single Flask service on Supabase, and Rust adds nothing over WebCrypto.",
+  },
+  {
+    date: "2026-10-06",
+    duration: 1,
+    category: "Testing & Debugging",
+    description: "Audited the codebase against the kanban board and moved six unstarted cards from In progress back to Ready.",
+    challenges: "The backend only relays key-exchange events and stores ciphertext; the frontend has no crypto yet. Issue #1 (backend decrypts by key) contradicts the E2E design and should be rewritten.",
+    reflection: "The board overstated progress. Checking the code before trusting card status keeps it honest.",
+  },
+  {
     date: "2026-10-02",
     duration: 5.5,
     category: "Documentation",
-    description: "Populated and organized the project's GitHub kanban board using the GitHub CLI: added 85 cards from the requirements reference (Done, In progress, Backlog), then audited the codebase for half-built features and added 10 Ready cards (E2E frontend crypto, encrypted-column migration, host check on the cluster route, rate-limit gaps, upvote enforcement," + 
-    "FD1 release phase, deploy docs, backend tests). Set Priority (P0-P2) and Size (XS-XL) on all ~95 cards and wrote a legend into the board's README.",
-    challenges: "Draft cards can't hold GitHub labels, so Priority/Size fields were used instead. The audit found the repo has no tests, the cluster route has no host check, and render.yaml points at the wrong frontend folder. Next: build frontend crypto.js and close the P0 security cards.",
-    reflection: "Auditing the code against the requirements doc showed several features marked done (rate limiting, upvotes, FD1) are only partly implemented, so the board is more honest now than the doc. Priority and Size values are my own estimates and need revisiting as work lands.",
+    description: "Built out the GitHub kanban board with the GitHub CLI. Added 85 cards from the requirements doc, audited the code for half-built features, and added 10 Ready cards for the gaps. Set Priority (P0-P2) and Size (XS-XL) on every card and wrote a legend in the board README.",
+    challenges: "Draft cards can't hold labels, so I used Priority and Size fields. The audit found no tests, no host check on the cluster route, and a wrong frontend folder in render.yaml. Next: frontend crypto and the P0 security cards.",
+    reflection: "Several features marked done in the requirements doc (rate limiting, upvotes, FD1) are only partly built, so the board is now more accurate than the doc. Priority and Size are my own estimates.",
   },
   {
     "date": "2026-09-25",
