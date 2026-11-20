@@ -1,14 +1,13 @@
+// Gallery page (route /Gallery): a grid of pet photos, each with a caption.
 import { useEffect } from "react";
 import Navbar from "../layout/navbar.js";
 import Footer from "../layout/footer.jsx"
 import Reveal from "../layout/reveal.js"
 import "./gallery.css";
 
-import GalleryInactive from "../../resources/art/pages/gallery/gallery-inactive.gif"
-import GalleryActive from "../../resources/art/pages/gallery/gallery-active.gif"
-
 import { PetGallery }  from "../../resources/art/pages/gallery/index.js";
 
+// One entry per photo: id (also used as a CSS class for sizing), image, and caption
 const PetsArray = [
     { id: "IMG_0510", image: PetGallery.IMG_0510, description: "Why is Maggie such a sassy gal!?"}, 
     { id: "IMG_0528", image: PetGallery.IMG_0528, description: "Like... two peas in a pod.\nMaggie & Lisa!"},
@@ -26,6 +25,7 @@ const PetsArray = [
 
 // Each photo will contain it's own data (picture and description).
 const Gallery = () => {
+      // Sets the browser tab title when the page loads
       useEffect(() => {
         document.title = "Marqed's Gallery";
       }, []);
@@ -33,10 +33,9 @@ const Gallery = () => {
         <>
             <Navbar />
             <div className="gallery-page">
-                <img src={GalleryInactive}
-                className="gallery-header"
-                alt="Gallery"
-                />
+                <h1 className="workspace-page-title gallery-page-title">
+                    <span className="workspace-page-title-text">Gallery</span>
+                </h1>
                 <div className="gallery-grid">
                     {/* Reveal sits outside the card because .gallery-card has its own hover transform. */}
                     {PetsArray.map((media, index) => (
@@ -63,4 +62,3 @@ const Gallery = () => {
 };
 
 export default Gallery;
-export { GalleryInactive, GalleryActive };

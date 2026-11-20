@@ -1,8 +1,9 @@
+// PopularVote project page: alternating GIF + bullet-list rows, then Overview / Features / Architecture cards.
 import { useEffect } from "react";
 import Navbar from "../layout/navbar.js";
+import Footer from "../layout/footer.jsx";
 import "./popular-vote.css";
 
-import PopularVoteName   from "../../resources/art/projects/popularvote/popular-vote.gif";
 import MainPagePreview   from "../../resources/art/projects/popularvote/main-page-theme-preview.gif";
 import LandingView       from "../../resources/art/projects/popularvote/landing-page.gif";
 import OpenSessionView   from "../../resources/art/projects/popularvote/open-session.gif";
@@ -11,10 +12,8 @@ import ParticipantsView  from "../../resources/art/projects/popularvote/particip
 import ParticipantScroll from "../../resources/art/projects/popularvote/participant-scroll-down.gif";
 import HostsEndSession   from "../../resources/art/projects/popularvote/hosts-end-session-and-summary-pdf-download.gif";
 
-import Overview     from "../../resources/art/background-project/gradients/overview-inactive.gif";
-import Features     from "../../resources/art/background-project/gradients/features-inactive.gif";
-import Architecture from "../../resources/art/background-project/gradients/architecture-inactive.gif";
 
+// Data for the GIF rows. flip: true swaps image and text sides so rows alternate left/right.
 const sections = [
   {
     gif: MainPagePreview,
@@ -110,26 +109,25 @@ const sections = [
   },
 ];
 
+// Mostly static content, so no state needed
 const PopularVote = () => {
+  // Sets the browser tab title once when the page loads ([] = run once)
   useEffect(() => {
     document.title = "PopularVote";
   }, []);
 
+  // Layout: navbar + title, GIF rows (from sections), then Overview / Features / Architecture cards
   return (
     <div className="popular-vote-container">
       <Navbar />
 
-      <h1>
+      <h1 className="workspace-page-title">
         <a
           href="https://github.com/Marqed4/PopularVote"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img
-            src={PopularVoteName}
-            className="popularvote-calendar-name"
-            alt="𝑃𝑜𝑝𝑢𝑙𝑎𝑟𝑉𝑜𝑡𝑒"
-          />
+          <span className="workspace-page-title-text">PopularVote</span>
         </a>
       </h1>
 
@@ -150,6 +148,7 @@ const PopularVote = () => {
               <p className="popular-vote-view-label">{label}</p>
               <ul className="popular-vote-view-list">
                 {items.map((item, i) => {
+                  // Splits "Term - explanation" so the term can be bolded; rest is rejoined in case the text has more " - " in it
                   const [bold, ...rest] = item.split(" - ");
                   return (
                     <li key={i}>
@@ -170,9 +169,7 @@ const PopularVote = () => {
 
       <div className="popular-vote-content">
         <div className="popular-vote-layout-overview">
-          <h2 className="popular-vote-overview-header">
-            <img src={Overview} className="overview-header" alt="Overview" />
-          </h2>
+          <h2 className="section-heading">Overview</h2>
           <p className="overview-body">
             <strong>PopularVote</strong> is a live anonymous Q&amp;A tool built with{" "}
             <strong>React</strong> and <strong>Vite</strong> on the frontend, backed by a{" "}
@@ -185,9 +182,7 @@ const PopularVote = () => {
         </div>
 
         <div className="popular-vote-layout-features">
-          <h2 className="popular-vote-features-header">
-            <img src={Features} className="features-header" alt="Features" />
-          </h2>
+          <h2 className="section-heading">Features</h2>
           <p className="features-body">
             • <strong>Anonymous submissions</strong> - participants ask freely with no names or judgment<br /><br />
             • <strong>AI-powered clustering</strong> - Gemini groups similar questions into themes automatically<br /><br />
@@ -199,9 +194,7 @@ const PopularVote = () => {
         </div>
 
         <div className="popular-vote-layout-architecture">
-          <h2 className="popular-vote-architecture-header">
-            <img src={Architecture} className="architecture-header" alt="Architecture" />
-          </h2>
+          <h2 className="section-heading">Architecture</h2>
           <p className="architecture-body">
             React + Vite (UI)<br />
             ↓<br /><br />
@@ -214,6 +207,7 @@ const PopularVote = () => {
           </p>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

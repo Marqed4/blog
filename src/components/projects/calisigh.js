@@ -1,19 +1,17 @@
+// Calisigh project page: title link, app control docs, annotated screenshots, then Overview/Features/Architecture boxes.
 import { useEffect } from "react";
 import Navbar from "../layout/navbar.js"
+import Footer from "../layout/footer.jsx";
 
-import CalisighName from "../../resources/art/projects/calisigh/calisigh.gif"
-import Overview from "../../resources/art/background-project/gradients/overview-inactive.gif"
-import Features from "../../resources/art/background-project/gradients/features-inactive.gif"
-import Architecture from "../../resources/art/background-project/gradients/architecture-inactive.gif"
 import MonthsView from "../../resources/art/projects/calisigh/months-view.png"
 import YearsView from "../../resources/art/projects/calisigh/years-view.png"
 import ChatView from "../../resources/art/projects/calisigh/chat-view.png"
-import SettingsView from "../../resources/art/projects/calisigh/settings-view.png"
 import AddAlarmView from "../../resources/art/projects/calisigh/add-alarm-view.png"
 import EditAlarmView from "../../resources/art/projects/calisigh/edit-alarm-view.png"
 import EditDuplicateAlarmView from "../../resources/art/projects/calisigh/duplicate-date-selection.png"
 import EventView from "../../resources/art/projects/calisigh/event-view.png"
 
+// One entry per screenshot block: image(s), alt text, heading, tag prefix, bullet text. flip=true puts the image on the right.
 const sections = [
   {
     img: MonthsView,
@@ -110,21 +108,23 @@ const sections = [
 
 const Calisigh = () => {
 
+  // Runs once on mount to set the browser tab title
   useEffect(() => {
     document.title = "Calisigh";
   }, []);
 
+  // Page layout, top to bottom: title, app controls, screenshot sections, then Overview/Features/Architecture boxes
   return (
     <div className="custom-calendar-container">
       <Navbar/>
 
-      <h1>
+      <h1 className="workspace-page-title">
         <a
           href="https://github.com/Marqed4/Calisigh"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img src={CalisighName} className="custom-calendar-name" alt="CalisighName" />
+          <span className="workspace-page-title-text">Calisigh</span>
         </a>
       </h1>
 
@@ -161,6 +161,7 @@ const Calisigh = () => {
               <p className="months-view-docs-label">{label}</p>
               <ul className="months-view-list">
                 {items.map((item, i) => {
+                  // Items written like "mv.1.1 * text" bring their own tag, the rest get auto-numbered (tag.1, tag.2, ...)
                   const hasCustomTag = item.match(/^[a-z]+[\d.]*\s*\*/);
                   if (hasCustomTag) {
                     const [customTag, ...rest] = item.split(" * ");
@@ -187,9 +188,7 @@ const Calisigh = () => {
       <div className="custom-calendar-content">
 
         <div className="custom-calendar-layout-overview">
-          <h2 className="custom-calendar-overview-header">
-            <img src={Overview} className="overview-header" alt="Overview" />
-          </h2>
+          <h2 className="section-heading">Overview</h2>
           <p className="overview-body">
             <strong>Calisigh</strong> is a feature-rich desktop application built with <strong>Tauri</strong>,
             combining a <strong>React</strong> frontend with a
@@ -203,9 +202,7 @@ const Calisigh = () => {
         </div>
 
         <div className="custom-calendar-layout-features">
-          <h2 className="custom-calendar-features-header">
-            <img src={Features} className="features-header" alt="Features" />
-          </h2>
+          <h2 className="section-heading">Features</h2>
           <p className="features-body">
             • Switch between <strong>Months</strong> and <strong>Years</strong> views with a single tap on the header<br/><br/>
             • Add, view, duplicate, and remove <strong>events</strong> with titles, times, and multi-event scrolling per day cell<br/><br/>
@@ -216,9 +213,7 @@ const Calisigh = () => {
         </div>
 
         <div className="custom-calendar-layout-architecture">
-          <h2 className="custom-calendar-architecture-header">
-            <img src={Architecture} className="architecture-header" alt="Architecture" />
-          </h2>
+          <h2 className="section-heading">Architecture</h2>
           <p className="architecture-body">
             React (UI)<br/>
             ↓<br/><br/>
@@ -230,6 +225,7 @@ const Calisigh = () => {
           </p>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };
