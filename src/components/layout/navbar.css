@@ -1,9 +1,3 @@
-/* Custom "Latin" font loaded from resources/fonts */
-@font-face {
-  font-family: "Latin";
-  src: url("../../resources/fonts/southcrew-vgw2e.ttf") format("truetype");
-}
-
 /* Remove the browser's default page margin */
 html,
 body {
@@ -144,7 +138,6 @@ body {
     backdrop-filter: blur(14px);
   }
 
-  .ae-site .ae-button.ae-mobile-menu-link,
   .ae-mobile-menu .ae-button {
     justify-content: flex-start;
     width: 100%;

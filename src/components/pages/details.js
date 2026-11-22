@@ -1,20 +1,24 @@
 // About/Details page (route /Details): contact buttons, resume links, education, tech stack, editing software and interests.
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Navbar from "../layout/navbar.js"
 import Footer from "../layout/footer.jsx"
 
-// Copies text to the clipboard, then tells the user with an alert
-function copy(text) {
-  navigator.clipboard.writeText(text).then(() => {
-  alert("Copied: " + text);
-  });
-}
-
 // The two emails the copy buttons use
 let profEmail   = "zacherywfrancis@gmail.com"
-let freelEemail = "marqers7@gmail.com";
+let freelanceEmail = "marqers7@gmail.com";
 
 const Details = () => {
+
+  // Which email was just copied, so its button can say "Copied!" for a moment
+  const [copied, setCopied] = useState("");
+
+  // Copies text to the clipboard, then shows "Copied!" on that button for 2 seconds
+  const copy = (text) => {
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(text);
+      setTimeout(() => setCopied(""), 2000);
+    });
+  };
 
   // Sets the browser tab title when the page loads ([] = run once)
   useEffect(() => {
@@ -39,8 +43,8 @@ const Details = () => {
             <div className="details-layout-emails">
               <h2 className="details-emails-header">Contacts</h2>
               <p className="contacts-body">
-                <button onClick={() => copy(profEmail)} className="ae-button ae-button--small">Copy professional email</button><br/>
-                <button onClick={() => copy(freelEemail)} className="ae-button ae-button--small">Copy freelance email</button><br/>
+                <button onClick={() => copy(profEmail)} className="ae-button ae-button--small">{copied === profEmail ? "Copied!" : "Copy professional email"}</button><br/>
+                <button onClick={() => copy(freelanceEmail)} className="ae-button ae-button--small">{copied === freelanceEmail ? "Copied!" : "Copy freelance email"}</button><br/>
                 <a className="ae-button ae-button--small" href="https://www.linkedin.com/in/zachery-francis/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
               </p>
             </div>
@@ -55,7 +59,7 @@ const Details = () => {
                   View resume
                 </a>
                 <br/>
-                <a className="ae-button ae-button--small" href={`${process.env.PUBLIC_URL}/documents/zacheryfrancis-resume-10-4-2026.pdf`} download>
+                <a className="ae-button ae-button--small" href={`${process.env.PUBLIC_URL}/documents/zacheryfrancis-resume-11-20-2026.pdf`} download>
                   Download resume
                 </a>
               </p>
@@ -67,10 +71,10 @@ const Details = () => {
               <h2 className="details-education-header">Education</h2>
               <p className="education-body">
                 Brooklyn College<br/>
-                • M.S. in Computer Science, Concentration: Information Systems<br/><br/>
+                • B.S. in Information Systems, Minor: Computer Science (Expected Dec 2026)<br/>
+                • B.S. in Business Management (Expected Dec 2026)<br/><br/>
                 Brooklyn College<br/>
-                • B.S. in Information Systems, Minor: Computer Science<br/>
-                • B.S. in Business Management<br/><br/>
+                • M.S. in Computer Science, Concentration: Information Systems (Expected Dec 2028)<br/><br/>
                 Kingsborough Community College<br/>
                 • A.A. in Liberal Arts
               </p>
@@ -81,7 +85,7 @@ const Details = () => {
               <p className="coding-lang-framworks-body">
                 <span className="skill-line">• Java / Oracle JDK 23/25</span><br/>
                 <span className="skill-line">• Python / Python 3.13 <span className="studying-tag">Studying</span></span><br/>
-                <span className="skill-line">• React / React 11.9 (HTML, JS, CSS) <span className="studying-tag">Studying</span></span><br/>
+                <span className="skill-line">• React / React 19 (HTML, JS, CSS) <span className="studying-tag">Studying</span></span><br/>
                 <span className="skill-line">• Rust <span className="studying-tag">Studying</span></span><br/>
                 <span className="skill-line">• SQL / PostgreSQL <span className="studying-tag">Studying</span></span><br/>
               </p>
