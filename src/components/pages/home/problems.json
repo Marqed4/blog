@@ -234,8 +234,8 @@
    "String",
    "String Matching",
    "Z Algorithm",
-   "Knuth–Morris–Pratt Algorithm",
-   "Boyer–Moore String-Search Algorithm"
+   "Knuth-Morris-Pratt Algorithm",
+   "Boyer-Moore String-Search Algorithm"
   ],
   "solutions": [
    {
@@ -1000,7 +1000,7 @@
    "Divide and Conquer",
    "Sorting",
    "Counting",
-   "Boyer–Moore Majority Vote Algorithm"
+   "Boyer-Moore Majority Vote Algorithm"
   ],
   "solutions": [
    {

@@ -1,6 +1,6 @@
 // Home page: an After Effects style workspace with tabs (Home, Render Queue, LeetCode),
 // floating project tiles, a theme color picker, and a contact form.
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { motion, useSpring } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { subscribeNow } from "../../layout/nowplaying.js";
@@ -8,7 +8,6 @@ import { ProjectsArray } from "../projects.js";
 import LeetCodeDex from "./leetcode.js";
 import { applyTheme, loadTheme, resetTheme, saveTheme } from "../../../theme.js";
 
-import HomeBanner from "../../../resources/art/background-project/gradients/orange-glob-marble.gif";
 import Navbar from "../../layout/navbar.js";
 import Footer from "../../layout/footer.jsx";
 
@@ -26,11 +25,45 @@ const Effects = [
   "Add Grain",
 ];
 
+// Toolbar tools; each one switches the page cursor to the matching CSS cursor ("auto" = normal)
+const CursorTools = [
+  { icon: "↖", label: "Selection (normal cursor)", cursor: "auto" },
+  { icon: "✋", label: "Hand cursor", cursor: "grab" },
+  { icon: "⌕", label: "Zoom cursor", cursor: "zoom-in" },
+  { icon: "♢", label: "Crosshair cursor", cursor: "crosshair" },
+  { icon: "▣", label: "Cell cursor", cursor: "cell" },
+];
+
+const CURSOR_STORAGE_KEY = "home-cursor-tool";
+
+// Touch screens have no cursor, so the tools are shown but disabled there
+const canChangeCursor = () => window.matchMedia("(hover: hover)").matches;
+
+// Saved cursor from the last reload, or the normal cursor if none/invalid
+const loadCursorTool = () => {
+  try {
+    const saved = sessionStorage.getItem(CURSOR_STORAGE_KEY);
+    return CursorTools.some((tool) => tool.cursor === saved) ? saved : "auto";
+  } catch {
+    return "auto";
+  }
+};
+
+// Saves the cursor, or clears it when called with null. Storage can be blocked, so failures are ignored.
+const saveCursorTool = (cursor) => {
+  try {
+    if (cursor) sessionStorage.setItem(CURSOR_STORAGE_KEY, cursor);
+    else sessionStorage.removeItem(CURSOR_STORAGE_KEY);
+  } catch {
+    // Choice just won't persist
+  }
+};
+
 // One floating tile that drifts toward/away from the mouse. Internal pages use `to` (router Link), the contact tile uses `href`.
 const FloatingRectangle = ({ className, to, href, label }) => {
   const rectangleRef = useRef(null);
-  // Springs make the tile ease to its target instead of snapping
-  const springConfig = { stiffness: 150, damping: 18, mass: 0.6 };
+  // Springs make the tile ease to its target instead of snapping. A lower stiffness and a higher damping make it settle slower, with less bounce.
+  const springConfig = { stiffness: 110, damping: 24, mass: 0.6 };
   const x = useSpring(0, springConfig);
   const y = useSpring(0, springConfig);
   const rotateX = useSpring(0, springConfig);
@@ -69,12 +102,13 @@ const FloatingRectangle = ({ className, to, href, label }) => {
       const directionX = offsetX / (distance || 1);
       const directionY = offsetY / (distance || 1);
 
-      // Push away from the cursor, tilt in 3D and grow slightly, all scaled by how close the cursor is
-      x.set(directionX * 30 * proximity);
-      y.set(directionY * 30 * proximity);
-      rotateX.set(-directionY * 18 * proximity);
-      rotateY.set(directionX * 18 * proximity);
-      scale.set(1 + 0.06 * proximity);
+      // Push away from the cursor, tilt in 3D and grow slightly, all scaled by how close the cursor is.
+      // These amounts are half of the original ones (30px push, 18 degree tilt, 6% growth) to keep the movement gentle.
+      x.set(directionX * 15 * proximity);
+      y.set(directionY * 15 * proximity);
+      rotateX.set(-directionY * 9 * proximity);
+      rotateY.set(directionX * 9 * proximity);
+      scale.set(1 + 0.03 * proximity);
     };
 
     window.addEventListener("mousemove", handleMouseMove);
@@ -105,6 +139,14 @@ const FloatingRectangle = ({ className, to, href, label }) => {
 const Home = () => {
   // Which tab is open: composition (Home), renderQueue or leetCode
   const [activePanel, setActivePanel] = useState("composition");
+  // Cursor chosen from the toolbar; "auto" is the normal cursor
+  const [cursorTool, setCursorTool] = useState(loadCursorTool);
+  const cursorToolsEnabled = canChangeCursor();
+  // Keep the choice across reloads; leaving the home page clears it so the normal cursor is restored
+  useEffect(() => {
+    saveCursorTool(cursorTool);
+  }, [cursorTool]);
+  useEffect(() => () => saveCursorTool(null), []);
   // The tape's "View in editor" button sends the visitor here with the tab to open
   const route = useLocation();
   // The song the tape is playing, shown as an audio clip in the timeline
@@ -116,8 +158,10 @@ const Home = () => {
       window.scrollTo({ top: 0 });
     }
   }, [route.state]);
-  // True briefly after submit so the paper plane animation plays
+  // True while the message is being sent, which disables the button and shows "Sending…"
   const [isSending, setIsSending] = useState(false);
+  // Result of the last send, which is "" before any send, then "sent" or "error". The note under the form shows it.
+  const [sendResult, setSendResult] = useState("");
   // Current Stroke/Fill colors, starting from what was saved in localStorage
   const [theme, setTheme] = useState(loadTheme);
 
@@ -137,40 +181,53 @@ const Home = () => {
     document.title = "Marqed's Homepage";
   }, []);
 
-  // No backend: build a mailto: link from the form so it opens the visitor's email app
-  const handleContactSubmit = (event) => {
-    // Stop the normal page-reloading form submit
+  // The site is static and has no server, so the form sends the message to Web3Forms, which emails it to me.
+  // The access key below is meant to be public. It only allows sending mail to my address, and the Web3Forms dashboard limits it to marqed.it.
+  const handleContactSubmit = async (event) => {
+    // Stops the browser from reloading the page when the form is submitted
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const name = formData.get("name");
-    const email = formData.get("email");
-    const message = formData.get("message");
-    // encodeURIComponent so spaces/newlines are safe in the URL
-    const subject = encodeURIComponent(`Website message from ${name}`);
-    const body = encodeURIComponent(`${message}\n\nFrom: ${name}\nEmail: ${email}`);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    // The botcheck field is hidden, so a visitor never fills it in. If it has text, a bot sent the form, so we skip sending and act as if it worked.
+    if (formData.get("botcheck")) {
+      form.reset();
+      setSendResult("sent");
+      return;
+    }
+    // Extra fields that Web3Forms needs, or uses to label the email I receive
+    formData.append("access_key", "1b3eb193-5219-4dbf-b735-f6c66468da41");
+    formData.append("subject", `Website message from ${formData.get("name")}`);
+    formData.append("from_name", "marqed.it contact form");
 
+    setSendResult("");
     setIsSending(true);
-    window.location.href = `mailto:zacherywfrancis@gmail.com?subject=${subject}&body=${body}`;
-    // Turn the sending animation off after 1.6s
-    window.setTimeout(() => setIsSending(false), 1600);
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: formData,
+      });
+      const result = await response.json();
+      // Web3Forms reports success in the response body, so both the HTTP status and result.success are checked
+      if (response.ok && result.success) {
+        form.reset();
+        setSendResult("sent");
+      } else {
+        setSendResult("error");
+      }
+    } catch {
+      // The request failed before getting an answer, for example because the visitor is offline
+      setSendResult("error");
+    }
+    setIsSending(false);
   };
 
   // Layout: navbar, then the workspace window (titlebar, tab buttons, left panel | stage | right panel,
   // timeline), then the contact form. The stage shows Home, LeetCode or the Render Queue depending on activePanel.
   return (
     <>
-      <div className="home-container">
+      <div className="home-container" data-cursor={cursorTool}>
         <Navbar />
-        <img src={HomeBanner} alt="" className="home-banner-bg" />
-        <div className="home-banner-mirror-top" aria-hidden="true">
-          <img src={HomeBanner} alt="" />
-        </div>
-        <div className="home-banner-mirror-right" aria-hidden="true">
-          <img src={HomeBanner} alt="" />
-        </div>
-        <div className="home-banner-mirror-corner" aria-hidden="true">
-          <img src={HomeBanner} alt="" />
-        </div>
 
         <main className="ae-workspace-shell">
           <div className="ae-window-titlebar">
@@ -185,15 +242,26 @@ const Home = () => {
           <div className="ae-workspace-menubar" aria-hidden="true">
             File&nbsp;&nbsp; Edit&nbsp;&nbsp; Composition&nbsp;&nbsp; Layer&nbsp;&nbsp; Effect&nbsp;&nbsp; Animation&nbsp;&nbsp; View&nbsp;&nbsp; Window&nbsp;&nbsp; Help
           </div>
-          <div className="ae-workspace-tools" aria-hidden="true">
-            <span className="ae-tool-active">↖</span>
-            <span>✋</span>
-            <span>⌕</span>
-            <span className="ae-tool-separator" />
-            <span>♢</span>
-            <span>▣</span>
+          <div className="ae-workspace-tools" role="toolbar" aria-label="Cursor tools">
+            {CursorTools.map((tool, index) => (
+              <Fragment key={tool.cursor}>
+                {/* Separator between the navigation tools and the shape tools */}
+                {index === 3 && <span className="ae-tool-separator" aria-hidden="true" />}
+                <button
+                  type="button"
+                  className={cursorTool === tool.cursor ? "ae-tool-active" : ""}
+                  aria-label={tool.label}
+                  aria-pressed={cursorTool === tool.cursor}
+                  title={cursorToolsEnabled ? tool.label : "Cursor tools need a mouse"}
+                  disabled={!cursorToolsEnabled}
+                  onClick={() => setCursorTool(tool.cursor)}
+                >
+                  {tool.icon}
+                </button>
+              </Fragment>
+            ))}
             <span className="ae-tool-spacer" />
-            <span>16:9&nbsp; · &nbsp;100%</span>
+            <span>16:9&nbsp; | &nbsp;100%</span>
           </div>
           <div className="ae-panel-tabs" role="tablist" aria-label="Workspace panels">
             <span>PROJECT</span>
@@ -398,7 +466,7 @@ const Home = () => {
           <section className="ae-timeline" aria-label="Decorative composition timeline">
             <div className="ae-timeline-heading">
               <strong>Timeline</strong>
-              <span>HOME_COMP&nbsp; · &nbsp;00:00:12:18</span>
+              <span>HOME_COMP&nbsp; | &nbsp;00:00:12:18</span>
             </div>
             <div className="ae-timeline-ruler" aria-hidden="true">
               <span>0s</span><span>3s</span><span>6s</span><span>9s</span><span>12s</span>
@@ -421,7 +489,7 @@ const Home = () => {
             </div>
           </section>
         </main>
-        <section className={`ae-contact-section${isSending ? " is-sending" : ""}`} id="contact" aria-labelledby="contact-title">
+        <section className="ae-contact-section" id="contact" aria-labelledby="contact-title">
           <div className="ae-contact-cloud" aria-hidden="true">
             <span />
             <span />
@@ -430,7 +498,7 @@ const Home = () => {
           <div className="ae-contact-copy">
             <p className="home-card-label">Output / Get in touch</p>
             <h2 id="contact-title">Let’s make something.</h2>
-            <p>Send a note and it’ll open in your email app, ready to fly.</p>
+            <p>Send a note and it’ll land straight in my inbox.</p>
             <a href="mailto:zacherywfrancis@gmail.com">zacherywfrancis@gmail.com</a>
           </div>
           <form className="ae-contact-form" onSubmit={handleContactSubmit}>
@@ -446,15 +514,22 @@ const Home = () => {
               Message
               <textarea name="message" rows="3" required />
             </label>
+            {/* Spam trap that people and screen readers never see. Bots tend to fill in every field, and handleContactSubmit rejects any message where this one has text. */}
+            <input type="text" name="botcheck" tabIndex="-1" autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
             <button type="submit" className="ae-send-button" disabled={isSending}>
               <span>{isSending ? "Sending…" : "Send message"}</span>
-              <svg className="ae-paper-plane" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M22 2 11 13" />
-                <path d="m22 2-7 20-4-9-9-4Z" />
-              </svg>
             </button>
             <p className="ae-contact-note" aria-live="polite">
-              {isSending ? "Your email app is opening…" : "Your message stays in your email app until you send it."}
+              {/* The note shows one of four messages, depending on whether a send is running and how the last one ended */}
+              {isSending && "Sending your message…"}
+              {!isSending && sendResult === "sent" && "Sent. Thanks, I'll get back to you soon."}
+              {!isSending && sendResult === "error" && (
+                <>
+                  Could not send that. Try again, or email{" "}
+                  <a href="mailto:zacherywfrancis@gmail.com">zacherywfrancis@gmail.com</a> directly.
+                </>
+              )}
+              {!isSending && !sendResult && "Your message is emailed straight to me."}
             </p>
           </form>
         </section>
