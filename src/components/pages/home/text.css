@@ -185,14 +185,6 @@ body.has-home-video .home-intro-card { opacity: 0; }
 }
 
 /* Old banner images: hidden, markup still renders them */
-.home-banner-bg,
-.home-banner-mirror-top,
-.home-banner-mirror-right,
-.home-banner-mirror-corner,
-.home-banner-container {
-  display: none;
-}
-
 /* Workspace window: the After Effects style frame around the whole home page */
 .ae-workspace-shell {
   position: relative;
@@ -668,20 +660,6 @@ body.has-home-video .home-intro-card { opacity: 0; }
 .home-card strong {
   color: #fff;
   font-weight: 700;
-}
-
-/* Row of link buttons that wraps */
-.home-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 13px;
-}
-
-.portfolio-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
 
 /* Render Queue tab: list of projects */
