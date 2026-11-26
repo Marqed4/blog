@@ -24,7 +24,8 @@ const Tape = () => {
   const saved = useRef(read()).current;
   // The list is shuffled on every visit (tracks.js), so a saved position would point at a different song
   const [index, setIndex] = useState(0);
-  const [volume, setVolume] = useState(saved.volume ?? 70);
+  // First visit starts quiet (25 out of 100). After that the visitor's own volume is remembered.
+  const [volume, setVolume] = useState(saved.volume ?? 25);
   // idle (never pressed), loading, playing, paused or error
   const [status, setStatus] = useState("idle");
   const [info, setInfo] = useState({});
@@ -96,8 +97,9 @@ const Tape = () => {
     if (status === "playing" || status === "paused") setBadge({ n: Date.now(), pause: status === "playing" });
     press();
   };
-  // Shuffle: picks a random track other than the current one and starts it right away (the click must start
-  // the player, or the browser blocks autoplay). Meanwhile the label flips through random titles, slowing down.
+  // Shuffle is the only way to change song. It picks a random track other than the current one and starts it
+  // right away (the click must start the player, or the browser blocks autoplay). Meanwhile the label rolls
+  // through random titles, slowing down, and the last one is the real pick.
   const [spin, setSpin] = useState(null);
   const spinTimer = useRef(0);
   const randomOther = (not) => {
@@ -114,22 +116,25 @@ const Tape = () => {
     start(pick);
     clearTimeout(spinTimer.current);
     let step = 0;
+    let last = -1;
     const flip = () => {
       if (step >= 12) { setSpin(null); return; }
-      const n = step === 11 ? pick : Math.floor(Math.random() * list.length);
-      setSpin(list[n].title || `Track ${n + 1}`);
-      spinTimer.current = setTimeout(flip, 60 + step * 18);
+      let n = step === 11 ? pick : Math.floor(Math.random() * list.length);
+      if (n === last && step !== 11) n = (n + 1) % list.length; // never show the same title twice in a row
+      last = n;
+      setSpin({ n: step, text: list[n].title || `Track ${n + 1}` });
+      // Each flip waits a little longer than the one before, so the roll slows to a stop
+      spinTimer.current = setTimeout(flip, 45 + step * step * 2.4);
       step += 1;
     };
     flip();
   };
   useEffect(() => () => clearTimeout(spinTimer.current), []);
-  const go = (step) => start((index + step + list.length) % list.length);
 
   // A track that fails is skipped after 3 seconds, unless every track has failed in a row
   useEffect(() => {
     if (status !== "error" || ++errors.current >= list.length) return undefined;
-    const t = setTimeout(() => start((index + 1) % list.length), 3000);
+    const t = setTimeout(() => start(randomOther(index)), 3000);
     return () => clearTimeout(t);
   }, [status]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -273,16 +278,14 @@ const Tape = () => {
   const shown = expanded || status === "error";
   const isVideo = status !== "idle" && providerOf(list[index].url) === "youtube";
   const over = isVideo && !slot;
-  const label = spin ? spin : status === "error" ? "Can't play this. Skipping" : status === "loading" ? "Loading"
+  const label = spin ? spin.text : status === "error" ? "Can't play this. Skipping" : status === "loading" ? "Loading"
     : status === "idle" ? VIBES : look === "idle" ? "" : info.title || "";
 
-  // Escape closes the controls and puts focus back on the toggle. Arrows on the toggle change track.
+  // Escape closes the controls and puts focus back on the toggle
   const keys = (e) => {
     if (e.key === "Escape" && shown) { setExpanded(false); setListOpen(false); toggleBtn.current.focus(); }
-    if (e.target === toggleBtn.current && e.key === "ArrowRight") go(1);
-    if (e.target === toggleBtn.current && e.key === "ArrowLeft") go(-1);
   };
-  const classes = ["ae-site ae-tape", `is-${look}`, isVideo && "is-video", over && "is-over", slot && "is-home-slot", playing && "is-playing", away && "is-away"];
+  const classes = ["ae-site ae-tape", `is-${look}`, spin && "is-shuffling", isVideo && "is-video", over && "is-over", slot && "is-home-slot", playing && "is-playing", away && "is-away"];
 
   // Layout, top to bottom: YouTube card, SoundCloud player (hidden), screen reader line, controls
   // panel (only when expanded), then the cassette: the drawing with the real controls over it.
@@ -295,8 +298,7 @@ const Tape = () => {
       {over && playing && hover && <span className="ae-tape-hint"><span>move your mouse</span></span>}
       {shown && (
         <Panel list={list} index={index} info={info} listOpen={listOpen} error={status === "error"} playing={playing} volume={volume}
-          on={{ prev: () => go(-1), next: () => go(1), pick: (i) => { start(i); setListOpen(false); },
-            list: () => setListOpen(!listOpen), shuffle,
+          on={{ list: () => setListOpen(!listOpen), shuffle,
             editor: isVideo && !slot ? () => navigate("/", { state: { tab: "composition" } }) : null, play: press, volume: setVolume }} />
       )}
       <div className="ae-tape-frame" onClick={bodyClick}
@@ -314,7 +316,7 @@ const Tape = () => {
             <i /><i />
           </span>
         )}
-        <span className="ae-tape-title"><span className={status === "idle" && !spin ? "ae-tape-vibes" : spin ? "ae-tape-spin" : undefined}>{label}</span></span>
+        <span className="ae-tape-title"><span key={spin ? spin.n : label} className={status === "idle" && !spin ? "ae-tape-vibes" : spin ? "ae-tape-spin" : label ? "ae-tape-land" : undefined}>{label}</span></span>
         <button type="button" className="ae-tape-toggle" ref={toggleBtn} aria-expanded={shown} aria-label="Music tape controls"
           onClick={() => setExpanded(!shown)} />
         <input type="range" className="ae-tape-knob" min="0" max="100" value={volume} aria-label="Volume"
