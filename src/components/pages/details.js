@@ -27,7 +27,7 @@ const Details = () => {
 
   // Hyperlink the email/mailto:
 
-  // Layout: left column (contacts, resume), middle column (tech stack, education, editing software),
+  // Layout: left column (contacts, resume), middle column (education, tech stack, editing software),
   // then interests.
   return (
     <>
@@ -67,17 +67,6 @@ const Details = () => {
           </div>
 
           <div className="education-and-skills">
-            <div className="details-layout-coding-lang-framework">
-              <h2 className="details-skills-lang-framework">Tech Stack</h2>
-              <p className="coding-lang-framworks-body">
-                <span className="skill-line">• Java / Oracle JDK 23/25</span><br/>
-                <span className="skill-line">• Python / Python 3.13 <span className="studying-tag">Studying</span></span><br/>
-                <span className="skill-line">• React / React 19 (HTML, JS, CSS) <span className="studying-tag">Studying</span></span><br/>
-                <span className="skill-line">• Rust <span className="studying-tag">Studying</span></span><br/>
-                <span className="skill-line">• SQL / PostgreSQL <span className="studying-tag">Studying</span></span><br/>
-              </p>
-            </div>
-
             <div className="details-layout-edu">
               <h2 className="details-education-header">Education</h2>
               <p className="education-body">
@@ -88,6 +77,17 @@ const Details = () => {
                 • M.S. in Computer Science, Concentration: Information Systems (Expected Dec 2028)<br/><br/>
                 Kingsborough Community College<br/>
                 • A.A. in Liberal Arts
+              </p>
+            </div>
+
+            <div className="details-layout-coding-lang-framework">
+              <h2 className="details-skills-lang-framework">Tech Stack</h2>
+              <p className="coding-lang-framworks-body">
+                <span className="skill-line">• Java / Oracle JDK 23/25</span><br/>
+                <span className="skill-line">• Python / Python 3.13 <span className="studying-tag">Studying</span></span><br/>
+                <span className="skill-line">• React / React 19 (HTML, JS, CSS) <span className="studying-tag">Studying</span></span><br/>
+                <span className="skill-line">• Rust <span className="studying-tag">Studying</span></span><br/>
+                <span className="skill-line">• SQL / PostgreSQL <span className="studying-tag">Studying</span></span><br/>
               </p>
             </div>
 

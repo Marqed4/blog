@@ -4,9 +4,9 @@ import Navbar from "../layout/navbar.js";
 import Footer from "../layout/footer.jsx";
 import "./overview.css";
 
-import LandingView from "../../resources/art/projects/popularvote/landing.jpg";
-import HostDashboard from "../../resources/art/projects/popularvote/host-dashboard.jpg";
-import HostGuidedFlow from "../../resources/art/projects/popularvote/host-guided-flow.gif";
+import MainPagePreview from "../../resources/art/projects/popularvote/main-page-theme-preview.gif";
+import OpenSessionView from "../../resources/art/projects/popularvote/open-session.gif";
+import HostsScrollDown from "../../resources/art/projects/popularvote/hosts-scroll-down.gif";
 
 
 // Deliverables list: term is bolded, desc is the explanation after the dash
@@ -103,16 +103,16 @@ const CISC4900PopularVote = () => {
         </a>
       </h1>
 
-      <p className="cisc4900-description">CISC 4900 Capstone Project, Brooklyn College</p>
+      <p className="cisc4900-description">CISC 4900 Capstone Project · Brooklyn College</p>
       <p className="cisc4900-description">
         A live, room-based Q&amp;A tool built and documented as a semester-long capstone:
         REST API, WebSocket layer, and AI clustering, backed by Postgres.
       </p>
 
       <div className="cisc4900-screens">
-        <img src={LandingView} className="cisc4900-screenshot" alt="Landing page" />
-        <img src={HostDashboard} className="cisc4900-screenshot" alt="Host dashboard" />
-        <img src={HostGuidedFlow} className="cisc4900-screenshot" alt="Host guided flow" />
+        <img src={MainPagePreview} className="cisc4900-screenshot" alt="Homepage - Day & Night Mode" />
+        <img src={OpenSessionView} className="cisc4900-screenshot" alt="Open Session - Host View" />
+        <img src={HostsScrollDown} className="cisc4900-screenshot" alt="Host Full View" />
       </div>
 
       <div className="cisc4900-content">

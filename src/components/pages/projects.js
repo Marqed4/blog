@@ -12,9 +12,6 @@ import PopularVoteLogo from "../../resources/art/projects/popularvote/favicon.pn
 import SudokuLogo from "../../resources/art/projects/sudoku/favicon.png"
 import TimeRabbitLogo from "../../resources/art/projects/time-rabbit/time-rabbit.png"
 
-// Favicon from public/, same file manifest.json uses, so PUBLIC_URL keeps the path right
-const ThisWebsiteLogo = `${process.env.PUBLIC_URL}/marqed-250.ico`;
-
 // Currently mentioned project list. 
 // Exported so the Home page can reuse the same list. `featured` gets the big card; `link` (live site) is optional.
 export const ProjectsArray = [
@@ -70,16 +67,6 @@ export const ProjectsArray = [
     repository: "https://github.com/Marqed4/TimeRabbit",
     title: "TimeRabbit",
     description: "A simple stopwatch app\n",
-  },
-  // This Website
-  {
-    id: 7,
-    logo: ThisWebsiteLogo,
-    link: "https://marqed.it",
-    repository: "https://github.com/Marqed4/blog",
-    title: "This Website",
-    description: "The site you are on right now\n" +
-    "A React portfolio with a parallax background, a sound engine, and a working music tape",
   },
 ];
 

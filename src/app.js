@@ -53,10 +53,6 @@ import PopularVote from "./components/projects/popular-vote.js";
 import './components/projects/time-rabbit.css';
 import TimeRabbit from "./components/projects/time-rabbit.js";
 
-// <---- This Website Proj Page ---->
-import './components/projects/website.css';
-import ThisWebsite from "./components/projects/website.js";
-
 // <---- PopularVote Time Log Page (url-only, no nav link) ---->
 import './components/capstone/timelog.css';
 import PopularVoteTimeLog from "./components/capstone/timelog.js";
@@ -173,7 +169,6 @@ const App = () => {
           <Route path="/CISC-4900-PopularVote-TimeLog" element={<PopularVoteTimeLog/>} />
           <Route path="/CISC-4900-PopularVote-PowerPointPresentation" element={<CISC4900PowerPoint/>} />
           <Route path="/CISC-4900-PopularVote" element={<CISC4900PopularVote/>} />
-          <Route path="/ThisWebsite" element={<ThisWebsite/>} />
           <Route path="*" element={<NotFound/>} />
         </Routes>
       </motion.div>

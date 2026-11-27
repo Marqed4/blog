@@ -107,7 +107,7 @@ const LeetCodeDex = () => {
               <strong>Competition-dex</strong>
               <span className="ae-book-cover-count">
                 {problems
-                  ? `${chapters.length} ${chapters.length === 1 ? "chapter" : "chapters"}, ${total} ${total === 1 ? "problem" : "problems"}`
+                  ? `${chapters.length} ${chapters.length === 1 ? "chapter" : "chapters"} · ${total} ${total === 1 ? "problem" : "problems"}`
                   : "Loading the pages"}
               </span>
               <span className="ae-book-cover-open">Open the book ↗</span>
@@ -170,7 +170,7 @@ const LeetCodeDex = () => {
                                 <span className="ae-leetcode-number">#{problem.number}</span>
                                 <span className="ae-book-entry-title">
                                   <strong>{problem.title}</strong>
-                                  <span className="ae-leetcode-lang">{problem.solutions.map((item) => item.language).join(", ")}</span>
+                                  <span className="ae-leetcode-lang">{problem.solutions.map((item) => item.language).join(" · ")}</span>
                                 </span>
                                 <span
                                   className={`ae-leetcode-badge ae-leetcode-badge--${(problem.difficulty || "").toLowerCase()}`}

@@ -106,11 +106,7 @@ const Tape = () => {
     return i >= not ? i + 1 : i;
   };
   const shuffle = () => {
-    // On the first press in December, or on October 10, the track flagged for that day plays instead of a random one
-    const today = new Date();
-    const flag = today.getMonth() === 11 ? "firstInDecember" : today.getMonth() === 9 && today.getDate() === 10 ? "firstOnOctober10" : "";
-    const special = status === "idle" ? list.findIndex((track) => flag && track[flag]) : -1;
-    const pick = special !== -1 ? special : randomOther(index);
+    const pick = randomOther(index);
     start(pick);
     clearTimeout(spinTimer.current);
     let step = 0;
