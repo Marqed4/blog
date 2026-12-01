@@ -4,20 +4,20 @@ import Navbar from "../layout/navbar.js";
 import Footer from "../layout/footer.jsx";
 import "./popular-vote.css";
 
-import MainPagePreview   from "../../resources/art/projects/popularvote/main-page-theme-preview.gif";
-import LandingView       from "../../resources/art/projects/popularvote/landing-page.gif";
-import OpenSessionView   from "../../resources/art/projects/popularvote/open-session.gif";
-import HostsScrollDown   from "../../resources/art/projects/popularvote/hosts-scroll-down.gif";
-import ParticipantsView  from "../../resources/art/projects/popularvote/participants-view.gif";
-import ParticipantScroll from "../../resources/art/projects/popularvote/participant-scroll-down.gif";
-import HostsEndSession   from "../../resources/art/projects/popularvote/hosts-end-session-and-summary-pdf-download.gif";
+import LandingView      from "../../resources/art/projects/popularvote/landing.jpg";
+import CreateSession    from "../../resources/art/projects/popularvote/host-create-session.gif";
+import HostDashboard    from "../../resources/art/projects/popularvote/host-dashboard.jpg";
+import HostGuidedFlow   from "../../resources/art/projects/popularvote/host-guided-flow.gif";
+import ParticipantJoin  from "../../resources/art/projects/popularvote/participant-join-session.gif";
+import ParticipantSubmit from "../../resources/art/projects/popularvote/participant-submit.jpg";
+import SessionSummary   from "../../resources/art/projects/popularvote/session-summary.jpg";
 
 
 // Data for the GIF rows. flip: true swaps image and text sides so rows alternate left/right.
 const sections = [
   {
-    gif: MainPagePreview,
-    alt: "Homepage - Day & Night Mode",
+    gif: LandingView,
+    alt: "Landing page",
     label: "Homepage",
     tag: "hp",
     items: [
@@ -27,7 +27,7 @@ const sections = [
     ],
   },
   {
-    gif: LandingView,
+    gif: CreateSession,
     alt: "Landing Page",
     label: "Start a Session or Jump Into One",
     tag: "lp",
@@ -40,7 +40,7 @@ const sections = [
     ],
   },
   {
-    gif: OpenSessionView,
+    gif: HostDashboard,
     alt: "Open Session - Host View",
     label: "Watch the Room Fill Up, in Real Time",
     tag: "os",
@@ -54,7 +54,7 @@ const sections = [
     ],
   },
   {
-    gif: HostsScrollDown,
+    gif: HostGuidedFlow,
     alt: "Host Full View",
     label: "The Host's Full View",
     tag: "hf",
@@ -70,7 +70,7 @@ const sections = [
     ],
   },
   {
-    gif: ParticipantsView,
+    gif: ParticipantJoin,
     alt: "Participants View",
     label: "What Participants See",
     tag: "pv",
@@ -84,7 +84,7 @@ const sections = [
     ],
   },
   {
-    gif: ParticipantScroll,
+    gif: ParticipantSubmit,
     alt: "Participant Full Scroll",
     label: "The Participant's Full View",
     tag: "ps",
@@ -97,7 +97,7 @@ const sections = [
     ],
   },
   {
-    gif: HostsEndSession,
+    gif: SessionSummary,
     alt: "End Session & PDF Export",
     label: "Close Out & Take the Results With You",
     tag: "es",
