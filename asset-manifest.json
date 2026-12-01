@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.a5737a89.css",
-    "main.js": "/static/js/main.83f0c4a5.js",
+    "main.css": "/static/css/main.280b42ce.css",
+    "main.js": "/static/js/main.ee42feb4.js",
     "static/js/461.6d3f5071.chunk.js": "/static/js/461.6d3f5071.chunk.js",
     "static/media/orange-glob-marble.gif": "/static/media/orange-glob-marble.a6abdb0fdedd9b46976a.gif",
     "static/media/site.gif": "/static/media/site.c78ea60fb3d2036cf57f.gif",
@@ -44,11 +44,11 @@
     "static/media/tick-2.wav": "/static/media/tick-2.424b65e9b097134a760a.wav",
     "static/media/tick-1.wav": "/static/media/tick-1.71d3359d0b1d46f070b2.wav",
     "index.html": "/index.html",
-    "main.a5737a89.css.map": "/static/css/main.a5737a89.css.map",
-    "main.83f0c4a5.js.map": "/static/js/main.83f0c4a5.js.map"
+    "main.280b42ce.css.map": "/static/css/main.280b42ce.css.map",
+    "main.ee42feb4.js.map": "/static/js/main.ee42feb4.js.map"
   },
   "entrypoints": [
-    "static/css/main.a5737a89.css",
-    "static/js/main.83f0c4a5.js"
+    "static/css/main.280b42ce.css",
+    "static/js/main.ee42feb4.js"
   ]
 }
