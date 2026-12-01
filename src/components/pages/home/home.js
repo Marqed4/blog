@@ -1,6 +1,6 @@
 // Home page: an After Effects style workspace with tabs (Home, Render Queue, LeetCode),
 // floating project tiles, a theme color picker, and a contact form.
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { motion, useSpring } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { subscribeNow } from "../../layout/nowplaying.js";
@@ -25,6 +25,40 @@ const Effects = [
   "Mocha AE",
   "Add Grain",
 ];
+
+// Toolbar tools; each one switches the page cursor to the matching CSS cursor ("auto" = normal)
+const CursorTools = [
+  { icon: "↖", label: "Selection (normal cursor)", cursor: "auto" },
+  { icon: "✋", label: "Hand cursor", cursor: "grab" },
+  { icon: "⌕", label: "Zoom cursor", cursor: "zoom-in" },
+  { icon: "♢", label: "Crosshair cursor", cursor: "crosshair" },
+  { icon: "▣", label: "Cell cursor", cursor: "cell" },
+];
+
+const CURSOR_STORAGE_KEY = "home-cursor-tool";
+
+// Touch screens have no cursor, so the tools are shown but disabled there
+const canChangeCursor = () => window.matchMedia("(hover: hover)").matches;
+
+// Saved cursor from the last reload, or the normal cursor if none/invalid
+const loadCursorTool = () => {
+  try {
+    const saved = sessionStorage.getItem(CURSOR_STORAGE_KEY);
+    return CursorTools.some((tool) => tool.cursor === saved) ? saved : "auto";
+  } catch {
+    return "auto";
+  }
+};
+
+// Saves the cursor, or clears it when called with null. Storage can be blocked, so failures are ignored.
+const saveCursorTool = (cursor) => {
+  try {
+    if (cursor) sessionStorage.setItem(CURSOR_STORAGE_KEY, cursor);
+    else sessionStorage.removeItem(CURSOR_STORAGE_KEY);
+  } catch {
+    // Choice just won't persist
+  }
+};
 
 // One floating tile that drifts toward/away from the mouse. Internal pages use `to` (router Link), the contact tile uses `href`.
 const FloatingRectangle = ({ className, to, href, label }) => {
@@ -105,6 +139,14 @@ const FloatingRectangle = ({ className, to, href, label }) => {
 const Home = () => {
   // Which tab is open: composition (Home), renderQueue or leetCode
   const [activePanel, setActivePanel] = useState("composition");
+  // Cursor chosen from the toolbar; "auto" is the normal cursor
+  const [cursorTool, setCursorTool] = useState(loadCursorTool);
+  const cursorToolsEnabled = canChangeCursor();
+  // Keep the choice across reloads; leaving the home page clears it so the normal cursor is restored
+  useEffect(() => {
+    saveCursorTool(cursorTool);
+  }, [cursorTool]);
+  useEffect(() => () => saveCursorTool(null), []);
   // The tape's "View in editor" button sends the visitor here with the tab to open
   const route = useLocation();
   // The song the tape is playing, shown as an audio clip in the timeline
@@ -159,7 +201,7 @@ const Home = () => {
   // timeline), then the contact form. The stage shows Home, LeetCode or the Render Queue depending on activePanel.
   return (
     <>
-      <div className="home-container">
+      <div className="home-container" data-cursor={cursorTool}>
         <Navbar />
         <img src={HomeBanner} alt="" className="home-banner-bg" />
         <div className="home-banner-mirror-top" aria-hidden="true">
@@ -185,13 +227,24 @@ const Home = () => {
           <div className="ae-workspace-menubar" aria-hidden="true">
             File&nbsp;&nbsp; Edit&nbsp;&nbsp; Composition&nbsp;&nbsp; Layer&nbsp;&nbsp; Effect&nbsp;&nbsp; Animation&nbsp;&nbsp; View&nbsp;&nbsp; Window&nbsp;&nbsp; Help
           </div>
-          <div className="ae-workspace-tools" aria-hidden="true">
-            <span className="ae-tool-active">↖</span>
-            <span>✋</span>
-            <span>⌕</span>
-            <span className="ae-tool-separator" />
-            <span>♢</span>
-            <span>▣</span>
+          <div className="ae-workspace-tools" role="toolbar" aria-label="Cursor tools">
+            {CursorTools.map((tool, index) => (
+              <Fragment key={tool.cursor}>
+                {/* Separator between the navigation tools and the shape tools */}
+                {index === 3 && <span className="ae-tool-separator" aria-hidden="true" />}
+                <button
+                  type="button"
+                  className={cursorTool === tool.cursor ? "ae-tool-active" : ""}
+                  aria-label={tool.label}
+                  aria-pressed={cursorTool === tool.cursor}
+                  title={cursorToolsEnabled ? tool.label : "Cursor tools need a mouse"}
+                  disabled={!cursorToolsEnabled}
+                  onClick={() => setCursorTool(tool.cursor)}
+                >
+                  {tool.icon}
+                </button>
+              </Fragment>
+            ))}
             <span className="ae-tool-spacer" />
             <span>16:9&nbsp; · &nbsp;100%</span>
           </div>
