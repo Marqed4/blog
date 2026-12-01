@@ -159,7 +159,7 @@ const Home = () => {
       window.scrollTo({ top: 0 });
     }
   }, [route.state]);
-  // True briefly after submit so the paper plane animation plays
+  // True while the message is being sent, which disables the button and shows "Sending…"
   const [isSending, setIsSending] = useState(false);
   // Result of the last send, which is "" before any send, then "sent" or "error". The note under the form shows it.
   const [sendResult, setSendResult] = useState("");
@@ -202,8 +202,6 @@ const Home = () => {
 
     setSendResult("");
     setIsSending(true);
-    // The paper plane animation runs for at least 1.6 seconds, even when the request finishes sooner
-    const minimumWait = new Promise((resolve) => window.setTimeout(resolve, 1600));
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -211,7 +209,6 @@ const Home = () => {
         body: formData,
       });
       const result = await response.json();
-      await minimumWait;
       // Web3Forms reports success in the response body, so both the HTTP status and result.success are checked
       if (response.ok && result.success) {
         form.reset();
@@ -221,7 +218,6 @@ const Home = () => {
       }
     } catch {
       // The request failed before getting an answer, for example because the visitor is offline
-      await minimumWait;
       setSendResult("error");
     }
     setIsSending(false);
@@ -504,7 +500,7 @@ const Home = () => {
             </div>
           </section>
         </main>
-        <section className={`ae-contact-section${isSending ? " is-sending" : ""}`} id="contact" aria-labelledby="contact-title">
+        <section className="ae-contact-section" id="contact" aria-labelledby="contact-title">
           <div className="ae-contact-cloud" aria-hidden="true">
             <span />
             <span />
@@ -533,10 +529,6 @@ const Home = () => {
             <input type="text" name="botcheck" tabIndex="-1" autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
             <button type="submit" className="ae-send-button" disabled={isSending}>
               <span>{isSending ? "Sending…" : "Send message"}</span>
-              <svg className="ae-paper-plane" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M22 2 11 13" />
-                <path d="m22 2-7 20-4-9-9-4Z" />
-              </svg>
             </button>
             <p className="ae-contact-note" aria-live="polite">
               {/* The note shows one of four messages, depending on whether a send is running and how the last one ended */}

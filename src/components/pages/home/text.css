@@ -913,7 +913,7 @@ body.has-home-video .home-intro-card { opacity: 0; }
   resize: vertical;
 }
 
-/* Send button; the paper plane flies off while .is-sending is set */
+/* Send button */
 .ae-send-button {
   display: inline-flex;
   align-items: center;
@@ -942,11 +942,6 @@ body.has-home-video .home-intro-card { opacity: 0; }
   transform: translateY(1px) scale(0.98);
 }
 
-.ae-send-button:hover:not(:disabled) .ae-paper-plane {
-  fill: rgba(18, 14, 26, 0.18);
-  stroke: var(--on-fruit);
-}
-
 .ae-send-button:focus-visible {
   outline: 2px solid hsl(calc(254.1 + var(--a-shift)) calc(100.0% * var(--a-sat)) 84.1%);
   outline-offset: 3px;
@@ -954,17 +949,6 @@ body.has-home-video .home-intro-card { opacity: 0; }
 
 .ae-send-button:disabled {
   cursor: wait;
-}
-
-.ae-paper-plane {
-  width: 19px;
-  height: 19px;
-  overflow: visible;
-  fill: rgba(255, 255, 255, 0.18);
-  stroke: hsl(calc(258.5 + var(--a-shift)) calc(100.0% * var(--a-sat)) 97.5%);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.5;
 }
 
 .ae-contact-note {
@@ -1018,26 +1002,10 @@ body.has-home-video .home-intro-card { opacity: 0; }
   animation-delay: -4s;
 }
 
-.ae-contact-section.is-sending .ae-contact-cloud {
-  opacity: 0.9;
-  filter: blur(18px);
-}
-
-.ae-contact-section.is-sending .ae-paper-plane {
-  animation: ae-paper-plane-flight 900ms cubic-bezier(0.2, 0.7, 0.25, 1) forwards;
-}
-
 /* Glow blobs drift back and forth */
 @keyframes ae-cloud-drift {
   from { transform: translate3d(-4px, 1px, 0) scale(0.98); }
   to { transform: translate3d(5px, -3px, 0) scale(1.03); }
-}
-
-/* Plane slides up-right, shrinks and fades out */
-@keyframes ae-paper-plane-flight {
-  0% { transform: translate(0, 0) rotate(0) scale(1); opacity: 1; }
-  55% { opacity: 1; }
-  100% { transform: translate(112px, -112px) rotate(22deg) scale(0.55); opacity: 0; }
 }
 
 /* Decorative timeline: ruler + colored clips */
@@ -1254,8 +1222,7 @@ body.has-home-video .home-intro-card { opacity: 0; }
     animation: none;
   }
 
-  .ae-contact-cloud span,
-  .ae-contact-section.is-sending .ae-paper-plane {
+  .ae-contact-cloud span {
     animation: none;
   }
 
