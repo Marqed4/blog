@@ -63,8 +63,8 @@ const saveCursorTool = (cursor) => {
 // One floating tile that drifts toward/away from the mouse. Internal pages use `to` (router Link), the contact tile uses `href`.
 const FloatingRectangle = ({ className, to, href, label }) => {
   const rectangleRef = useRef(null);
-  // Springs make the tile ease to its target instead of snapping
-  const springConfig = { stiffness: 150, damping: 18, mass: 0.6 };
+  // Springs make the tile ease to its target instead of snapping. A lower stiffness and a higher damping make it settle slower, with less bounce.
+  const springConfig = { stiffness: 110, damping: 24, mass: 0.6 };
   const x = useSpring(0, springConfig);
   const y = useSpring(0, springConfig);
   const rotateX = useSpring(0, springConfig);
@@ -103,12 +103,13 @@ const FloatingRectangle = ({ className, to, href, label }) => {
       const directionX = offsetX / (distance || 1);
       const directionY = offsetY / (distance || 1);
 
-      // Push away from the cursor, tilt in 3D and grow slightly, all scaled by how close the cursor is
-      x.set(directionX * 30 * proximity);
-      y.set(directionY * 30 * proximity);
-      rotateX.set(-directionY * 18 * proximity);
-      rotateY.set(directionX * 18 * proximity);
-      scale.set(1 + 0.06 * proximity);
+      // Push away from the cursor, tilt in 3D and grow slightly, all scaled by how close the cursor is.
+      // These amounts are half of the original ones (30px push, 18 degree tilt, 6% growth) to keep the movement gentle.
+      x.set(directionX * 15 * proximity);
+      y.set(directionY * 15 * proximity);
+      rotateX.set(-directionY * 9 * proximity);
+      rotateY.set(directionX * 9 * proximity);
+      scale.set(1 + 0.03 * proximity);
     };
 
     window.addEventListener("mousemove", handleMouseMove);
