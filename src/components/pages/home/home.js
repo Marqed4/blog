@@ -161,6 +161,8 @@ const Home = () => {
   }, [route.state]);
   // True briefly after submit so the paper plane animation plays
   const [isSending, setIsSending] = useState(false);
+  // Result of the last send, which is "" before any send, then "sent" or "error". The note under the form shows it.
+  const [sendResult, setSendResult] = useState("");
   // Current Stroke/Fill colors, starting from what was saved in localStorage
   const [theme, setTheme] = useState(loadTheme);
 
@@ -180,22 +182,49 @@ const Home = () => {
     document.title = "Marqed's Homepage";
   }, []);
 
-  // No backend: build a mailto: link from the form so it opens the visitor's email app
-  const handleContactSubmit = (event) => {
-    // Stop the normal page-reloading form submit
+  // The site is static and has no server, so the form sends the message to Web3Forms, which emails it to me.
+  // The access key below is meant to be public. It only allows sending mail to my address, and the Web3Forms dashboard limits it to marqed.it.
+  const handleContactSubmit = async (event) => {
+    // Stops the browser from reloading the page when the form is submitted
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const name = formData.get("name");
-    const email = formData.get("email");
-    const message = formData.get("message");
-    // encodeURIComponent so spaces/newlines are safe in the URL
-    const subject = encodeURIComponent(`Website message from ${name}`);
-    const body = encodeURIComponent(`${message}\n\nFrom: ${name}\nEmail: ${email}`);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    // The botcheck field is hidden, so a visitor never fills it in. If it has text, a bot sent the form, so we skip sending and act as if it worked.
+    if (formData.get("botcheck")) {
+      form.reset();
+      setSendResult("sent");
+      return;
+    }
+    // Extra fields that Web3Forms needs, or uses to label the email I receive
+    formData.append("access_key", "1b3eb193-5219-4dbf-b735-f6c66468da41");
+    formData.append("subject", `Website message from ${formData.get("name")}`);
+    formData.append("from_name", "marqed.it contact form");
 
+    setSendResult("");
     setIsSending(true);
-    window.location.href = `mailto:zacherywfrancis@gmail.com?subject=${subject}&body=${body}`;
-    // Turn the sending animation off after 1.6s
-    window.setTimeout(() => setIsSending(false), 1600);
+    // The paper plane animation runs for at least 1.6 seconds, even when the request finishes sooner
+    const minimumWait = new Promise((resolve) => window.setTimeout(resolve, 1600));
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: formData,
+      });
+      const result = await response.json();
+      await minimumWait;
+      // Web3Forms reports success in the response body, so both the HTTP status and result.success are checked
+      if (response.ok && result.success) {
+        form.reset();
+        setSendResult("sent");
+      } else {
+        setSendResult("error");
+      }
+    } catch {
+      // The request failed before getting an answer, for example because the visitor is offline
+      await minimumWait;
+      setSendResult("error");
+    }
+    setIsSending(false);
   };
 
   // Layout: navbar, then the workspace window (titlebar, tab buttons, left panel | stage | right panel,
@@ -484,7 +513,7 @@ const Home = () => {
           <div className="ae-contact-copy">
             <p className="home-card-label">Output / Get in touch</p>
             <h2 id="contact-title">Let’s make something.</h2>
-            <p>Send a note and it’ll open in your email app, ready to fly.</p>
+            <p>Send a note and it’ll land straight in my inbox.</p>
             <a href="mailto:zacherywfrancis@gmail.com">zacherywfrancis@gmail.com</a>
           </div>
           <form className="ae-contact-form" onSubmit={handleContactSubmit}>
@@ -500,6 +529,8 @@ const Home = () => {
               Message
               <textarea name="message" rows="3" required />
             </label>
+            {/* Spam trap that people and screen readers never see. Bots tend to fill in every field, and handleContactSubmit rejects any message where this one has text. */}
+            <input type="text" name="botcheck" tabIndex="-1" autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
             <button type="submit" className="ae-send-button" disabled={isSending}>
               <span>{isSending ? "Sending…" : "Send message"}</span>
               <svg className="ae-paper-plane" viewBox="0 0 24 24" aria-hidden="true">
@@ -508,7 +539,16 @@ const Home = () => {
               </svg>
             </button>
             <p className="ae-contact-note" aria-live="polite">
-              {isSending ? "Your email app is opening…" : "Your message stays in your email app until you send it."}
+              {/* The note shows one of four messages, depending on whether a send is running and how the last one ended */}
+              {isSending && "Sending your message…"}
+              {!isSending && sendResult === "sent" && "Sent. Thanks, I'll get back to you soon."}
+              {!isSending && sendResult === "error" && (
+                <>
+                  Could not send that. Try again, or email{" "}
+                  <a href="mailto:zacherywfrancis@gmail.com">zacherywfrancis@gmail.com</a> directly.
+                </>
+              )}
+              {!isSending && !sendResult && "Your message is emailed straight to me."}
             </p>
           </form>
         </section>
