@@ -125,7 +125,7 @@ body.has-home-video .home-intro-card { opacity: 0; }
   box-shadow: 0 16px 38px rgba(0, 0, 0, 0.3), inset 0 1px rgba(255, 255, 255, 0.2);
   color: hsl(calc(253.8 + var(--a-shift)) calc(100.0% * var(--a-sat)) 97.5%);
   transform-style: preserve-3d;
-  animation: ae-rectangle-float 5s ease-in-out infinite;
+  animation: ae-rectangle-float 7s ease-in-out infinite;
   transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
@@ -178,10 +178,10 @@ body.has-home-video .home-intro-card { opacity: 0; }
   transform-origin: left;
 }
 
-/* Bob up 7px and back */
+/* Bob up 4px and back */
 @keyframes ae-rectangle-float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
+  50% { transform: translateY(-4px); }
 }
 
 /* Old banner images: hidden, markup still renders them */
@@ -992,7 +992,7 @@ body.has-home-video .home-intro-card { opacity: 0; }
   display: block;
   border-radius: 50%;
   background: radial-gradient(ellipse, hsl(calc(256.8 + var(--a-shift)) calc(100.0% * var(--a-sat)) 74.1% / 0.82), hsl(calc(257.0 + var(--a-shift)) calc(41.7% * var(--a-sat)) 50.2% / 0.12) 72%, transparent);
-  animation: ae-cloud-drift 8s ease-in-out infinite alternate;
+  animation: ae-cloud-drift 12s ease-in-out infinite alternate;
 }
 
 .ae-contact-cloud span:first-child {
@@ -1029,8 +1029,8 @@ body.has-home-video .home-intro-card { opacity: 0; }
 
 /* Glow blobs drift back and forth */
 @keyframes ae-cloud-drift {
-  from { transform: translate3d(-7px, 2px, 0) scale(0.96); }
-  to { transform: translate3d(9px, -5px, 0) scale(1.06); }
+  from { transform: translate3d(-4px, 1px, 0) scale(0.98); }
+  to { transform: translate3d(5px, -3px, 0) scale(1.03); }
 }
 
 /* Plane slides up-right, shrinks and fades out */
