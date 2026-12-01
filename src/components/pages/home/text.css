@@ -290,14 +290,41 @@ body.has-home-video .home-intro-card { opacity: 0; }
   font: 0.78rem/1 var(--site-font);
 }
 
+.ae-workspace-tools > button,
 .ae-workspace-tools > span:not(.ae-tool-separator, .ae-tool-spacer) {
   display: grid;
   min-width: 24px;
   height: 24px;
+  padding: 0;
   place-items: center;
 }
 
-.ae-workspace-tools .ae-tool-active {
+.ae-workspace-tools > button {
+  border: 0;
+  border-radius: 3px;
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ae-workspace-tools > button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Touch screens: visible but not usable */
+.ae-workspace-tools > button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Cursor chosen from the toolbar (the default tool leaves the normal cursor alone) */
+.home-container[data-cursor="grab"] { cursor: grab; }
+.home-container[data-cursor="zoom-in"] { cursor: zoom-in; }
+.home-container[data-cursor="crosshair"] { cursor: crosshair; }
+.home-container[data-cursor="cell"] { cursor: cell; }
+
+.ae-workspace-tools > button.ae-tool-active {
   border-radius: 3px;
   color: white;
   background: hsl(calc(251.2 + var(--a-shift)) calc(100.0% * var(--a-sat)) 73.7% / 0.55);
