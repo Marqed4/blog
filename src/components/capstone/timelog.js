@@ -19,6 +19,48 @@ const SEMESTER_END = "2026-12-21";
 // 5. Only log days that have actually happened - don't log ahead of today.
 const entries = [
   {
+    date: "2026-12-01",
+    duration: 0,
+    category: "Other",
+    description: "Updated the presence of the project on my website: changed the capstone overview page and the PopularVote project page, and swapped in new screenshots and a guided flow GIF. Not counted in hours.",
+  },
+  {
+    date: "2026-11-27",
+    duration: 5,
+    category: "Coding",
+    description: "Added the hash pipeline interface and wired it into clustering, changed the app fonts, added a GitHub Actions CI workflow, and rewrote the README again. Updated the PostgreSQL schema script and added cropped screenshots (plus uniform-size versions) of the landing page, host dashboard, privacy options, passcode panel and session summary.",
+    challenges: "Not yet measured: how much hashing the clustering can take before the groups stop making sense. That is the research question I still owe.",
+  },
+  {
+    date: "2026-11-24",
+    duration: 4,
+    category: "Coding",
+    description: "Built the guarded hash pipeline (pipeline.js) with limits on formula length, steps and output size, and wrote tests for it (pipeline.test.js). Changed the legal notes to AGPLv3 to match the license file, did a small refactor of the sidebar, home page and device ID code, and added 14 dark mode screenshots to the README from the Classic, Private and Anonymous flows.",
+    challenges: "The pipeline only knows a fixed list of operations and never uses eval, so a formula typed by a user cannot run code. Still open: how the shared password reaches participants without the server seeing it.",
+    reflection: "Writing the limits first made the tests easy to write.",
+  },
+  {
+    date: "2026-11-23",
+    duration: 0,
+    category: "Other",
+    description: "Turned in the Peer Evaluation (Front End & Accessibility) and the Peer Evaluation (Testing & Quality Assurance) for the course. Homework, not counted in hours.",
+  },
+  {
+    date: "2026-11-23",
+    duration: 0.5,
+    category: "Supervisor discussion",
+    description: "Spoke with Prof. Chuang about how to proceed with the rest of the project and how to wrap it up by the end of the semester.",
+    challenges: "Decide what to cut first if time gets tight: the hashing pipeline, the analysis layer, or the crypto fixes.",
+  },
+  {
+    date: "2026-11-23",
+    duration: 2,
+    category: "Documentation",
+    description: "Wrote a progress report comparing the proposal to the code, for the advisor meeting: what is done, what is missing, the choices I made, and a plan for the hashing pipeline. Changed the README to say AGPLv3 and to list the three privacy levels, and gave the encrypted tier one name on the start screen.",
+    challenges: "The documents no longer match the code. Requirements v2 says no device ID is stored, but the app saves device IDs in session_viewers. The README also said GPLv3 while the repo uses AGPLv3.",
+    reflection: "Writing down what is missing made the next steps clear.",
+  },
+  {
     date: "2026-11-26",
     duration: 2,
     category: "Documentation",
@@ -59,6 +101,12 @@ const entries = [
     description: "Added hashed identity rooms: a passcode-derived room key, a per-session user hash, and a key-check route so a mistyped passcode can be told apart from the real one. The sidebar history now shows a privacy tier badge (Normal, Encrypted or Hashed identity). Also reorganized the frontend components into folders, set up vitest, and added backend and frontend tests and a CHANGELOG.",
     challenges: "The sidebar never selected the encrypted and hashed_identity columns, so every saved session showed as Normal. Fixed. Not verified: whether both columns exist on the live Supabase sessions table. The tier wording also differs between the app and the badge.",
     reflection: "Writing tests for the badge is what exposed the missing columns.",
+  },
+  {
+    date: "2026-11-02",
+    duration: 0,
+    category: "Other",
+    description: "Turned in the Slides (Full Draft) and the Time Logs for the course. Homework, not counted in hours.",
   },
   {
     date: "2026-11-02",
@@ -269,6 +317,12 @@ const entries = [
     description: "Implemented SessionManager's in-memory dict and the write-through pattern to Supabase.",
     challenges: "Deciding where the single source of truth lives when both memory and Postgres can be read from.",
     reflection: "Write-through kept things simple for a single-process deployment; documented the tradeoff for later.",
+  },
+  {
+    date: "2026-09-08",
+    duration: 0,
+    category: "Other",
+    description: "Turned in the Resume for the course. Homework, not counted in hours.",
   },
   {
     date: "2026-09-08",
