@@ -4,9 +4,9 @@ import Navbar from "../layout/navbar.js";
 import Footer from "../layout/footer.jsx";
 import "./overview.css";
 
-import MainPagePreview from "../../resources/art/projects/popularvote/main-page-theme-preview.gif";
-import OpenSessionView from "../../resources/art/projects/popularvote/open-session.gif";
-import HostsScrollDown from "../../resources/art/projects/popularvote/hosts-scroll-down.gif";
+import LandingView from "../../resources/art/projects/popularvote/landing.jpg";
+import HostDashboard from "../../resources/art/projects/popularvote/host-dashboard.jpg";
+import HostGuidedFlow from "../../resources/art/projects/popularvote/host-guided-flow.gif";
 
 
 // Deliverables list: term is bolded, desc is the explanation after the dash
@@ -110,9 +110,9 @@ const CISC4900PopularVote = () => {
       </p>
 
       <div className="cisc4900-screens">
-        <img src={MainPagePreview} className="cisc4900-screenshot" alt="Homepage - Day & Night Mode" />
-        <img src={OpenSessionView} className="cisc4900-screenshot" alt="Open Session - Host View" />
-        <img src={HostsScrollDown} className="cisc4900-screenshot" alt="Host Full View" />
+        <img src={LandingView} className="cisc4900-screenshot" alt="Landing page" />
+        <img src={HostDashboard} className="cisc4900-screenshot" alt="Host dashboard" />
+        <img src={HostGuidedFlow} className="cisc4900-screenshot" alt="Host guided flow" />
       </div>
 
       <div className="cisc4900-content">
