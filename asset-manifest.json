@@ -1,8 +1,8 @@
 {
   "files": {
     "main.css": "/static/css/main.0bcf80a6.css",
-    "main.js": "/static/js/main.0559ab10.js",
-    "static/js/461.6d3f5071.chunk.js": "/static/js/461.6d3f5071.chunk.js",
+    "main.js": "/static/js/main.7dbbb52f.js",
+    "static/js/461.7088d97c.chunk.js": "/static/js/461.7088d97c.chunk.js",
     "static/media/orange-glob-marble.gif": "/static/media/orange-glob-marble.a6abdb0fdedd9b46976a.gif",
     "static/media/site.gif": "/static/media/site.c78ea60fb3d2036cf57f.gif",
     "static/media/months-view.png": "/static/media/months-view.6cf8019c2dc5f66e040e.png",
@@ -45,10 +45,10 @@
     "static/media/tick-1.wav": "/static/media/tick-1.71d3359d0b1d46f070b2.wav",
     "index.html": "/index.html",
     "main.0bcf80a6.css.map": "/static/css/main.0bcf80a6.css.map",
-    "main.0559ab10.js.map": "/static/js/main.0559ab10.js.map"
+    "main.7dbbb52f.js.map": "/static/js/main.7dbbb52f.js.map"
   },
   "entrypoints": [
     "static/css/main.0bcf80a6.css",
-    "static/js/main.0559ab10.js"
+    "static/js/main.7dbbb52f.js"
   ]
 }
