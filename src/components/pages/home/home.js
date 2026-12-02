@@ -272,7 +272,7 @@ const Home = () => {
               </Fragment>
             ))}
             <span className="ae-tool-spacer" />
-            <span>16:9&nbsp; · &nbsp;100%</span>
+            <span>16:9&nbsp; | &nbsp;100%</span>
           </div>
           <div className="ae-panel-tabs" role="tablist" aria-label="Workspace panels">
             <span>PROJECT</span>
@@ -477,7 +477,7 @@ const Home = () => {
           <section className="ae-timeline" aria-label="Decorative composition timeline">
             <div className="ae-timeline-heading">
               <strong>Timeline</strong>
-              <span>HOME_COMP&nbsp; · &nbsp;00:00:12:18</span>
+              <span>HOME_COMP&nbsp; | &nbsp;00:00:12:18</span>
             </div>
             <div className="ae-timeline-ruler" aria-hidden="true">
               <span>0s</span><span>3s</span><span>6s</span><span>9s</span><span>12s</span>
