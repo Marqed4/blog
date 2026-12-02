@@ -406,7 +406,7 @@ const PopularVoteTimeLog = () => {
 
       <div className="timelog-card">
         <div className="timelog-header">
-          <p className="timelog-tagline">CISC 4900 Capstone · Zachery Francis</p>
+          <p className="timelog-tagline">CISC 4900 Capstone, Zachery Francis</p>
           <p className="timelog-tagline">
             <a
               href="https://github.com/Marqed4/CISC-4900-PopularVote"
