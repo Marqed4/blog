@@ -103,7 +103,7 @@ const CISC4900PopularVote = () => {
         </a>
       </h1>
 
-      <p className="cisc4900-description">CISC 4900 Capstone Project · Brooklyn College</p>
+      <p className="cisc4900-description">CISC 4900 Capstone Project, Brooklyn College</p>
       <p className="cisc4900-description">
         A live, room-based Q&amp;A tool built and documented as a semester-long capstone:
         REST API, WebSocket layer, and AI clustering, backed by Postgres.
