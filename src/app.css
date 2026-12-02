@@ -163,24 +163,8 @@ body {
   background-color: transparent;
 }
 
-/* Fixed full-screen background gif, slightly oversized (106%) so parallax movement never shows edges */
-.home-bg {
-  position: fixed;
-  top: -3%;
-  left: -3%;
-  width: 106%;
-  height: 106%;
-  object-fit: cover;
-  opacity: 0.14;
-  filter: saturate(0.7) contrast(1.05) blur(3px) hue-rotate(calc(var(--a-shift) * 1deg));
-  mix-blend-mode: screen;
-  pointer-events: none;
-  z-index: -1;
-}
-
-/* Reduced motion: no transitions or transforms on the background/content */
+/* Reduced motion: no transitions or transforms on the content */
 @media (prefers-reduced-motion: reduce) {
-  .home-bg,
   .ae-site,
   .ae-site .ae-button {
     transition: none !important;

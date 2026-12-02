@@ -1,4 +1,4 @@
-// Root of the site: draws the parallax background and maps each URL to its page component.
+// Root of the site: moves the page content with the mouse (parallax) and maps each URL to its page component.
 import { useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
@@ -79,14 +79,13 @@ import Guide from "./components/layout/guide.js";
 import './components/layout/tape.css';
 import Tape from "./components/layout/tape.js";
 
-import DefaultBackground from "./resources/art/background-project/gradients/site.gif";
 
 // Why internal links use react-router's <Link> and not <a href>:
 // A plain <a href="/Projects"> makes the browser load a brand new document. That
 // re-downloads and re-parses the JS bundle, remounts <App>, and restarts the
-// background gif and the parallax springs below, so every click flashes and
+// parallax springs below, so every click flashes and
 // resets the page. <Link to="/Projects"> only swaps the route on the client, so
-// <App> (and the background it draws) stays mounted the whole visit.
+// <App> stays mounted the whole visit.
 // Links that leave the site (other domains, mailto:) stay as <a>, because they
 // have to leave the app.
 //
@@ -102,7 +101,7 @@ const ScrollToTop = () => {
   return null;
 };
 
-// App: parallax background + route table
+// App: parallax content + route table
 const App = () => {
   // Mouse position as -0.5..0.5 from the screen center (updated in the mousemove effect)
   const rawX = useMotionValue(0);
@@ -116,9 +115,7 @@ const App = () => {
   const x = useSpring(rawX, springConfig);
   const y = useSpring(rawY, springConfig);
 
-  // Parallax: background moves 14px opposite the mouse, content 50px; both stay still for reduced motion
-  const bgX = useTransform(x, (v) => prefersReducedMotion ? 0 : v * -14);
-  const bgY = useTransform(y, (v) => prefersReducedMotion ? 0 : v * -14);
+  // Parallax: content moves 50px opposite the mouse; it stays still for reduced motion
   const contentX = useTransform(x, (v) => prefersReducedMotion ? 0 : v * -50);
   const contentY = useTransform(y, (v) => prefersReducedMotion ? 0 : v * -50);
 
@@ -148,16 +145,10 @@ const App = () => {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, [prefersReducedMotion, rawX, rawY]);
 
-  // Parallax background image + the content wrapper that holds the route table (path -> page, "*" = 404).
+  // The content wrapper that holds the route table (path -> page, "*" = 404).
   return (
     <>
       <ScrollToTop />
-      <motion.img
-        src={DefaultBackground}
-        alt=""
-        className="home-bg"
-        style={{ x: bgX, y: bgY }}
-      />
       <motion.div className="ae-site" style={{ x: contentX, y: contentY }}>
         <Routes>
           <Route path="/" element={<Home/>} />
