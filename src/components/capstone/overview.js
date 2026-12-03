@@ -2,6 +2,8 @@
 import { useEffect } from "react";
 import Navbar from "../layout/navbar.js";
 import Footer from "../layout/footer.jsx";
+import DecisionTree from "./decision-tree.js";
+import { popularVoteDecisions } from "./decisions.js";
 import "./overview.css";
 
 import LandingView from "../../resources/art/projects/popularvote/landing.jpg";
@@ -9,64 +11,64 @@ import HostDashboard from "../../resources/art/projects/popularvote/host-dashboa
 import HostGuidedFlow from "../../resources/art/projects/popularvote/host-guided-flow.gif";
 
 
-// Deliverables list: term is bolded, desc is the explanation after the dash
+// Deliverables list: term is bolded, desc is the explanation after the colon
 const deliverables = [
-  { term: "Live, room-based Q&A", desc: "host opens a session and gets a 6-character room code participants join with" },
-  { term: "Anonymous question intake", desc: "rate-limited to 10/minute per IP via Flask-Limiter" },
-  { term: "AI clustering (Gemini)", desc: "groups semantically similar questions into 3-7 themed clusters" },
-  { term: "Incremental re-clustering", desc: "new submissions slot into existing clusters without disturbing ones the host already answered" },
-  { term: "RAG-style suggested answers", desc: "drafts a per-cluster answer grounded only in host-supplied notes or an uploaded PDF" },
-  { term: "Expansion flow", desc: "host can request 3-5 deeper follow-up questions per answered cluster plus fresh contextual facts" },
-  { term: "Live WebSocket sync", desc: "phase changes, headcounts, and clusters broadcast to every connected client via Flask-SocketIO" },
-  { term: "Session phase state machine", desc: "OPEN, CLOSED, CLUSTERING, RESULTS, EXPANDING, ENDED, DELETED, with rollback-on-failure transitions" },
-  { term: "Durable persistence", desc: "Postgres via Supabase as source of truth, rebuilt into an in-memory cache on boot via hydrate()" },
+  { term: "Live rooms", desc: "A host opens a session and gets a 6 character room code, and participants join by typing that code." },
+  { term: "Anonymous questions", desc: "Anyone in the room can send a question without a name, and Flask-Limiter caps each IP address at 10 questions a minute." },
+  { term: "Question grouping with Gemini", desc: "Gemini sorts similar questions into 3 to 7 groups, so the host answers a topic once and not every question separately." },
+  { term: "Regrouping that keeps answers", desc: "When new questions arrive after grouping, they are added to the existing groups, and groups the host already answered stay as they were." },
+  { term: "Suggested answers", desc: "The app drafts an answer for each group using only the host's notes or an uploaded PDF, a method called retrieval augmented generation (RAG)." },
+  { term: "Follow up questions", desc: "For an answered group, the host can ask for 3 to 5 deeper questions and a few new facts." },
+  { term: "Live updates", desc: "Flask-SocketIO pushes phase changes, headcounts and groups to every connected browser as they happen." },
+  { term: "Session phases", desc: "A session moves through OPEN, CLOSED, CLUSTERING, RESULTS, EXPANDING, ENDED and DELETED, and a phase change that fails is rolled back to the earlier phase." },
+  { term: "Saved sessions", desc: "Supabase (Postgres) keeps the data, and the server rebuilds its in-memory copy from it when it starts, using a function called hydrate()." },
 ];
 
 // API routes grouped by the backend file they live in
 const routeGroups = [
   {
     file: "routes/sessions.py",
-    label: "Core session & cluster lifecycle",
+    label: "Creating a session and working with its groups",
     routes: [
-      "POST /api/sessions - create a session, get a room code",
-      "POST /api/sessions/<code>/close - stop accepting new questions",
-      "POST /api/sessions/<code>/cluster - run (or re-run) Gemini clustering",
-      "POST /api/sessions/<code>/clusters/<id>/answer - host answers a cluster",
-      "POST /api/sessions/<code>/upvote - upvote a specific question",
-      "GET /api/sessions/<code>/summary - post-session summary (ENDED only)",
+      "POST /api/sessions creates a session and returns a room code.",
+      "POST /api/sessions/<code>/close stops new questions from coming in.",
+      "POST /api/sessions/<code>/cluster runs Gemini grouping, or runs it again.",
+      "POST /api/sessions/<code>/clusters/<id>/answer saves the host's answer to a group.",
+      "POST /api/sessions/<code>/upvote adds an upvote to one question.",
+      "GET /api/sessions/<code>/summary returns the summary, and only after the session has ended.",
     ],
   },
   {
     file: "routes/submissions.py",
-    label: "Rate-limited question intake",
+    label: "Receiving questions, limited to 10 a minute per IP address",
     routes: [
-      "POST /api/sessions/<code>/submit - submit a question (10/min per IP)",
-      "DELETE /api/sessions/<code>/submit/<id> - delete a submission",
-      "POST /api/sessions/<code>/submit/<id>/answer - attach a participant answer",
+      "POST /api/sessions/<code>/submit sends in a question.",
+      "DELETE /api/sessions/<code>/submit/<id> removes a question.",
+      "POST /api/sessions/<code>/submit/<id>/answer attaches an answer from a participant.",
     ],
   },
   {
     file: "routes/expand.py",
-    label: "Deeper-questions flow",
+    label: "Follow up questions",
     routes: [
-      "POST /api/sessions/<code>/expand - generate follow-ups + facts, RESULTS to EXPANDING to RESULTS",
+      "POST /api/sessions/<code>/expand generates follow up questions and facts, and the session goes from RESULTS to EXPANDING and back to RESULTS.",
     ],
   },
   {
     file: "routes/chat.py",
-    label: "Ambient chat assistant",
+    label: "Chat assistant",
     routes: [
-      "POST /api/chat - multi-turn chat grounded in a session's cluster summaries",
+      "POST /api/chat continues a conversation that is based on the summaries of a session's groups.",
     ],
   },
 ];
 
 // Design notes and known limitations, shown as plain bullets
 const notes = [
-  "Write-through, not write-back - every mutation hits the in-memory SessionManager dict first, then Supabase, synchronously in the same call",
-  "Single-process cache - self.sessions lives in one process's memory; no Redis, so it wouldn't stay consistent across multiple gunicorn workers or replicas without more work",
-  "No real authentication - \"host\" is a client-declared role trusted at join:room time, not enforced on REST routes; fine for a spoken-room-code, low-stakes use case, worth flagging",
-  "Migrated mid-project - backend was ported from Node/Express to Python/Flask; some camelCase keys and JS-voiced comments remain as leftovers",
+  "Every change is written to the in-memory copy in SessionManager first and to Supabase right after, in the same call, so a slow database makes the request slower.",
+  "The in-memory copy lives in one process and there is no Redis, so running more than one gunicorn worker or server would give each one its own separate copy unless I add more work.",
+  "There is no real login. The server trusts the role a client claims when it joins a room, and the REST routes do not check it, which I consider acceptable for a room code that is shared out loud and for low stakes questions.",
+  "The backend was ported from Node and Express to Python and Flask partway through the project, so a few camelCase names and JavaScript style comments are still in the code.",
 ];
 
 // Static page, so the only hook is the title effect
@@ -105,8 +107,8 @@ const CISC4900PopularVote = () => {
 
       <p className="cisc4900-description">CISC 4900 Capstone Project, Brooklyn College</p>
       <p className="cisc4900-description">
-        A live, room-based Q&amp;A tool built and documented as a semester-long capstone:
-        REST API, WebSocket layer, and AI clustering, backed by Postgres.
+        A live question and answer tool that I built over one semester for my capstone. It has a REST API,
+        a WebSocket layer for live updates, and AI question grouping, and it stores its data in Postgres.
       </p>
 
       <div className="cisc4900-screens">
@@ -119,16 +121,17 @@ const CISC4900PopularVote = () => {
         <div className="cisc4900-layout-overview">
           <h2 className="section-heading">Overview</h2>
           <p className="cisc4900-body">
-            <strong>PopularVote</strong> is a live, room-based Q&amp;A tool for group sessions -
-            classrooms, town halls, meetings. A host opens a session and gets a 6-character
-            room code; participants join with that code and submit anonymous questions.<br /><br />
-            The backend is a single <strong>Flask</strong> application doing three jobs at once:
-            a REST API, a <strong>Flask-SocketIO</strong> WebSocket server for real-time push, and a
-            thin AI orchestration layer that talks to <strong>Gemini</strong> to cluster
-            semantically similar questions into themes the host can answer at once.<br /><br />
-            <strong>Supabase</strong> (Postgres) is the source of truth; an in-memory dictionary
-            in <code>SessionManager</code> is a write-through cache in front of it, rebuilt on
-            boot via <code>hydrate()</code> so a mid-flight session survives a redeploy.
+            <strong>PopularVote</strong> is a live question and answer tool for groups such as classrooms,
+            town halls and meetings. A host opens a session and gets a 6 character room code, and
+            participants join with that code and send in questions without giving a name.<br /><br />
+            The backend is one <strong>Flask</strong> application that does three jobs. It serves a REST API,
+            it runs a <strong>Flask-SocketIO</strong> WebSocket server that pushes live updates to every
+            browser, and it calls <strong>Gemini</strong> to sort similar questions into topics that the host
+            can answer all at once.<br /><br />
+            <strong>Supabase</strong> (Postgres) holds the saved data. In front of it, a dictionary in
+            <code>SessionManager</code> keeps a copy in memory and writes every change through to the database,
+            and the server rebuilds that copy when it starts by calling <code>hydrate()</code>, so a session that
+            is in progress survives a redeploy.
           </p>
         </div>
 
@@ -136,7 +139,7 @@ const CISC4900PopularVote = () => {
           <h2 className="section-heading">Deliverables</h2>
           <ul className="cisc4900-list">
             {deliverables.map((item, i) => (
-              <li key={i}><strong>{item.term}</strong> - {item.desc}</li>
+              <li key={i}><strong>{item.term}</strong>: {item.desc}</li>
             ))}
           </ul>
         </div>
@@ -153,7 +156,7 @@ const CISC4900PopularVote = () => {
             (in-memory write-through cache)<br />
             ↓<br /><br />
             Supabase<br />
-            (Postgres - source of truth)<br />
+            (Postgres, the saved data)<br />
             ↓<br /><br />
             Gemini AI<br />
             (clustering, RAG-style answers, expansion)
@@ -184,6 +187,21 @@ const CISC4900PopularVote = () => {
           ))}
         </ul>
       </div>
+
+      <DecisionTree decisions={popularVoteDecisions} />
+
+      <section className="decision-testing" aria-label="Testing">
+        <h2 className="section-heading">Testing</h2>
+        <p>
+          The repo has 109 backend tests (pytest) and 132 frontend tests (vitest), and both suites passed on
+          December 2, 2026. They run against fake credentials, so no test calls Supabase or Gemini.
+        </p>
+        <p>
+          The gaps I found are that nothing runs the tests on each push yet, the frontend has 20 lint errors to
+          fix, the WebSocket manager and the chat and expand routes have no dedicated tests, and nothing measures
+          how good the clustering is. I wrote a GitHub Actions workflow for the first gap, and it hasn't run yet.
+        </p>
+      </section>
       <Footer />
     </div>
   );

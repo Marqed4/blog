@@ -1,0 +1,51 @@
+/* Decisions and testing cards on the PopularVote capstone page */
+.decision-tree,
+.decision-testing {
+  box-sizing: border-box;
+  width: 90%;
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 15px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(4px);
+  text-align: left;
+}
+
+.decision-tree-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.decision-node {
+  padding-left: 16px;
+  border-left: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.decision-question {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.decision-node p {
+  margin: 6px 0;
+  line-height: 1.45;
+}
+
+.decision-testing h2,
+.decision-testing p {
+  margin-top: 0;
+}
+
+@media (max-width: 770px) {
+  .decision-tree,
+  .decision-testing {
+    width: 94%;
+    padding: 20px 16px;
+  }
+}
