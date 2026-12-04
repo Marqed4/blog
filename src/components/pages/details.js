@@ -1,4 +1,4 @@
-// About/Details page (route /Details): contact buttons, resume links, education, tech stack, editing software and interests.
+// About/Details page (route /Details): contact buttons, resume links, experience, education, tech stack, editing software and interests.
 import { useEffect, useState } from "react";
 import Navbar from "../layout/navbar.js"
 import Footer from "../layout/footer.jsx"
@@ -27,7 +27,7 @@ const Details = () => {
 
   // Hyperlink the email/mailto:
 
-  // Layout: left column (contacts, resume), middle column (tech stack, education, editing software),
+  // Layout: left column (contacts, resume), middle column (tech stack, experience, education, editing software),
   // then interests.
   return (
     <>
@@ -75,6 +75,19 @@ const Details = () => {
                 <span className="skill-line">• React / React 19 (HTML, JS, CSS) <span className="studying-tag">Studying</span></span><br/>
                 <span className="skill-line">• Rust <span className="studying-tag">Studying</span></span><br/>
                 <span className="skill-line">• SQL / PostgreSQL <span className="studying-tag">Studying</span></span><br/>
+              </p>
+            </div>
+
+            <div className="details-layout-exp">
+              <h2 className="details-experience-header">Experience</h2>
+              <p className="experience-body">
+                Brooklyn College, Computer Science Department<br/>
+                • Teaching Assistant (Fall 2026): tutoring sessions and grading Java assignments<br/>
+                • CIS Peer Mentor: helping students debug assignments and find campus resources<br/>
+                • Built a Python pipeline that uses local AI models to draft personalized exam feedback for students. All student data stays on my own computer, and a person reviews every draft.<br/><br/>
+                <a className="ae-button ae-button--small" href="https://github.com/Marqed4/ta-feedback-pipeline" target="_blank" rel="noopener noreferrer">
+                  TA feedback pipeline <span aria-hidden="true">↗</span>
+                </a>
               </p>
             </div>
 

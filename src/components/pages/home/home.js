@@ -8,7 +8,6 @@ import { ProjectsArray } from "../projects.js";
 import LeetCodeDex from "./leetcode.js";
 import { applyTheme, loadTheme, resetTheme, saveTheme } from "../../../theme.js";
 
-import HomeBanner from "../../../resources/art/background-project/gradients/orange-glob-marble.gif";
 import Navbar from "../../layout/navbar.js";
 import Footer from "../../layout/footer.jsx";
 
@@ -229,16 +228,6 @@ const Home = () => {
     <>
       <div className="home-container" data-cursor={cursorTool}>
         <Navbar />
-        <img src={HomeBanner} alt="" className="home-banner-bg" />
-        <div className="home-banner-mirror-top" aria-hidden="true">
-          <img src={HomeBanner} alt="" />
-        </div>
-        <div className="home-banner-mirror-right" aria-hidden="true">
-          <img src={HomeBanner} alt="" />
-        </div>
-        <div className="home-banner-mirror-corner" aria-hidden="true">
-          <img src={HomeBanner} alt="" />
-        </div>
 
         <main className="ae-workspace-shell">
           <div className="ae-window-titlebar">

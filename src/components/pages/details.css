@@ -45,6 +45,7 @@
 }
 
 /* Shared box for every details card */
+.details-layout-exp,
 .details-layout-edu,
 .details-layout-int,
 .details-layout-editing-software,
@@ -67,6 +68,7 @@
 /* Fixed width per card */
 .details-layout-emails { width: 300px; max-width: 300px; }
 .details-layout-resume { width: 300px; max-width: 300px; }
+.details-layout-exp    { width: 340px; max-width: 340px; }
 .details-layout-edu    { width: 300px; max-width: 300px; }
 .details-layout-int    { width: 300px; max-width: 300px; }
 .details-layout-editing-software      { width: 280px; max-width: 280px; }
@@ -83,6 +85,7 @@
     width: 90%;
   }
 
+  .details-layout-exp,
   .details-layout-edu,
   .details-layout-int,
   .details-layout-editing-software,
@@ -95,6 +98,7 @@
 }
 
 /* Card headings: float animation, no top spacing */
+.details-experience-header,
 .details-education-header,
 .details-resume-header,
 .details-interests-header,
@@ -107,6 +111,7 @@
 }
 
 .details-emails-header,
+.details-experience-header,
 .details-education-header,
 .details-resume-header,
 .details-interests-header,
@@ -121,6 +126,7 @@
 .coding-lang-framworks-body,
 .resume-body,
 .contacts-body,
+.experience-body,
 .education-body,
 .interests-body {
   transform: translateY(-30px);
@@ -130,6 +136,11 @@
   font-weight: 225;
   -webkit-text-stroke: 1px rgb(0, 0, 0);
   margin-top: 0;
+}
+
+/* Experience card text is longer, so it runs a bit smaller */
+.experience-body {
+  font-size: 0.85rem;
 }
 
 /* One tech-stack line; wraps so the Studying pill drops down instead of clipping */
@@ -159,6 +170,7 @@
 
 /* Turn the heading animation off for people who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
+  .details-experience-header,
   .details-education-header,
   .details-resume-header,
   .details-interests-header,
