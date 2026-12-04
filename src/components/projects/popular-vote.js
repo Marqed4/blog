@@ -1,212 +1,63 @@
-// PopularVote project page: alternating GIF + bullet-list rows, then Overview / Features / Architecture cards.
+// PopularVote project page: dead end. The original repo is retired in favour of CISC-4900-PopularVote.
 import { useEffect } from "react";
 import Navbar from "../layout/navbar.js";
 import Footer from "../layout/footer.jsx";
 import "./popular-vote.css";
 
-import LandingView      from "../../resources/art/projects/popularvote/landing.jpg";
-import CreateSession    from "../../resources/art/projects/popularvote/host-create-session.gif";
-import HostDashboard    from "../../resources/art/projects/popularvote/host-dashboard.jpg";
-import HostGuidedFlow   from "../../resources/art/projects/popularvote/host-guided-flow.gif";
-import ParticipantJoin  from "../../resources/art/projects/popularvote/participant-join-session.gif";
-import ParticipantSubmit from "../../resources/art/projects/popularvote/participant-submit.jpg";
-import SessionSummary   from "../../resources/art/projects/popularvote/session-summary.jpg";
+// Cartoon "road closed" barricade, inline SVG so there is no image asset to load
+const ClosedSign = () => (
+  <svg
+    className="popular-vote-closed-sign"
+    viewBox="0 0 320 260"
+    role="img"
+    aria-label="Cartoon road closed barricade sign"
+  >
+    {/* legs */}
+    <rect x="50" y="150" width="16" height="100" rx="4" fill="#6b6b6b" stroke="#111" strokeWidth="5" />
+    <rect x="254" y="150" width="16" height="100" rx="4" fill="#6b6b6b" stroke="#111" strokeWidth="5" />
+    {/* ground */}
+    <ellipse cx="160" cy="250" rx="130" ry="6" fill="#000" opacity="0.35" />
+    {/* top board */}
+    <rect x="20" y="30" width="280" height="70" rx="10" fill="#fff" stroke="#111" strokeWidth="6" />
+    {/* hazard stripes, clipped to the board */}
+    <clipPath id="pv-top"><rect x="20" y="30" width="280" height="70" rx="10" /></clipPath>
+    <g clipPath="url(#pv-top)" fill="#f5a300">
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <polygon key={i} points={`${20 + i * 40},100 ${50 + i * 40},30 ${70 + i * 40},30 ${40 + i * 40},100`} />
+      ))}
+    </g>
+    <rect x="20" y="30" width="280" height="70" rx="10" fill="none" stroke="#111" strokeWidth="6" />
+    {/* bottom board with text */}
+    <rect x="20" y="110" width="280" height="70" rx="10" fill="#f5a300" stroke="#111" strokeWidth="6" />
+    <text x="160" y="157" textAnchor="middle" fontSize="38" fontWeight="900" fill="#111" fontFamily="Arial Black, Arial, sans-serif">
+      CLOSED
+    </text>
+    {/* warning lights */}
+    <circle cx="58" cy="18" r="10" fill="#ff3b30" stroke="#111" strokeWidth="4" />
+    <circle cx="262" cy="18" r="10" fill="#ff3b30" stroke="#111" strokeWidth="4" />
+  </svg>
+);
 
-
-// Data for the GIF rows. flip: true swaps image and text sides so rows alternate left/right.
-const sections = [
-  {
-    gif: LandingView,
-    alt: "Landing page",
-    label: "Homepage",
-    tag: "hp",
-    items: [
-      "Day & night mode - toggle between light and dark themes from the top nav",
-      "Background selector - choose from a set of custom backgrounds to personalize your view",
-      "Fully responsive layout across desktop and mobile",
-    ],
-  },
-  {
-    gif: CreateSession,
-    alt: "Landing Page",
-    label: "Start a Session or Jump Into One",
-    tag: "lp",
-    flip: true,
-    items: [
-      "Your Sessions panel - lists past sessions with their status (Open, Results, Ended) and tags",
-      "Create New Session button - starts a fresh session and enters the host dashboard",
-      "Join a Session panel - enter a code, paste a link, or scan a QR code to join as a participant",
-      "How it works - link to documentation in the top nav",
-    ],
-  },
-  {
-    gif: HostDashboard,
-    alt: "Open Session - Host View",
-    label: "Watch the Room Fill Up, in Real Time",
-    tag: "os",
-    items: [
-      "Session code - large display of the unique code to share with your audience",
-      "Copy code / Copy link - quick share buttons for the session",
-      "QR code - scannable code participants can use to join instantly",
-      "Close Submissions button - locks the session and stops new questions from coming in",
-      "Trigger Clustering button - runs AI grouping on all submitted questions",
-      "Participants / Submissions counters - live count shown in the top right",
-    ],
-  },
-  {
-    gif: HostGuidedFlow,
-    alt: "Host Full View",
-    label: "The Host's Full View",
-    tag: "hf",
-    flip: true,
-    items: [
-      "Cluster cards - AI-grouped questions sorted by shared meaning, numbered by volume",
-      "Show questions toggle - expands to reveal the individual submissions inside a cluster",
-      "Response field - click to write a reply that addresses the entire cluster at once",
-      "Re-cluster button - re-runs AI grouping if needed",
-      "Preview Expansion - preview how results will look to participants before publishing",
-      "Trigger Expansion - publishes clusters and responses to all participants",
-      "End Session button - permanently closes the session",
-    ],
-  },
-  {
-    gif: ParticipantJoin,
-    alt: "Participants View",
-    label: "What Participants See",
-    tag: "pv",
-    items: [
-      "Submit a question field - anonymously ask a question at any time during the session",
-      "Character counter - shows remaining characters (500 max) below the input",
-      "Your submissions - lists the questions you've personally submitted",
-      "Cluster card - shows the AI-generated theme grouping your question landed in",
-      "Host response - displayed in green inside the cluster once the host publishes",
-      "Upvote buttons - vote on individual questions inside a cluster to surface what matters",
-    ],
-  },
-  {
-    gif: ParticipantSubmit,
-    alt: "Participant Full Scroll",
-    label: "The Participant's Full View",
-    tag: "ps",
-    flip: true,
-    items: [
-      "Clusters form live - watch your question get grouped as the host triggers clustering",
-      "Host responses revealed - read replies per cluster once the host publishes expansion",
-      "Upvote round two - dig deeper by upvoting individual questions inside each cluster",
-      "Your question indicator - highlights which submission in the cluster is yours",
-    ],
-  },
-  {
-    gif: SessionSummary,
-    alt: "End Session & PDF Export",
-    label: "Close Out & Take the Results With You",
-    tag: "es",
-    items: [
-      "End Session button - permanently closes the session for all participants",
-      "Session summary - full breakdown of every cluster and its host response",
-      "PDF export - download a clean summary document to share or archive",
-    ],
-  },
-];
-
-// Mostly static content, so no state needed
 const PopularVote = () => {
-  // Sets the browser tab title once when the page loads ([] = run once)
   useEffect(() => {
     document.title = "PopularVote";
   }, []);
 
-  // Layout: navbar + title, GIF rows (from sections), then Overview / Features / Architecture cards
   return (
     <div className="popular-vote-container">
       <Navbar />
 
       <h1 className="workspace-page-title">
-        <a
-          href="https://github.com/Marqed4/PopularVote"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span className="workspace-page-title-text">PopularVote</span>
-        </a>
+        <span className="workspace-page-title-text">PopularVote</span>
       </h1>
 
-      <p className="popular-vote-description">Anonymous questions, collectively surfaced.</p>
+      <ClosedSign />
+
+      <p className="popular-vote-description">This extension is deprecated.</p>
       <p className="popular-vote-description">
-        Open a session, let the room ask anything, cluster the noise into signal,
-        and respond to what actually matters.
+        See <a href="/CISC-4900-PopularVote">CISC-4900-PopularVote</a> for the maintained build.
       </p>
 
-      <div className="popular-vote-views">
-        {sections.map(({ gif, alt, label, tag, flip, items }) => (
-          <div
-            key={tag}
-            className={`popular-vote-view-section${flip ? " popular-vote-view-section--flip" : ""}`}
-          >
-            <img src={gif} className="popular-vote-screenshot" alt={alt} />
-            <div className="popular-vote-view-docs">
-              <p className="popular-vote-view-label">{label}</p>
-              <ul className="popular-vote-view-list">
-                {items.map((item, i) => {
-                  // Splits "Term - explanation" so the term can be bolded; rest is rejoined in case the text has more " - " in it
-                  const [bold, ...rest] = item.split(" - ");
-                  return (
-                    <li key={i}>
-                      <span className="popular-vote-tag">{tag}.{i + 1}</span>
-                      {rest.length ? (
-                        <><strong>{bold}</strong>{" - "}{rest.join(" - ")}</>
-                      ) : (
-                        bold
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="popular-vote-content">
-        <div className="popular-vote-layout-overview">
-          <h2 className="section-heading">Overview</h2>
-          <p className="overview-body">
-            <strong>PopularVote</strong> is a live anonymous Q&amp;A tool built with{" "}
-            <strong>React</strong> and <strong>Vite</strong> on the frontend, backed by a{" "}
-            <strong>Node.js</strong> / <strong>Express</strong> server.<br /><br />
-            Sessions are stored and synced in real time via <strong>Supabase</strong>, giving
-            hosts and participants a live view of submissions as they come in.<br /><br />
-            Once submissions are closed, an integrated <strong>Gemini AI</strong> engine clusters
-            similar questions together by meaning, so hosts respond to themes rather than noise.
-          </p>
-        </div>
-
-        <div className="popular-vote-layout-features">
-          <h2 className="section-heading">Features</h2>
-          <p className="features-body">
-            • <strong>Anonymous submissions</strong> - participants ask freely with no names or judgment<br /><br />
-            • <strong>AI-powered clustering</strong> - Gemini groups similar questions into themes automatically<br /><br />
-            • <strong>Host responses</strong> - write one reply per cluster, answering everyone who asked the same thing<br /><br />
-            • <strong>Live session management</strong> - share via code, link, or QR and track participants in real time<br /><br />
-            • <strong>Participant upvoting</strong> - once results are live, upvote questions to surface what matters most<br /><br />
-            • <strong>Session summary &amp; PDF export</strong> - download a full summary of clusters and responses at the end
-          </p>
-        </div>
-
-        <div className="popular-vote-layout-architecture">
-          <h2 className="section-heading">Architecture</h2>
-          <p className="architecture-body">
-            React + Vite (UI)<br />
-            ↓<br /><br />
-            Node.js / Express (API)<br />
-            ↓<br /><br />
-            Supabase<br />
-            (Database &amp; Realtime)<br />
-            ↓<br /><br />
-            Gemini AI (Clustering)
-          </p>
-        </div>
-      </div>
       <Footer />
     </div>
   );
