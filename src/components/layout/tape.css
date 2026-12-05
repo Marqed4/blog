@@ -234,14 +234,28 @@ body { padding-bottom: var(--tape-clear, 0); }
 /* Idle label: loose script font, shown until the first track plays */
 .ae-tape-vibes { font: 400 0.82rem/1.1 "Pacifico", cursive; }
 
-/* Shuffle: the label flickers through titles in the fruit colors */
+/* Shuffle: each title rolls up into the label window like a slot machine, in the fruit colors */
 .ae-tape-spin {
   color: #6a2f58;
-  animation: ae-spin-blink 120ms steps(2) infinite;
+  animation: ae-roll 110ms ease-out;
 }
 
-@keyframes ae-spin-blink {
-  50% { opacity: 0.55; }
+@keyframes ae-roll {
+  from { transform: translateY(80%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* The title the shuffle lands on settles in with a small pulse */
+.ae-tape-land { animation: ae-land 450ms ease-out; }
+
+@keyframes ae-land {
+  0% { transform: scale(1.12); opacity: 0.4; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* The reels whirl fast while shuffling */
+.ae-tape.is-shuffling:not(.is-away) .ae-tape-reel {
+  animation: ae-tape-spin 0.35s linear infinite;
 }
 
 .ae-tape-title span {
@@ -274,21 +288,18 @@ body { padding-bottom: var(--tape-clear, 0); }
   list-style: none;
 }
 
-.ae-tape-list button {
-  width: 100%;
+/* The list is only to look at: the song that is playing is highlighted */
+.ae-tape-list li {
   padding: 5px 6px;
-  border: 0;
   border-radius: 4px;
-  background: transparent;
   color: var(--ae-text);
   font: 400 0.68rem/1.3 var(--site-font);
-  text-align: left;
-  cursor: pointer;
 }
 
-.ae-tape-list button:hover,
-.ae-tape-list button.is-current {
+.ae-tape-list li.is-current {
   background: var(--ae-accent-bg);
+  box-shadow: inset 3px 0 0 var(--ae-accent);
+  font-weight: 700;
 }
 
 @media (max-width: 640px) {
@@ -314,6 +325,6 @@ body { padding-bottom: var(--tape-clear, 0); }
   .ae-tape.is-idle .ae-tape-frame { opacity: 1; }
   .ae-tape-frame, .ae-tape-key { transition: none; }
   .ae-tape-flash { animation-duration: 1ms; }
-  .ae-tape-spin { animation: none; }
-  .ae-tape.is-playing .ae-tape-reel { animation: none; }
+  .ae-tape-spin, .ae-tape-land { animation: none; }
+  .ae-tape.is-playing .ae-tape-reel, .ae-tape.is-shuffling .ae-tape-reel { animation: none; }
 }
