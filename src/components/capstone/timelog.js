@@ -20,7 +20,7 @@ const SEMESTER_END = "2026-12-21";
 const entries = [
   {
     date: "2026-12-07",
-    duration: 1,
+    duration: 2,
     category: "Documentation",
     description: "Tightened the comments in session_store.py, session_manager.py, websocket_manager.py, crypto.js and foil-theme.css, trimmed a couple of stale doc files, and wrote Research Analysis.md answering the FNV collision question left open on Nov 27.",
     challenges: "Still open from the research doc: the actual collision rate for FNV-based pipelines has not been measured against real session data.",
@@ -33,20 +33,20 @@ const entries = [
   },
   {
     date: "2026-11-27",
-    duration: 5,
+    duration: 10.25,
     category: "Coding",
     description: "Added the hash pipeline interface and wired it into clustering, changed the app fonts, added a GitHub Actions CI workflow, and rewrote the README again. Updated the PostgreSQL schema script and added cropped screenshots (plus uniform-size versions) of the landing page, host dashboard, privacy options, passcode panel and session summary.",
     challenges: "Not yet measured: how much hashing the clustering can take before the groups stop making sense. That is the research question I still owe.",
   },
   {
     date: "2026-11-26",
-    duration: 0.5,
+    duration: 1,
     category: "Research, Training, Learning",
     description: "Watched part of \"Complete GitHub Actions Course\" (DevOps Directive, https://www.youtube.com/watch?v=Xwpi0ITkL3U) on how a workflow runs lint, tests and a build on every push. Found in my YouTube watch history.",
   },
   {
     date: "2026-11-24",
-    duration: 4,
+    duration: 8.25,
     category: "Coding",
     description: "Built the guarded hash pipeline (pipeline.js) with limits on formula length, steps and output size, and wrote tests for it (pipeline.test.js). Changed the legal notes to AGPLv3 to match the license file, did a small refactor of the sidebar, home page and device ID code, and added 14 dark mode screenshots to the README from the Classic, Private and Anonymous flows.",
     challenges: "The pipeline only knows a fixed list of operations and never uses eval, so a formula typed by a user cannot run code. Still open: how the shared password reaches participants without the server seeing it.",
@@ -60,14 +60,14 @@ const entries = [
   },
   {
     date: "2026-11-23",
-    duration: 0.5,
+    duration: 1,
     category: "Supervisor discussion",
     description: "Spoke with Prof. Chuang about how to proceed with the rest of the project and how to wrap it up by the end of the semester.",
     challenges: "Decide what to cut first if time gets tight: the hashing pipeline, the analysis layer, or the crypto fixes.",
   },
   {
     date: "2026-11-23",
-    duration: 2,
+    duration: 4,
     category: "Documentation",
     description: "Wrote a progress report comparing the proposal to the code, for the advisor meeting: what is done, what is missing, the choices I made, and a plan for the hashing pipeline. Changed the README to say AGPLv3 and to list the three privacy levels, and gave the encrypted tier one name on the start screen.",
     challenges: "The documents no longer match the code. Requirements v2 says no device ID is stored, but the app saves device IDs in session_viewers. The README also said GPLv3 while the repo uses AGPLv3.",
@@ -75,7 +75,7 @@ const entries = [
   },
   {
     date: "2026-11-26",
-    duration: 2,
+    duration: 4,
     category: "Documentation",
     description: "Retook the README screenshots and made three GIFs with ffmpeg, then cut the README down to six images with a link to the full screenshots folder and an index for it. Cleaned up the documents folder: removed decorative banner comments from the SQL files, moved the Mermaid sources out of the repo and ignored them, and replaced curly apostrophes with straight ones. Added limits on host notes (30,000 characters, PDFs up to 50 pages) with a counter in the notes box and tests. Backend tests: 109 passed. Frontend tests: 132 passed.",
     challenges: "The screenshot script could not record video here, so it now captures frames from the browser and ffmpeg builds the GIFs. I have not looked at the slide deck since editing it, so text overflow on the changed slides is unchecked.",
@@ -83,7 +83,7 @@ const entries = [
   },
   {
     date: "2026-11-25",
-    duration: 5,
+    duration: 10.25,
     category: "Coding",
     description: "Renamed the three privacy tiers to Standard, Encrypted and Passcode and replaced the encrypted and hashed_identity columns with one privacy_mode column, with a two-step database migration. Moved the privacy handling into one backend module and one frontend module, turned on per-session device hashing for both encrypted modes, and stopped encrypted rooms from saving a participant's questions in the browser or copying them to Supabase at sign-in. Added a step bar (Collect, Group, Answer, Wrap up) that puts the next action in one button, and reworded the interface in plain terms. Updated the schema docs, diagrams and slide deck to match.",
     challenges: "My migration added a second append_participant_answer function next to the one already in the database, so the API could not choose between them. I found it by checking the live database after running step 1, and removed the extra copy. Step 2 of the migration (dropping the old columns) waits until the new code is deployed.",
@@ -91,7 +91,7 @@ const entries = [
   },
   {
     date: "2026-11-20",
-    duration: 1,
+    duration: 2,
     category: "Documentation",
     description: "Refactoring Codebase & Re-Drafted README.md. Removed an unused import and an unused variable from the backend, wrote a debloat plan and ledger, ran the backend tests (83 passed) and the frontend tests (33 passed), and re-drafted the project README so it matches the code.",
   },
@@ -103,13 +103,13 @@ const entries = [
   },
   {
     date: "2026-11-09",
-    duration: 2,
+    duration: 4,
     category: "Documentation",
     description: "Recorded the demo in OBS, trimmed the recording in LosslessCut and edited it in After Effects.",
   },
   {
     date: "2026-11-08",
-    duration: 2,
+    duration: 4,
     category: "Coding",
     description: "Wrote a Playwright script that plays the three privacy tiers for the demo, and a log window that shows what goes over the wire.",
   },
@@ -121,7 +121,7 @@ const entries = [
   },
   {
     date: "2026-11-05",
-    duration: 4,
+    duration: 8,
     category: "Coding",
     description: "Added hashed identity rooms: a passcode-derived room key, a per-session user hash, and a key-check route so a mistyped passcode can be told apart from the real one. The sidebar history now shows a privacy tier badge (Normal, Encrypted or Hashed identity). Also reorganized the frontend components into folders, set up vitest, and added backend and frontend tests and a CHANGELOG.",
     challenges: "The sidebar never selected the encrypted and hashed_identity columns, so every saved session showed as Normal. Fixed. Not verified: whether both columns exist on the live Supabase sessions table. The tier wording also differs between the app and the badge.",
@@ -129,19 +129,19 @@ const entries = [
   },
   {
     date: "2026-11-04",
-    duration: 1,
+    duration: 2,
     category: "Research, Training, Learning",
     description: "Watched two videos for the React tests and the look switch: \"React Testing Library Tutorial #1\" (Net Ninja, https://www.youtube.com/watch?v=7dTTFW7yACQ) and \"View Transitions API first look\" (https://www.youtube.com/watch?v=lsXqparnx24). Found in my YouTube watch history.",
   },
   {
     date: "2026-11-04",
-    duration: 3,
+    duration: 6,
     category: "Coding",
     description: "Added the passcode card for Anonymous rooms, the footer and the Clear on exit setting. Wrote tests for the sidebar history and its privacy badge.",
   },
   {
     date: "2026-11-03",
-    duration: 1,
+    duration: 2,
     category: "Coding",
     description: "Added the Appearance box (ThemePicker) with the Foil and Playful looks and the look-switch animation. Moved the frontend components into home, host, participant, account, chat and shared folders.",
   },
@@ -153,7 +153,7 @@ const entries = [
   },
   {
     date: "2026-11-02",
-    duration: 2,
+    duration: 4,
     category: "Testing & Debugging",
     description: "Fixed a socket crash on Flask 3.1.3, wired up the unique device count, and made the localhost API fallback dev-only so the live site never calls localhost. Updated the README and run instructions, and added the sixteenth presentation draft.",
     challenges: "The crash only showed up after the Flask upgrade, so it took a while to trace to the socket setup.",
@@ -161,7 +161,7 @@ const entries = [
   },
   {
     date: "2026-10-31",
-    duration: 4,
+    duration: 8,
     category: "Coding",
     description: "Deployed the app live on Render. Added unique device tracking per session (viewerCount), dark backgrounds (Studio, Obsidian, Foil), and a Bebas Neue display font with a foil-derived button and trim theme. Guarded against a missing session code and kept drafts when a submit fails.",
     challenges: "A database layer commit overwrote routes/sessions.py, so I had to restore it. Background images were several MB each and had to be compressed.",
@@ -169,7 +169,7 @@ const entries = [
   },
   {
     date: "2026-10-26",
-    duration: 3,
+    duration: 6,
     category: "Coding",
     description: "Redesigned the look of the frontend with a new font, a cooler color palette and matching dark mode across every page, and added a footer linking to the project's GitHub. Then reviewed the database layer and fixed the risky parts: re-clustering no longer deletes clusters before the new ones are saved, large rooms are no longer cut off at 1000 rows, and deletes are scoped to their session.",
     challenges: "Rules Gothic Condensed is a paid font, so the site falls back to Oswald until the font file is added. The SQL functions for atomic updates aren't run yet, and the database changes are untested against live Supabase. Upvotes can still lose a vote when two land at once. Next: replace the placeholder GitHub URL and pass session_code from the manager.",
@@ -189,7 +189,7 @@ const entries = [
   },
   {
     date: "2026-10-23",
-    duration: 4,
+    duration: 8,
     category: "Coding",
     description: "Curators can now answer clusters from the participant view, before this promoting someone changed nothing on their screen. Fixed the host listening for curator:updated when the backend emits curator:promoted. Saved the E2E room key per session in localStorage (E2E-6) so a refresh or server restart no longer makes encrypted sessions unreadable, and added an opt-in setting to clear saved data when leaving the site.",
     challenges: "A session made before the fix had already lost its key, so its content can't be recovered. The clear-on-exit setting also runs on refresh, since the browser can't tell a refresh from closing the tab.",
@@ -197,13 +197,13 @@ const entries = [
   },
   {
     date: "2026-10-22",
-    duration: 0.5,
+    duration: 1,
     category: "Research, Training, Learning",
     description: "Watched \"Pytest Tutorial\" (Tech With Tim, https://www.youtube.com/watch?v=EgpLj86ZHFQ), for testing the Flask backend. Found in my YouTube watch history.",
   },
   {
     date: "2026-10-22",
-    duration: 1,
+    duration: 2,
     category: "Testing & Debugging",
     description: "Fixed the site not loading data locally. The backend's service role key in .env was actually the anon key, so row level security denied every query and session loading failed. Also made the root npm run dev start Flask and Vite together, since it only ran the frontend and new sessions were stuck on the NEW placeholder.",
     challenges: "The Python on PATH was the MSYS one without Flask, so the dev script has to find a Python that can import the backend's packages.",
@@ -211,7 +211,7 @@ const entries = [
   },
   {
     date: "2026-10-19",
-    duration: 0.5,
+    duration: 1,
     category: "Coding",
     description: "Reviewed and cleaned up the comments in crypto.js, the module handling in-browser decrypting for encrypted sessions.",
     challenges: "I didn't originally plan to do the decryption in the browser, but it turned out to be a lot more resourceful than routing it through the server.",
@@ -219,7 +219,7 @@ const entries = [
   },
   {
     date: "2026-10-15",
-    duration: 4,
+    duration: 8,
     category: "Coding",
     description: "Built client-side TF-IDF clustering for encrypted sessions (E2E-4), closing the gap where encrypted sessions could collect submissions but never reach RESULTS. Found and fixed two plaintext-leak bugs in the cluster-submit path along the way, and a silent error-swallow in session creation. Added a pytest suite covering the touched backend code.",
     challenges: "The backend's /cluster route already committed to a specific cluster shape (representativeQuery/questions[].text) before any client-side clustering existed, so the E2E CLUSTERING PLAN.md's original id-mapping sketch didn't fit without a bigger redesign.",
@@ -227,7 +227,7 @@ const entries = [
   },
   {
     date: "2026-10-08",
-    duration: 2.5,
+    duration: 5,
     category: "Design",
     description: "Moved the project to a fresh Supabase database (v4900) and wrote its PostgreSQL schema script. Changed curators to jsonb and turned on row level security so the browser's anon key can only read a few public session columns and its own user rows. Documented it in a schema doc, put the Supabase schema screenshot into the README, design document and the PowerPoint's schema slide. In progress, transfering example sessions.",
     challenges: "Both .env files still point at the old database, swap the keys, run the check script, and fix any policy that blocks sign-in or session history.",
@@ -235,7 +235,7 @@ const entries = [
   },
   {
     date: "2026-10-07",
-    duration: 3.5,
+    duration: 7,
     category: "Coding",
     description: "Wrote the client-side crypto module (ECDH key exchange, HKDF key wrapping, AES-GCM). Limited the server's room-key relay to the sender's own session and committed the Docker setup. Then wired the crypto into Home, Host and Participant: an encrypted checkbox on session creation, host key distribution, participant encrypt on submit, and host decrypt for the feed. The relay now also forwards the host's public key so joiners can unwrap the room key.",
     challenges: "The host role is client-supplied, so any client can join as host and delete a session; added a P0 card. The wiring builds but I haven't run the live socket flow yet. Encrypted sessions can't cluster until client-side clustering (E2E-4) exists, and a refresh loses the room key (E2E-6).",
@@ -243,7 +243,7 @@ const entries = [
   },
   {
     date: "2026-10-07",
-    duration: 0.5,
+    duration: 1,
     category: "Documentation",
     description: "Added a Running with Docker section to the README and shortened the 10-02 entry.",
     challenges: "Docker isn't installed locally, so the documented steps are untested.",
@@ -251,13 +251,13 @@ const entries = [
   },
   {
     date: "2026-10-06",
-    duration: 1,
+    duration: 2,
     category: "Research, Training, Learning",
     description: "Watched two sets of videos for the encrypted rooms and Docker. Web Crypto: JSConf (https://www.youtube.com/watch?v=cZTHGPn1jdU) and Zariga Tongy (https://www.youtube.com/watch?v=Ps9rbkpaILQ). Docker: The Coding Sloth (https://www.youtube.com/watch?v=DQdB7wFEygo). Found in my YouTube watch history.",
   },
   {
     date: "2026-10-06",
-    duration: 1,
+    duration: 2,
     category: "Coding",
     description: "Containerized the app with a multi-stage Dockerfile (Node builds the Vite frontend, Python 3.12 runs gunicorn with one eventlet worker), a docker-compose.yml, and a .dockerignore. Chose Docker over Kubernetes, Rust and Snowflake.",
     challenges: "Docker isn't installed here, so the build is untested. Compose maps port 6967 to 2167 because the CORS allowlist only permits localhost:6967, and the backend must stay at one worker since session state is in memory.",
@@ -265,7 +265,7 @@ const entries = [
   },
   {
     date: "2026-10-06",
-    duration: 1,
+    duration: 2,
     category: "Testing & Debugging",
     description: "Audited the codebase against the kanban board and moved six unstarted cards from In progress back to Ready.",
     challenges: "The backend only relays key-exchange events and stores ciphertext; the frontend has no crypto yet. Issue #1 (backend decrypts by key) contradicts the E2E design and should be rewritten.",
@@ -279,7 +279,7 @@ const entries = [
   },
   {
     date: "2026-10-02",
-    duration: 5.5,
+    duration: 11.25,
     category: "Documentation",
     description: "Built out the GitHub kanban board with the GitHub CLI. Added 85 cards from the requirements doc, audited the code for half-built features, and added 10 Ready cards for the gaps. Set Priority (P0-P2) and Size (XS-XL) on every card and wrote a legend in the board README.",
     challenges: "Draft cards can't hold labels, so I used Priority and Size fields. The audit found no tests, no host check on the cluster route, and a wrong frontend folder in render.yaml. Next: frontend crypto and the P0 security cards.",
@@ -299,7 +299,7 @@ const entries = [
   },
   {
     "date": "2026-09-25",
-    duration: 0.5,
+    duration: 1,
     category: "Creating kanban",
     description: "Creating the project's kanban- adding issues and work in past/present/future stages of the project.",
     challenges: "Remembering issues that were fixed without documentation.",
@@ -307,21 +307,21 @@ const entries = [
   },
   {
     date: "2026-09-19",
-    duration: 1,
+    duration: 2,
     category: "Research",
     description: "Deepening my understanding of end-to-end encryption by watching a series of YouTube videos and reviewing real-world implementations to better grasp both the technology and its legal considerations.",
     challenges: "Integrating AI still requires users to rely on an open model provider such as `@huggingface/`, which makes the setup process more tedious and expensive than ideal.",
   },
   {
     date: "2026-09-19",
-    duration: 2,
+    duration: 4,
     category: "Coding",
     description: "Used a typescript API to show a .pptx revelant to \"CISC-4900 Popular Vote\" Presentation on HTML",
     challenges: "Black screen in frame, Frame duplication bug, clean no scroll-bar approach. Fixed: `fetch(PPTX_URL).then((res) => res.arrayBuffer()).then((buffer) => {if (!cancelled) previewer.preview(buffer);});` duplicated buffer.",
   },
   {
     date: "2026-09-18",
-    duration: 6,
+    duration: 12.25,
     category: "Coding",
     description: "Implemented backend support for encrypted sessions: key-exchange socket events, an encrypted session flag, ciphertext passthrough on submissions, and a client-side cluster branch.",
     challenges: "Frontend lives in a separate repo, and with no migration file the encrypted column write had to be best-effort.",
@@ -329,7 +329,7 @@ const entries = [
   },
   {
     date: "2026-09-17",
-    duration: 2,
+    duration: 4,
     category: "Documentation & Refactor",
     description: "Wrote a design document update with Mermaid diagrams (architecture, ER, state machine, encrypted-session sequence) reconciling the outdated v4.0 PDF with the current Flask/Supabase stack, then split the repo into backend/ and frontend/ folders, sourcing the missing frontend from a sibling project copy.",
     challenges: "The old render.yaml and frontend package.json scripts still referenced a Node server/ folder from before the Flask port, had to fix those instead of just relocating them as-is.",
@@ -337,7 +337,7 @@ const entries = [
   },
   {
     date: "2026-09-16",
-    duration: 2,
+    duration: 4,
     category: "Thinking/Deciding",
     description: "Drafted an E2E encryption and client-side clustering plan for PopularVote per Prof. Chuang's advice, so the server and Supabase never see plaintext.",
     challenges: "Gemini can't cluster ciphertext, so local embeddings must replace it for encrypted sessions, with a catch-up pass on moderator reconnect.",
@@ -351,7 +351,7 @@ const entries = [
   },
   {
     date: "2026-09-14",
-    duration: 3,
+    duration: 6,
     category: "Coding",
     description: "Ported the backend from Node/Express to Python/Flask.",
     challenges: "Rebuilding session middleware and CORS setup without Express's request helpers.",
@@ -359,13 +359,13 @@ const entries = [
   },
   {
     date: "2026-09-13",
-    duration: 1,
+    duration: 2,
     category: "Research, Training, Learning",
     description: "Watched videos for the move from Node to Flask. Flask: Tech With Tim (https://www.youtube.com/watch?v=xIgPMguqyws). Rate limit, gunicorn: Turtle Code (https://www.youtube.com/watch?v=-qMVefwWxaQ) and Rob Does Coding (https://www.youtube.com/watch?v=i5Ow7SQl9u8). Found in my YouTube watch history.",
   },
   {
     date: "2026-09-12",
-    duration: 1.5,
+    duration: 3,
     category: "Testing & Debugging",
     description: "Verified hydrate() correctly rebuilds in-memory sessions from Supabase after a simulated restart.",
     challenges: "Had to fake a mid-flight session (OPEN phase with unanswered clusters) to actually exercise the rebuild path.",
@@ -373,7 +373,7 @@ const entries = [
   },
   {
     date: "2026-09-10",
-    duration: 2.5,
+    duration: 5,
     category: "Coding",
     description: "Implemented SessionManager's in-memory dict and the write-through pattern to Supabase.",
     challenges: "Deciding where the single source of truth lives when both memory and Postgres can be read from.",
@@ -387,7 +387,7 @@ const entries = [
   },
   {
     date: "2026-09-08",
-    duration: 2,
+    duration: 4,
     category: "Coding",
     description: "Scaffolded the Flask app structure: routes/, managers/, database/ packages and blueprint registration.",
     challenges: "Wiring four blueprints under one /api prefix without circular imports.",
@@ -395,7 +395,7 @@ const entries = [
   },
   {
     date: "2026-09-06",
-    duration: 1.5,
+    duration: 3,
     category: "Documentation",
     description: "Started BACKEND_OVERVIEW.docx, drafted the data model section covering sessions/submissions/clusters.",
     challenges: "Keeping the snake_case (DB) vs camelCase (JSON/Gemini) naming straight while writing it up.",
@@ -403,7 +403,7 @@ const entries = [
   },
   {
     date: "2026-09-04",
-    duration: 1,
+    duration: 2,
     category: "Supervisor discussion",
     description: "Met with course instructor to review project scope and confirm the semester deliverables.",
     challenges: "Narrowing scope so the AI clustering feature is achievable within the semester.",
@@ -411,7 +411,7 @@ const entries = [
   },
   {
     date: "2026-09-02",
-    duration: 1,
+    duration: 2,
     category: "Research, Training, Learning",
     description: "Read through the CISC 4900 project proposal guidelines and drafted a rough deliverables timeline.",
     challenges: "Estimating how much time the AI/clustering layer would take without having built one before.",
@@ -419,7 +419,7 @@ const entries = [
   },
   {
     date: "2026-08-31",
-    duration: 1,
+    duration: 2,
     category: "Design",
     description: "Reviewed the capstone rubric and sketched an initial system architecture for the PopularVote build (from over the summer).",
     challenges: "Deciding how much of the existing PopularVote product to reuse vs. rebuild for the course version.",
