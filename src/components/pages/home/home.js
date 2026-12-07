@@ -320,7 +320,7 @@ const Home = () => {
                 <li className="is-active">Marqed Portfolio</li>
                 <li>PopularVote</li>
                 <li>Calisigh</li>
-                <li>Gallery</li>
+                <li>Pets</li>
                 <li>TimeRabbit</li>
               </ul>
             </aside>
@@ -362,7 +362,7 @@ const Home = () => {
                     <FloatingRectangle
                       className="ae-floating-rectangle--gallery"
                       to="/Gallery"
-                      label="Gallery"
+                      label="Pets"
                     />
                     <FloatingRectangle
                       className="ae-floating-rectangle--contact"

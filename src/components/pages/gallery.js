@@ -20,14 +20,14 @@ const PetsArray = [
 const Gallery = () => {
       // Sets the browser tab title when the page loads
       useEffect(() => {
-        document.title = "Marqed's Gallery";
+        document.title = "Marqed's Pets";
       }, []);
     return (
         <>
             <Navbar />
             <div className="gallery-page">
                 <h1 className="workspace-page-title gallery-page-title">
-                    <span className="workspace-page-title-text">Gallery</span>
+                    <span className="workspace-page-title-text">Pets</span>
                 </h1>
                 <div className="gallery-grid">
                     {/* Reveal sits outside the card because .gallery-card has its own hover transform. */}
