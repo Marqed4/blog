@@ -188,3 +188,19 @@ input,
 textarea {
   font-variant-ligatures: none;
 }
+
+/* View transitions between pages and for the theme sweep.
+   The page title keeps one name on every page, so it glides to its new place. The tape gets its own name so it
+   stays where it is instead of fading with the page. The base page layer is left to the browser's cross-fade,
+   and the theme sweep animates it from script (see applyThemeAnimated in theme.js). */
+.ae-site .workspace-page-title-text { view-transition-name: page-title; }
+html[data-vt-card] .ae-site .workspace-page-title-text { view-transition-name: none; }
+.ae-tape { view-transition-name: ae-tape; }
+::view-transition-group(page-title) { animation-duration: 500ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}

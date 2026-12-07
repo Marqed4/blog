@@ -98,6 +98,26 @@ export const applyTheme = (theme) => {
   root.style.setProperty("--ae-accent", theme.stroke);
 };
 
+// Same as applyTheme, but the new colors grow out of the last click as a circle (View Transition API).
+// It falls back to a plain change when the browser has no View Transitions, when the visitor asked for less motion,
+// and while a sweep is already running (dragging a color picker fires many changes, and only the first one sweeps).
+let pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+window.addEventListener("pointerdown", (e) => { pointer = { x: e.clientX, y: e.clientY }; }, true);
+let sweeping = false;
+export const applyThemeAnimated = (theme) => {
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!document.startViewTransition || calm || sweeping) { applyTheme(theme); return; }
+  sweeping = true;
+  const { x, y } = pointer;
+  const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+  const transition = document.startViewTransition(() => applyTheme(theme));
+  transition.ready.then(() => document.documentElement.animate(
+    { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+    { duration: 700, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" },
+  )).catch(() => {});
+  transition.finished.finally(() => { sweeping = false; });
+};
+
 // Clears saved colors, applies the defaults, returns them
 export const resetTheme = () => {
   try {
@@ -107,6 +127,6 @@ export const resetTheme = () => {
     /* noop */
   }
   const theme = { ...DEFAULT_THEME };
-  applyTheme(theme);
+  applyThemeAnimated(theme);
   return theme;
 };

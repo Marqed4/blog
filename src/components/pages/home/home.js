@@ -6,7 +6,7 @@ import { Link, useLocation } from "react-router-dom";
 import { subscribeNow } from "../../layout/nowplaying.js";
 import { ProjectsArray } from "../projects.js";
 import LeetCodeDex from "./leetcode.js";
-import { applyTheme, loadTheme, resetTheme, saveTheme } from "../../../theme.js";
+import { applyThemeAnimated, loadTheme, resetTheme, saveTheme } from "../../../theme.js";
 
 import Navbar from "../../layout/navbar.js";
 import Footer from "../../layout/footer.jsx";
@@ -170,7 +170,7 @@ const Home = () => {
     const next = { ...theme, [key]: event.target.value };
     setTheme(next);
     saveTheme(next);
-    applyTheme(next);
+    applyThemeAnimated(next);
   };
 
   // Reset: resetTheme clears storage, applies defaults and returns them for state

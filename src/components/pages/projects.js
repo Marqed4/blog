@@ -1,6 +1,7 @@
 // Projects page (route /Projects): a featured card on top, then a grid of the rest. Each card links to that project's own page.
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { glideTo } from "../layout/glide.js";
 import Navbar from "../layout/navbar.js";
 import Footer from "../layout/footer.jsx"
 import Reveal from "../layout/reveal.js"
@@ -89,11 +90,26 @@ Redirecting the user to a page with more about that project.
 */
 // index only controls how late Reveal animates the card in
 // The Live site / Source buttons sit outside the Link so no link is nested inside another link.
-const ProjectCard = ({ project, index }) => (
+const ProjectCard = ({ project, index }) => {
+  const navigate = useNavigate();
+  const route = "/" + project.title.replace(/\s+/g, "");
+  return (
   <Reveal key={project.id} index={index} className={`project-wrapper${project.featured ? " project-wrapper--featured" : ""}`}>
     <Link
       // Route path is the title with spaces removed ("Diva FFMPEG" -> /DivaFFMPEG)
       to={"/" + project.title.replace(/\s+/g, "")}
+      // The card's name slides into the next page's title. Only the clicked card gets the shared name, and only for
+      // a moment, so two elements never share it. html[data-vt-card] turns off the old page's own title name meanwhile.
+      onClick={(e) => {
+        const name = e.currentTarget.querySelector(".project-name");
+        glideTo(navigate, route, () => {
+          if (!name) return undefined;
+          name.style.viewTransitionName = "page-title";
+          document.documentElement.dataset.vtCard = "1";
+          // Runs once the new page is on screen: the new page's title takes the name back
+          return () => { name.style.viewTransitionName = ""; delete document.documentElement.dataset.vtCard; };
+        })(e);
+      }}
       className={`project-card${project.featured ? " project-card--featured" : ""}`}
     >
       <img
@@ -123,6 +139,7 @@ const ProjectCard = ({ project, index }) => (
     </div>
   </Reveal>
 );
+};
 
 const Projects = () => {
   // Sets the browser tab title when the page loads
