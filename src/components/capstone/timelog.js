@@ -427,6 +427,9 @@ const entries = [
   },
 ];
 
+// Newest first no matter what order entries were typed in (the sort keeps same-day entries in the order written)
+entries.sort((a, b) => b.date.localeCompare(a.date));
+
 // Adds up all hours. Bad or missing values count as 0. That avoids NaN totals.
 const totalHours = entries.reduce((sum, e) => sum + (Number(e.duration) || 0), 0);
 
@@ -447,7 +450,7 @@ const weeklyHours = (() => {
   // Figure out how many weeks of entries there actually are
   let lastWeekIndex = 0;
   for (const e of entries) {
-    const days = Math.floor((toLocalDate(e.date) - semesterStartDate) / MS_PER_DAY);
+    const days = Math.round((toLocalDate(e.date) - semesterStartDate) / MS_PER_DAY);
     const weekIndex = Math.floor(days / 7);
     if (weekIndex > lastWeekIndex) lastWeekIndex = weekIndex;
   }
@@ -455,7 +458,7 @@ const weeklyHours = (() => {
   // One bucket per week, sum durations into the right bucket
   const buckets = Array.from({ length: lastWeekIndex + 1 }, () => 0);
   for (const e of entries) {
-    const days = Math.floor((toLocalDate(e.date) - semesterStartDate) / MS_PER_DAY);
+    const days = Math.round((toLocalDate(e.date) - semesterStartDate) / MS_PER_DAY);
     const weekIndex = Math.floor(days / 7);
     if (weekIndex >= 0 && weekIndex < buckets.length) {
       buckets[weekIndex] += Number(e.duration) || 0;
@@ -464,8 +467,9 @@ const weeklyHours = (() => {
 
   // Attach each bucket's own date range for the label
   return buckets.map((hours, i) => {
-    const start = new Date(semesterStartDate.getTime() + i * 7 * MS_PER_DAY);
-    const end = new Date(semesterStartDate.getTime() + (i * 7 + 6) * MS_PER_DAY);
+    // Add whole calendar days, not 24 hour blocks, so the labels stay right after the clocks change in November
+    const start = new Date(semesterStartDate.getFullYear(), semesterStartDate.getMonth(), semesterStartDate.getDate() + i * 7);
+    const end = new Date(semesterStartDate.getFullYear(), semesterStartDate.getMonth(), semesterStartDate.getDate() + i * 7 + 6);
     return { week: i + 1, start, end, hours };
   });
 })();

@@ -85,3 +85,15 @@ for (const width of WIDTHS) {
     });
   });
 }
+
+test("time log: weekly table is in calendar order and entries are newest first", async ({ page }) => {
+  await page.goto("/CISC-4900-PopularVote-TimeLog");
+  const rows = await page.locator(".timelog-section table tbody tr").allTextContents();
+  expect(rows[0]).toContain("Aug 28 - Sep 3");
+  // Weeks after the November clock change must still start on a Friday-to-Thursday boundary
+  expect(rows.some((r) => r.includes("Week 11") && r.includes("Nov 6 - Nov 12"))).toBe(true);
+  // Only the entries showing on screen (the print copy of the list is hidden)
+  const dates = (await page.locator(".timelog-entry-date:visible").allTextContents()).map((t) => new Date(t).getTime());
+  expect(dates.length).toBeGreaterThan(1);
+  expect(dates).toEqual([...dates].sort((a, b) => b - a));
+});
