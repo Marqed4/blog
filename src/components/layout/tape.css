@@ -165,10 +165,6 @@ body { padding-bottom: var(--tape-clear, 0); }
 .ae-tape-hot-side { fill: var(--tape-c); stroke: var(--tape-c); }
 .ae-tape-gray-top { fill: #4b4b57; stroke: #4b4b57; }
 .ae-tape-gray-side { fill: #25252c; stroke: #25252c; }
-.ae-tape-light { fill: var(--tape-b); opacity: 0.85; }
-.ae-tape-stop-a { stop-color: var(--tape-a); }
-.ae-tape-stop-b { stop-color: var(--tape-b); }
-.ae-tape-stop-c { stop-color: var(--tape-c); }
 .ae-tape-deco { pointer-events: none; }
 
 /* Reels spin while playing (transform only), and stop when the tab is hidden */
@@ -302,7 +298,6 @@ body { padding-bottom: var(--tape-clear, 0); }
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
-.ae-tape-row { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .ae-tape-list {
   max-height: 140px;
