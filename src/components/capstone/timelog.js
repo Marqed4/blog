@@ -19,6 +19,13 @@ const SEMESTER_END = "2026-12-21";
 // 5. Only log days that have actually happened - don't log ahead of today.
 const entries = [
   {
+    date: "2026-12-07",
+    duration: 1,
+    category: "Documentation",
+    description: "Tightened the comments in session_store.py, session_manager.py, websocket_manager.py, crypto.js and foil-theme.css, trimmed a couple of stale doc files, and wrote Research Analysis.md answering the FNV collision question left open on Nov 27.",
+    challenges: "Still open from the research doc: the actual collision rate for FNV-based pipelines has not been measured against real session data.",
+  },
+  {
     date: "2026-12-01",
     duration: 0,
     category: "Other",
@@ -30,6 +37,12 @@ const entries = [
     category: "Coding",
     description: "Added the hash pipeline interface and wired it into clustering, changed the app fonts, added a GitHub Actions CI workflow, and rewrote the README again. Updated the PostgreSQL schema script and added cropped screenshots (plus uniform-size versions) of the landing page, host dashboard, privacy options, passcode panel and session summary.",
     challenges: "Not yet measured: how much hashing the clustering can take before the groups stop making sense. That is the research question I still owe.",
+  },
+  {
+    date: "2026-11-26",
+    duration: 0.5,
+    category: "Research, Training, Learning",
+    description: "Watched part of \"Complete GitHub Actions Course\" (DevOps Directive, https://www.youtube.com/watch?v=Xwpi0ITkL3U) on how a workflow runs lint, tests and a build on every push. Found in my YouTube watch history.",
   },
   {
     date: "2026-11-24",
@@ -89,6 +102,18 @@ const entries = [
     description: "Turned in the Demonstration Video for the course. This was about 3-4 hours. Homework, not counted in hours. ",
   },
   {
+    date: "2026-11-09",
+    duration: 2,
+    category: "Documentation",
+    description: "Recorded the demo in OBS, trimmed the recording in LosslessCut and edited it in After Effects.",
+  },
+  {
+    date: "2026-11-08",
+    duration: 2,
+    category: "Coding",
+    description: "Wrote a Playwright script that plays the three privacy tiers for the demo, and a log window that shows what goes over the wire.",
+  },
+  {
     date: "2026-11-07",
     duration: 0,
     category: "Other",
@@ -101,6 +126,24 @@ const entries = [
     description: "Added hashed identity rooms: a passcode-derived room key, a per-session user hash, and a key-check route so a mistyped passcode can be told apart from the real one. The sidebar history now shows a privacy tier badge (Normal, Encrypted or Hashed identity). Also reorganized the frontend components into folders, set up vitest, and added backend and frontend tests and a CHANGELOG.",
     challenges: "The sidebar never selected the encrypted and hashed_identity columns, so every saved session showed as Normal. Fixed. Not verified: whether both columns exist on the live Supabase sessions table. The tier wording also differs between the app and the badge.",
     reflection: "Writing tests for the badge is what exposed the missing columns.",
+  },
+  {
+    date: "2026-11-04",
+    duration: 1,
+    category: "Research, Training, Learning",
+    description: "Watched two videos for the React tests and the look switch: \"React Testing Library Tutorial #1\" (Net Ninja, https://www.youtube.com/watch?v=7dTTFW7yACQ) and \"View Transitions API first look\" (https://www.youtube.com/watch?v=lsXqparnx24). Found in my YouTube watch history.",
+  },
+  {
+    date: "2026-11-04",
+    duration: 3,
+    category: "Coding",
+    description: "Added the passcode card for Anonymous rooms, the footer and the Clear on exit setting. Wrote tests for the sidebar history and its privacy badge.",
+  },
+  {
+    date: "2026-11-03",
+    duration: 1,
+    category: "Coding",
+    description: "Added the Appearance box (ThemePicker) with the Foil and Playful looks and the look-switch animation. Moved the frontend components into home, host, participant, account, chat and shared folders.",
   },
   {
     date: "2026-11-02",
@@ -154,6 +197,12 @@ const entries = [
   },
   {
     date: "2026-10-22",
+    duration: 0.5,
+    category: "Research, Training, Learning",
+    description: "Watched \"Pytest Tutorial\" (Tech With Tim, https://www.youtube.com/watch?v=EgpLj86ZHFQ), for testing the Flask backend. Found in my YouTube watch history.",
+  },
+  {
+    date: "2026-10-22",
     duration: 1,
     category: "Testing & Debugging",
     description: "Fixed the site not loading data locally. The backend's service role key in .env was actually the anon key, so row level security denied every query and session loading failed. Also made the root npm run dev start Flask and Vite together, since it only ran the frontend and new sessions were stuck on the NEW placeholder.",
@@ -199,6 +248,12 @@ const entries = [
     description: "Added a Running with Docker section to the README and shortened the 10-02 entry.",
     challenges: "Docker isn't installed locally, so the documented steps are untested.",
     reflection: "Two or three sentences per field is enough for a log entry.",
+  },
+  {
+    date: "2026-10-06",
+    duration: 1,
+    category: "Research, Training, Learning",
+    description: "Watched two sets of videos for the encrypted rooms and Docker. Web Crypto: JSConf (https://www.youtube.com/watch?v=cZTHGPn1jdU) and Zariga Tongy (https://www.youtube.com/watch?v=Ps9rbkpaILQ). Docker: The Coding Sloth (https://www.youtube.com/watch?v=DQdB7wFEygo). Found in my YouTube watch history.",
   },
   {
     date: "2026-10-06",
@@ -301,6 +356,12 @@ const entries = [
     description: "Ported the backend from Node/Express to Python/Flask.",
     challenges: "Rebuilding session middleware and CORS setup without Express's request helpers.",
     reflection: "Flask's smaller footprint made the route handlers easier to reason about line by line.",
+  },
+  {
+    date: "2026-09-13",
+    duration: 1,
+    category: "Research, Training, Learning",
+    description: "Watched videos for the move from Node to Flask. Flask: Tech With Tim (https://www.youtube.com/watch?v=xIgPMguqyws). Rate limit, gunicorn: Turtle Code (https://www.youtube.com/watch?v=-qMVefwWxaQ) and Rob Does Coding (https://www.youtube.com/watch?v=i5Ow7SQl9u8). Found in my YouTube watch history.",
   },
   {
     date: "2026-09-12",
