@@ -555,6 +555,11 @@ const PopularVoteTimeLog = () => {
           <p className="timelog-tagline">
             Fall 2026 semester: {formatDate(SEMESTER_START)} - {formatDate(SEMESTER_END)}
           </p>
+          <p className="timelog-tagline">
+            Note on hours: my earlier entries understated the time I spent, because I only counted
+            the core task itself. I have revised them to include the time around it, such as setup,
+            reading, testing, fixing and rework.
+          </p>
         </div>
 
         <div className="timelog-summary">
