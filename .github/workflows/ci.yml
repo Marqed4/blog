@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # House rule: no em dashes in the source
+      - name: No em dashes in src
+        run: |
+          if grep -rn $'\u2014' src --include=*.js --include=*.css --include=*.json; then
+            echo "Found an em dash. Use a period, comma or 'and' instead."
+            exit 1
+          fi
+
+      - name: Build
+        run: npm run build
+        env:
+          CI: "false"
+
+      - run: npx playwright install --with-deps chromium
+
+      - name: Browser tests
+        run: npm run test:e2e
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7

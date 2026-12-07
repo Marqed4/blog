@@ -25,3 +25,7 @@ yarn-error.log*
 **/resources/art/Don't Upload
 CONTEXT.md
 .vscode/
+
+# Playwright output
+/playwright-report
+/test-results
