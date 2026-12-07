@@ -19,6 +19,13 @@ const spy = () => {
 
 test.use({ viewport: { width: 1280, height: 800 } });
 
+// Sets the first color picker in the Character panel, the way a visitor choosing a color would
+const pickColor = (page) => page.evaluate(() => {
+  const input = document.querySelector("input[type=color]");
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(input, "#22cc88");
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+});
+
 test("a top bar link glides, and the tape gets its own layer", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(spy);
@@ -78,11 +85,7 @@ test("changing the theme colors sweeps, and the colors end up applied", async ({
   await page.goto("/");
   await page.evaluate(spy);
   const before = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--b-shift"));
-  await page.evaluate(() => {
-    const input = document.querySelector("input[type=color]");
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(input, "#22cc88");
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-  });
+  await pickColor(page);
   await expect.poll(() => page.evaluate(() => window.__vt.starts)).toBeGreaterThanOrEqual(1);
   await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--b-shift"))).not.toBe(before);
 });
@@ -91,10 +94,6 @@ test("theme change with reduced motion is instant", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await page.evaluate(spy);
-  await page.evaluate(() => {
-    const input = document.querySelector("input[type=color]");
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(input, "#22cc88");
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-  });
+  await pickColor(page);
   expect(await page.evaluate(() => window.__vt.starts)).toBe(0);
 });

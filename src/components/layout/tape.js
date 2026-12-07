@@ -289,13 +289,29 @@ const Tape = () => {
   // The list key opens the controls panel too, because the list lives in it
   const toggleList = () => { if (!shown) { setExpanded(true); setListOpen(true); } else setListOpen(!listOpen); };
   const toEditor = () => navigate("/", { state: { tab: "composition" } });
-  const label = spin ? spin.text : status === "error" ? "Can't play this. Skipping" : status === "loading" ? "Loading"
-    : status === "idle" ? VIBES : look === "idle" ? "" : info.title || "";
+  // The song line: the roll while shuffling, then the status, then the title. idleText is what shows before the first press.
+  const titleFor = (idleText) => (spin ? spin.text : status === "error" ? "Can't play this. Skipping" : status === "loading" ? "Loading"
+    : status === "idle" ? idleText : info.title || "");
+  // On the cassette the title fades out with the tape (look "idle"), the deck strip always shows it
+  const label = !spin && look === "idle" ? "" : titleFor(VIBES);
 
   // Escape closes the controls and puts focus back on the toggle
   const keys = (e) => {
     if (e.key === "Escape" && shown) { setExpanded(false); setListOpen(false); toggleBtn.current?.focus(); }
   };
+  // The deck (knob and keys) and the real controls laid over it are the same on the cassette and on the deck strip
+  const deckDrawing = <Deck><Knob volume={volume} /><Keys shuffling={!!spin} listOpen={listOpen} playing={playing} paused={status === "paused"} editor={canEdit} /></Deck>;
+  const deckControls = (
+    <>
+      <input type="range" className="ae-tape-knob" min="0" max="100" value={volume} aria-label="Volume"
+        onChange={(e) => setVolume(Number(e.target.value))} onPointerDown={() => setDragging(true)} />
+      <button type="button" className="ae-tape-shuffle" aria-label="Shuffle, play a random track" onClick={shuffle} />
+      <button type="button" className="ae-tape-list-key" aria-label="Track list" aria-expanded={shown && listOpen} onClick={toggleList} />
+      <button type="button" className="ae-tape-editor" aria-label="View in editor" disabled={!canEdit} onClick={toEditor} />
+      <button type="button" className="ae-tape-pause" aria-label="Pause" aria-pressed={status === "paused"} onClick={pauseKey} />
+      <button type="button" className="ae-tape-play" aria-label="Play" aria-pressed={playing} onClick={playKey} />
+    </>
+  );
   const classes = ["ae-site ae-tape", `is-${look}`, spin && "is-shuffling", isVideo && "is-video", over && "is-over", !onHome && "is-deck", slot && "is-home-slot", playing && "is-playing", away && "is-away"];
 
   // Layout, top to bottom: YouTube card, SoundCloud player (hidden), screen reader line, controls
@@ -312,19 +328,11 @@ const Tape = () => {
       )}
       {!onHome && (
         <div className="ae-tape-deck">
-          <p className="ae-tape-deck-title">{spin ? spin.text : status === "error" ? "Can't play this. Skipping" : status === "loading" ? "Loading" : status === "idle" ? "vibes & scores" : info.title || ""}</p>
+          <p className="ae-tape-deck-title">{titleFor("vibes & scores")}</p>
           <div className="ae-tape-deckbar">
             <div className="ae-tape-deckinner">
-              <svg viewBox="0 0 264 196" aria-hidden="true">
-                <Deck><Knob volume={volume} /><Keys shuffling={!!spin} listOpen={listOpen} playing={playing} paused={status === "paused"} editor={canEdit} /></Deck>
-              </svg>
-              <input type="range" className="ae-tape-knob" min="0" max="100" value={volume} aria-label="Volume"
-                onChange={(e) => setVolume(Number(e.target.value))} onPointerDown={() => setDragging(true)} />
-              <button type="button" className="ae-tape-shuffle" aria-label="Shuffle, play a random track" onClick={shuffle} />
-              <button type="button" className="ae-tape-list-key" aria-label="Track list" aria-expanded={shown && listOpen} onClick={toggleList} />
-              <button type="button" className="ae-tape-editor" aria-label="View in editor" disabled={!canEdit} onClick={toEditor} />
-              <button type="button" className="ae-tape-pause" aria-label="Pause" aria-pressed={status === "paused"} onClick={pauseKey} />
-              <button type="button" className="ae-tape-play" aria-label="Play" aria-pressed={playing} onClick={playKey} />
+              <svg viewBox="0 0 264 196" aria-hidden="true">{deckDrawing}</svg>
+              {deckControls}
             </div>
           </div>
         </div>
@@ -337,7 +345,7 @@ const Tape = () => {
           <Shell><Reel cx={76} /><Reel cx={188} /></Shell>
           <Screw cx={20} cy={20} angle={0} /><Screw cx={244} cy={20} angle={35} />
           <Screw cx={20} cy={116} angle={-20} /><Screw cx={244} cy={116} angle={70} />
-          <Deck><Knob volume={volume} /><Keys shuffling={!!spin} listOpen={listOpen} playing={playing} paused={status === "paused"} editor={canEdit} /></Deck>
+          {deckDrawing}
         </svg>
         {badge && (
           <span key={badge.n} className={badge.pause ? "ae-tape-flash is-pause" : "ae-tape-flash"} aria-hidden="true">
@@ -347,13 +355,7 @@ const Tape = () => {
         <span className="ae-tape-title"><span key={spin ? spin.n : label} className={status === "idle" && !spin ? "ae-tape-vibes" : spin ? "ae-tape-spin" : label ? "ae-tape-land" : undefined}>{label}</span></span>
         <button type="button" className="ae-tape-toggle" ref={toggleBtn} aria-expanded={shown} aria-label="Music tape controls"
           onClick={() => setExpanded(!shown)} />
-        <input type="range" className="ae-tape-knob" min="0" max="100" value={volume} aria-label="Volume"
-          onChange={(e) => setVolume(Number(e.target.value))} onPointerDown={() => setDragging(true)} />
-        <button type="button" className="ae-tape-shuffle" aria-label="Shuffle, play a random track" onClick={shuffle} />
-        <button type="button" className="ae-tape-list-key" aria-label="Track list" aria-expanded={shown && listOpen} onClick={toggleList} />
-        <button type="button" className="ae-tape-editor" aria-label="View in editor" disabled={!canEdit} onClick={toEditor} />
-        <button type="button" className="ae-tape-pause" aria-label="Pause" aria-pressed={status === "paused"} onClick={pauseKey} />
-        <button type="button" className="ae-tape-play" aria-label="Play" aria-pressed={playing} onClick={playKey} />
+        {deckControls}
       </div>}
     </div>
   );
