@@ -1,9 +1,10 @@
-// The tape's expanded controls: play or pause, shuffle, the track list (to look at, not to pick from), a Skip
-// button for errors, and the credit link back to the song's own page (the services ask for it).
+// The tape's expanded panel: a volume slider (easier to drag on a phone than the knob), the track list
+// (to look at, not to pick from), and the credit link back to the song's own page (the services ask for it).
+// All the buttons (shuffle, list, view in editor, play) are keys on the recorder itself, see keys.js.
 // Shuffle is the only way to change song, so the list has no buttons. It only shows what is playing.
 import { useEffect, useRef } from "react";
 
-const Panel = ({ list, index, info, listOpen, error, playing, volume, on }) => {
+const Panel = ({ list, index, info, listOpen, volume, onVolume }) => {
   const url = list[index].url;
   const service = /soundcloud/.test(url) ? "SoundCloud" : "YouTube";
   // Keep the playing song in view when the list is long
@@ -14,15 +15,8 @@ const Panel = ({ list, index, info, listOpen, error, playing, volume, on }) => {
 
   return (
     <div className="ae-tape-panel" role="group" aria-label="Music controls">
-      <div className="ae-tape-row">
-        <button type="button" className="ae-button ae-button--small" onClick={on.play}>{playing ? "Pause" : "Play"}</button>
-        <button type="button" className="ae-button ae-button--small" aria-label="Shuffle, play a random track" onClick={on.shuffle}>Shuffle</button>
-        <button type="button" className="ae-button ae-button--small" aria-expanded={listOpen} onClick={on.list}>List</button>
-        {on.editor && <button type="button" className="ae-button ae-button--small" onClick={on.editor}>View in editor</button>}
-        {error && <button type="button" className="ae-button ae-button--small" onClick={on.shuffle}>Skip</button>}
-      </div>
       <input type="range" className="ae-tape-vol" min="0" max="100" value={volume} aria-label="Volume"
-        onChange={(e) => on.volume(Number(e.target.value))} />
+        onChange={(e) => onVolume(Number(e.target.value))} />
       {listOpen && (
         <ol className="ae-tape-list" aria-label="Playlist, shuffle picks the song">
           {list.map((t, i) => (

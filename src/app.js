@@ -78,6 +78,7 @@ import Guide from "./components/layout/guide.js";
 // <---- Music Tape ---->
 import './components/layout/tape.css';
 import Tape from "./components/layout/tape.js";
+import { useMusic } from "./components/layout/tapevisible.js";
 
 
 // Why internal links use react-router's <Link> and not <a href>:
@@ -103,6 +104,8 @@ const ScrollToTop = () => {
 
 // App: parallax content + route table
 const App = () => {
+  // The Music button in the navbar turns the tape on or off
+  const musicOn = useMusic();
   // Mouse position as -0.5..0.5 from the screen center (updated in the mousemove effect)
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
@@ -169,7 +172,7 @@ const App = () => {
         </Routes>
       </motion.div>
       <Guide />
-      <Tape />
+      {musicOn && <Tape />}
     </>
   );
 };

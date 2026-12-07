@@ -1,5 +1,5 @@
 // The deck strip under the cassette. It holds the knob and the key (passed as children)
-// and draws the groove with its small light, which is decoration only.
+// The rest of the strip is the row of keys (passed as a child too).
 const Deck = ({ children }) => (
   <>
     <defs>
@@ -16,10 +16,6 @@ const Deck = ({ children }) => (
     </defs>
     <rect x="6" y="134" width="252" height="52" rx="10" fill="url(#ae-g-deck)" stroke="#0a0a0d" />
     <rect x="6" y="134" width="252" height="52" rx="10" fill="url(#ae-g-bevel-deck)" opacity=".7" />
-    <g aria-hidden="true" className="ae-tape-deco">
-      <rect x="92" y="152" width="70" height="16" rx="8" fill="#0b0b0f" stroke="#fff" strokeOpacity=".1" />
-      <rect className="ae-tape-light" x="98" y="158" width="14" height="4" rx="2" />
-    </g>
     {children}
   </>
 );

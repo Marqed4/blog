@@ -11,7 +11,7 @@ import Reel from "./reel.js";
 import Screw from "./screw.js";
 import Deck from "./deck.js";
 import Knob from "./knob.js";
-import Key from "./key.js";
+import Keys from "./keys.js";
 import Panel from "./panel.js";
 
 // Shown on the cassette label until the first track has played (the surfer emoji is written as code points)
@@ -90,6 +90,12 @@ const Tape = () => {
     else if (status === "playing") player.current.pause();
     else if (status === "paused") player.current.play();
   };
+  // The deck's own keys: play starts or resumes, pause pauses. A key that is already down does nothing.
+  const playKey = () => {
+    if (status === "idle" || status === "error") shuffle();
+    else if (status === "paused") player.current.play();
+  };
+  const pauseKey = () => { if (status === "playing") player.current.pause(); };
   // Left click on the cassette body pauses or resumes, and flashes a badge: two bars for pause, a triangle for play
   const [badge, setBadge] = useState(null);
   const bodyClick = (e) => {
@@ -278,14 +284,19 @@ const Tape = () => {
   const shown = expanded || status === "error";
   const isVideo = status !== "idle" && providerOf(list[index].url) === "youtube";
   const over = isVideo && !slot;
+  // The editor key only works while the video card is over the cassette
+  const canEdit = over;
+  // The list key opens the controls panel too, because the list lives in it
+  const toggleList = () => { if (!shown) { setExpanded(true); setListOpen(true); } else setListOpen(!listOpen); };
+  const toEditor = () => navigate("/", { state: { tab: "composition" } });
   const label = spin ? spin.text : status === "error" ? "Can't play this. Skipping" : status === "loading" ? "Loading"
     : status === "idle" ? VIBES : look === "idle" ? "" : info.title || "";
 
   // Escape closes the controls and puts focus back on the toggle
   const keys = (e) => {
-    if (e.key === "Escape" && shown) { setExpanded(false); setListOpen(false); toggleBtn.current.focus(); }
+    if (e.key === "Escape" && shown) { setExpanded(false); setListOpen(false); toggleBtn.current?.focus(); }
   };
-  const classes = ["ae-site ae-tape", `is-${look}`, spin && "is-shuffling", isVideo && "is-video", over && "is-over", slot && "is-home-slot", playing && "is-playing", away && "is-away"];
+  const classes = ["ae-site ae-tape", `is-${look}`, spin && "is-shuffling", isVideo && "is-video", over && "is-over", !onHome && "is-deck", slot && "is-home-slot", playing && "is-playing", away && "is-away"];
 
   // Layout, top to bottom: YouTube card, SoundCloud player (hidden), screen reader line, controls
   // panel (only when expanded), then the cassette: the drawing with the real controls over it.
@@ -297,11 +308,28 @@ const Tape = () => {
       <p className="ae-tape-live" role="status" aria-live="polite">{info.title ? `Now playing: ${info.title}` : ""}</p>
       {over && playing && hover && <span className="ae-tape-hint"><span>move your mouse</span></span>}
       {shown && (
-        <Panel list={list} index={index} info={info} listOpen={listOpen} error={status === "error"} playing={playing} volume={volume}
-          on={{ list: () => setListOpen(!listOpen), shuffle,
-            editor: isVideo && !slot ? () => navigate("/", { state: { tab: "composition" } }) : null, play: press, volume: setVolume }} />
+        <Panel list={list} index={index} info={info} listOpen={listOpen} volume={volume} onVolume={setVolume} />
       )}
-      <div className="ae-tape-frame" onClick={bodyClick}
+      {!onHome && (
+        <div className="ae-tape-deck">
+          <p className="ae-tape-deck-title">{spin ? spin.text : status === "error" ? "Can't play this. Skipping" : status === "loading" ? "Loading" : status === "idle" ? "vibes & scores" : info.title || ""}</p>
+          <div className="ae-tape-deckbar">
+            <div className="ae-tape-deckinner">
+              <svg viewBox="0 0 264 196" aria-hidden="true">
+                <Deck><Knob volume={volume} /><Keys shuffling={!!spin} listOpen={listOpen} playing={playing} paused={status === "paused"} editor={canEdit} /></Deck>
+              </svg>
+              <input type="range" className="ae-tape-knob" min="0" max="100" value={volume} aria-label="Volume"
+                onChange={(e) => setVolume(Number(e.target.value))} onPointerDown={() => setDragging(true)} />
+              <button type="button" className="ae-tape-shuffle" aria-label="Shuffle, play a random track" onClick={shuffle} />
+              <button type="button" className="ae-tape-list-key" aria-label="Track list" aria-expanded={shown && listOpen} onClick={toggleList} />
+              <button type="button" className="ae-tape-editor" aria-label="View in editor" disabled={!canEdit} onClick={toEditor} />
+              <button type="button" className="ae-tape-pause" aria-label="Pause" aria-pressed={status === "paused"} onClick={pauseKey} />
+              <button type="button" className="ae-tape-play" aria-label="Play" aria-pressed={playing} onClick={playKey} />
+            </div>
+          </div>
+        </div>
+      )}
+      {onHome && <div className="ae-tape-frame" onClick={bodyClick}
         onPointerEnter={(e) => { if (e.pointerType !== "touch") setHover(true); }} onPointerLeave={() => setHover(false)}
         onFocus={(e) => { if (e.target.matches(":focus-visible")) setFocus(true); }}
         onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocus(false); }}>
@@ -309,7 +337,7 @@ const Tape = () => {
           <Shell><Reel cx={76} /><Reel cx={188} /></Shell>
           <Screw cx={20} cy={20} angle={0} /><Screw cx={244} cy={20} angle={35} />
           <Screw cx={20} cy={116} angle={-20} /><Screw cx={244} cy={116} angle={70} />
-          <Deck><Knob volume={volume} /><Key down={playing} /></Deck>
+          <Deck><Knob volume={volume} /><Keys shuffling={!!spin} listOpen={listOpen} playing={playing} paused={status === "paused"} editor={canEdit} /></Deck>
         </svg>
         {badge && (
           <span key={badge.n} className={badge.pause ? "ae-tape-flash is-pause" : "ae-tape-flash"} aria-hidden="true">
@@ -321,8 +349,12 @@ const Tape = () => {
           onClick={() => setExpanded(!shown)} />
         <input type="range" className="ae-tape-knob" min="0" max="100" value={volume} aria-label="Volume"
           onChange={(e) => setVolume(Number(e.target.value))} onPointerDown={() => setDragging(true)} />
-        <button type="button" className="ae-tape-play" aria-label={playing ? "Pause" : "Play"} onClick={press} />
-      </div>
+        <button type="button" className="ae-tape-shuffle" aria-label="Shuffle, play a random track" onClick={shuffle} />
+        <button type="button" className="ae-tape-list-key" aria-label="Track list" aria-expanded={shown && listOpen} onClick={toggleList} />
+        <button type="button" className="ae-tape-editor" aria-label="View in editor" disabled={!canEdit} onClick={toEditor} />
+        <button type="button" className="ae-tape-pause" aria-label="Pause" aria-pressed={status === "paused"} onClick={pauseKey} />
+        <button type="button" className="ae-tape-play" aria-label="Play" aria-pressed={playing} onClick={playKey} />
+      </div>}
     </div>
   );
 };

@@ -159,6 +159,12 @@ body { padding-bottom: var(--tape-clear, 0); }
 .ae-tape-ring { stroke: var(--tape-a); }
 .ae-tape-line { stroke: var(--tape-b); stroke-opacity: 0.7; }
 .ae-tape-notch { fill: var(--tape-a); }
+/* Deck keys: a lighter top face over a darker front edge, same-colored strokes only round the corners */
+.ae-tape-well { fill: #06060a; }
+.ae-tape-hot-top { fill: var(--tape-b); stroke: var(--tape-b); }
+.ae-tape-hot-side { fill: var(--tape-c); stroke: var(--tape-c); }
+.ae-tape-gray-top { fill: #4b4b57; stroke: #4b4b57; }
+.ae-tape-gray-side { fill: #25252c; stroke: #25252c; }
 .ae-tape-light { fill: var(--tape-b); opacity: 0.85; }
 .ae-tape-stop-a { stop-color: var(--tape-a); }
 .ae-tape-stop-b { stop-color: var(--tape-b); }
@@ -181,7 +187,11 @@ body { padding-bottom: var(--tape-clear, 0); }
 
 /* Real controls laid over the drawing. Positions are the drawing's coordinates as percents. */
 .ae-tape-toggle,
+.ae-tape-pause,
 .ae-tape-play,
+.ae-tape-shuffle,
+.ae-tape-list-key,
+.ae-tape-editor,
 .ae-tape-knob {
   position: absolute;
   margin: 0;
@@ -192,10 +202,24 @@ body { padding-bottom: var(--tape-clear, 0); }
 }
 
 .ae-tape-toggle { left: 17.4%; top: 27.6%; width: 65.2%; height: 23.5%; border-radius: 8px; }
-.ae-tape-play { left: 66.7%; top: 71.9%; width: 24.2%; height: 14.3%; border-radius: 6px; }
+.ae-tape-shuffle,
+.ae-tape-list-key,
+.ae-tape-editor { top: 75%; width: 12.1%; height: 11.2%; border-radius: 5px; }
+.ae-tape-pause,
+.ae-tape-play { top: 74%; width: 9.8%; height: 13.3%; border-radius: 5px; }
+.ae-tape-shuffle { left: 30.3%; }
+.ae-tape-list-key { left: 44.3%; }
+.ae-tape-editor { left: 58.3%; }
+.ae-tape-pause { left: 72.3%; }
+.ae-tape-play { left: 84.1%; }
+.ae-tape-editor:disabled { cursor: default; }
 
 .ae-tape-toggle:focus-visible,
+.ae-tape-pause:focus-visible,
 .ae-tape-play:focus-visible,
+.ae-tape-shuffle:focus-visible,
+.ae-tape-list-key:focus-visible,
+.ae-tape-editor:focus-visible,
 .ae-tape-knob:focus-visible {
   outline: 2px solid var(--ae-accent-text);
   outline-offset: 2px;
@@ -328,3 +352,33 @@ body { padding-bottom: var(--tape-clear, 0); }
   .ae-tape-spin, .ae-tape-land { animation: none; }
   .ae-tape.is-playing .ae-tape-reel, .ae-tape.is-shuffling .ae-tape-reel { animation: none; }
 }
+
+/* Every page except Home: the video card sits on top, the recorder's deck strip (same keys and knob) right under it.
+   Nothing is drawn over the video. The strip is the bottom 52px of the cassette drawing, cut out. */
+.ae-tape.is-over.is-deck .ae-tape-video {
+  position: static;
+  width: min(264px, calc(100vw - 32px));
+  border-radius: 10px 10px 0 0;
+}
+
+.ae-tape-deck { width: min(264px, calc(100vw - 32px)); }
+
+.ae-tape-deck-title {
+  margin: 0;
+  padding: 6px 10px 4px;
+  background: var(--ae-panel-raised);
+  border: 1px solid var(--ae-panel-border);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  color: var(--ae-text);
+  font: 700 0.72rem/1.3 var(--site-font);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ae-tape.is-video .ae-tape-deck-title { border-radius: 0; }
+
+.ae-tape-deckbar { position: relative; width: 264px; height: 52px; overflow: hidden; }
+.ae-tape-deckinner { position: absolute; top: -134px; left: 0; width: 264px; }
+.ae-tape-deckinner svg { display: block; width: 100%; height: auto; overflow: visible; }
