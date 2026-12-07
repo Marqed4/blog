@@ -266,6 +266,13 @@ every *-description class site-wide */
   align-items: stretch;
 }
 
+/* Experience card: fills its grid column so it can't spill into the Education card */
+.ae-site .details-layout-exp {
+  width: auto;
+  max-width: none;
+  min-width: 0;
+}
+
 /* Details sub-cards: education, skills, contact */
 .ae-site .details-layout-edu,
 .ae-site .details-layout-int,
