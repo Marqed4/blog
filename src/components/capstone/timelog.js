@@ -35,7 +35,7 @@ const entries = [
     date: "2026-11-27",
     duration: 10.25,
     category: "Coding",
-    description: "Added the hash pipeline interface and wired it into clustering, changed the app fonts, added a GitHub Actions CI workflow, and rewrote the README again. Updated the PostgreSQL schema script and added cropped screenshots (plus uniform-size versions) of the landing page, host dashboard, privacy options, passcode panel and session summary.",
+    description: "Built the hash pipeline interface and its unit tests (not yet wired into the app), changed the app fonts, added a GitHub Actions CI workflow, and rewrote the README again. Updated the PostgreSQL schema script and added cropped screenshots (plus uniform-size versions) of the landing page, host dashboard, privacy options, passcode panel and session summary.",
     challenges: "Not yet measured: how much hashing the clustering can take before the groups stop making sense. That is the research question I still owe.",
   },
   {
