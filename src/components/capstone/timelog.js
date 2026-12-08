@@ -433,50 +433,6 @@ entries.sort((a, b) => b.date.localeCompare(a.date));
 // Adds up all hours. Bad or missing values count as 0. That avoids NaN totals.
 const totalHours = entries.reduce((sum, e) => sum + (Number(e.duration) || 0), 0);
 
-// Turns a "YYYY-MM-DD" string into a Date at local midnight, so day math doesn't
-// shift a day off because of time zones. Same trick formatDate uses below.
-const toLocalDate = (iso) => new Date(iso + "T00:00:00");
-
-// One row per 7-day week, Week 1 starting on SEMESTER_START (one entry's date
-// key is written as "date" in quotes above, that's still the same field, reads fine).
-// Rows only go up through the week of the latest logged entry, so the table doesn't
-// pad out with empty future weeks.
-const MS_PER_DAY = 24 * 60 * 60 * 1000;
-const semesterStartDate = toLocalDate(SEMESTER_START);
-
-const weeklyHours = (() => {
-  if (entries.length === 0) return [];
-
-  // Figure out how many weeks of entries there actually are
-  let lastWeekIndex = 0;
-  for (const e of entries) {
-    const days = Math.round((toLocalDate(e.date) - semesterStartDate) / MS_PER_DAY);
-    const weekIndex = Math.floor(days / 7);
-    if (weekIndex > lastWeekIndex) lastWeekIndex = weekIndex;
-  }
-
-  // One bucket per week, sum durations into the right bucket
-  const buckets = Array.from({ length: lastWeekIndex + 1 }, () => 0);
-  for (const e of entries) {
-    const days = Math.round((toLocalDate(e.date) - semesterStartDate) / MS_PER_DAY);
-    const weekIndex = Math.floor(days / 7);
-    if (weekIndex >= 0 && weekIndex < buckets.length) {
-      buckets[weekIndex] += Number(e.duration) || 0;
-    }
-  }
-
-  // Attach each bucket's own date range for the label
-  return buckets.map((hours, i) => {
-    // Add whole calendar days, not 24 hour blocks, so the labels stay right after the clocks change in November
-    const start = new Date(semesterStartDate.getFullYear(), semesterStartDate.getMonth(), semesterStartDate.getDate() + i * 7);
-    const end = new Date(semesterStartDate.getFullYear(), semesterStartDate.getMonth(), semesterStartDate.getDate() + i * 7 + 6);
-    return { week: i + 1, start, end, hours };
-  });
-})();
-
-// Short "Aug 28" style label, no year or weekday (the week row already says which week)
-const formatShort = (d) => d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
-
 // How many entries show before clicking View more
 const INITIAL_VISIBLE = 5;
 
@@ -572,34 +528,6 @@ const PopularVoteTimeLog = () => {
             <p className="timelog-summary-value">{totalHours}</p>
           </div>
         </div>
-
-        <section className="timelog-section timelog-weekly">
-          <h2 className="timelog-section-title">Hours by week</h2>
-          <table className="timelog-weekly-table">
-            <thead>
-              <tr>
-                <th>Week</th>
-                <th>Dates</th>
-                <th>Hours</th>
-              </tr>
-            </thead>
-            <tbody>
-              {weeklyHours.map((w) => (
-                <tr key={w.week}>
-                  <td>Week {w.week}</td>
-                  <td>{formatShort(w.start)} - {formatShort(w.end)}</td>
-                  <td>{w.hours}</td>
-                </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr>
-                <td colSpan={2}>Total</td>
-                <td>{totalHours}</td>
-              </tr>
-            </tfoot>
-          </table>
-        </section>
 
         <section className="timelog-section">
           <h2 className="timelog-section-title">Sessions</h2>

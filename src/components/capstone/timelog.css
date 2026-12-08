@@ -185,39 +185,6 @@
   }
 }
 
-/* Weekly hours table, shown above the entry list */
-.timelog-weekly-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-
-.timelog-weekly-table th,
-.timelog-weekly-table td {
-  text-align: left;
-  padding: 6px 8px;
-  border-bottom: 1px solid #e0ddd9;
-}
-
-.timelog-weekly-table th {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #555;
-}
-
-.timelog-weekly-table td:last-child,
-.timelog-weekly-table th:last-child {
-  text-align: right;
-}
-
-.timelog-weekly-table tfoot td {
-  font-weight: 700;
-  border-bottom: none;
-  border-top: 2px solid #1a1a1a;
-}
-
 /* Print-only entry list stays hidden on screen, the Sessions section already
    shows the paged one. @media print below swaps which one is visible. */
 .timelog-print-entries {
@@ -254,8 +221,7 @@
     display: flex;
   }
 
-  .timelog-entry,
-  .timelog-weekly {
+  .timelog-entry {
     break-inside: avoid;
     box-shadow: none;
   }
