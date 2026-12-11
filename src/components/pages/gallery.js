@@ -11,6 +11,7 @@ import { PetGallery }  from "../../resources/art/pages/gallery/index.js";
 const PetsArray = [
     { id: "IMG_1213", image: PetGallery.IMG_1213, description: "off-guard flick" },
     { id: "IMG_0001", image: PetGallery.IMG_0001, description: "eepy ;3" },
+    { id: "IMG_1221", image: PetGallery.IMG_1221, description: "Judging you softly. 😾" },
     { id: "IMG_1222", image: PetGallery.IMG_1222, description: "You mirin' brah? 😺" },
     { id: "IMG_0002", image: PetGallery.IMG_0002, description: "Sqwishy" },
     { id: "IMG_1882", image: PetGallery.IMG_1882, description: "Maybe, fe-line relaxed." },
