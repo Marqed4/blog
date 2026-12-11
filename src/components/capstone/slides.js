@@ -6,7 +6,7 @@ import Footer from "../layout/footer.jsx";
 import "./slides.css";
 
 // PUBLIC_URL keeps the path right even if the site is hosted in a subfolder
-const PPTX_URL = `${process.env.PUBLIC_URL}/documents/popularvote-sixteenth-draft-dark.pptx`;
+const PPTX_URL = `${process.env.PUBLIC_URL}/documents/popularvote-final-v3.pptx`;
 
 const CISC4900PowerPoint = () => {
   // Points at the empty div the slides get drawn into (pptx-preview needs a real DOM node)

@@ -19,6 +19,73 @@ const SEMESTER_END = "2026-12-21";
 // 5. Only log days that have actually happened - don't log ahead of today.
 const entries = [
   {
+    date: "2026-12-05",
+    duration: 1,
+    category: "Testing & Debugging",
+    description: "Cleaned up lint errors so the frontend CI job passes. Hours estimated on Dec 11 from the commit.",
+  },
+  {
+    date: "2026-12-03",
+    duration: 2,
+    category: "Coding",
+    description: "Updated the example session data and the PostgreSQL schema script and doc, and removed the changelog and an old migration file. Hours estimated on Dec 11 from the commit.",
+  },
+  {
+    date: "2026-12-11",
+    duration: 0,
+    category: "Other",
+    description: "Turned in the Final Deliverable for the course. Homework, not counted in hours.",
+  },
+  {
+    date: "2026-12-11",
+    duration: 0.5,
+    category: "Other",
+    description: "Turned in the Time Logs and Exit Survey for the course. Hours estimated on Dec 11.",
+  },
+  {
+    date: "2026-12-10",
+    duration: 6,
+    category: "Documentation",
+    description: "Final presentation work, into the early hours of Dec 11. Finished the video edit (music bed, privacy fixes, VS Code tab cleanup, trimmed dead air, re-recorded and rebuilt the ending, fixed subtitles, compressed the final render). Expanded the slide deck to the 30-slide final draft (use cases, trade-offs, clustering efficiency, schedule, value and real use, references) and checked it against the grading rubric.",
+  },
+  {
+    date: "2026-10-08",
+    duration: 1.5,
+    category: "Security Research",
+    description: "Read up on Supabase row level security policy design before writing the policies that restrict the anon key to specific columns and rows.",
+  },
+  {
+    date: "2026-10-15",
+    duration: 2,
+    category: "Clustering Research",
+    description: "Looked into TF-IDF clustering approaches before building the client-side clustering for encrypted sessions (E2E-4).",
+  },
+  {
+    date: "2026-11-02",
+    duration: 1,
+    category: "Framework Debugging",
+    description: "Read changelogs and issue threads to trace why the socket setup broke after the Flask 3.1.3 upgrade, before fixing it.",
+  },
+  {
+    date: "2026-11-23",
+    duration: 0.5,
+    category: "License Research",
+    description: "Compared AGPLv3 against GPLv3 before changing the README and legal docs to AGPLv3.",
+  },
+  {
+    date: "2026-11-24",
+    duration: 4,
+    category: "Key Derivation",
+    description: "Worked through HKDF domain separation again for the hash pipeline's mixing key, redoing part of it a second time, before building pipelineKey.js.",
+  },
+  {
+    date: "2026-12-09",
+    duration: 0.75,
+    category: "CI Learning",
+    description: "Learned how GitHub Actions CI actually works: triggers, jobs, steps, the checkout step, why a fresh runner needs an install step before tests, and default fail-fast step sequencing (a failing step halts the rest of the job unless continue-on-error or if: always() is set).",
+    challenges: "Understood triggers, checkout and the install-step dependency chain quickly. The one thing that took multiple passes was the default fail-fast behavior itself (a failing step stops everything after it).",
+  },
+  {
     date: "2026-12-07",
     duration: 2,
     category: "Documentation",
@@ -54,9 +121,9 @@ const entries = [
   },
   {
     date: "2026-11-23",
-    duration: 0,
+    duration: 2,
     category: "Other",
-    description: "Turned in the Peer Evaluation (Front End & Accessibility) and the Peer Evaluation (Testing & Quality Assurance) for the course. Homework, not counted in hours.",
+    description: "Turned in the Peer Evaluation (Front End & Accessibility) and the Peer Evaluation (Testing & Quality Assurance) for the course. Hours estimated on Dec 11.",
   },
   {
     date: "2026-11-23",
@@ -115,9 +182,9 @@ const entries = [
   },
   {
     date: "2026-11-07",
-    duration: 0,
+    duration: 1,
     category: "Other",
-    description: "Turned in the Peer Evaluation (Responsible Design) for the course. Homework, not counted in hours.",
+    description: "Turned in the Peer Evaluation (Responsible Design) for the course. Hours estimated on Dec 11.",
   },
   {
     date: "2026-11-05",
@@ -147,9 +214,9 @@ const entries = [
   },
   {
     date: "2026-11-02",
-    duration: 0,
+    duration: 1,
     category: "Other",
-    description: "Turned in the Slides (Full Draft) and the Time Logs for the course. Homework, not counted in hours.",
+    description: "Turned in the Slides (Full Draft) and the Time Logs for the course. Hours estimated on Dec 11.",
   },
   {
     date: "2026-11-02",
@@ -177,15 +244,15 @@ const entries = [
   },
   {
     date: "2026-10-25",
-    duration: 0,
+    duration: 1,
     category: "Other",
-    description: "Turned in the Peer Evaluation (Code Review) for the course. Homework, not counted in hour.",
+    description: "Turned in the Peer Evaluation (Code Review) for the course. Hours estimated on Dec 11.",
   },
   {
     date: "2026-10-23",
-    duration: 0,
+    duration: 1,
     category: "Other",
-    description: "Turned in the Peer Evaluation (Version Control) for the course. Homework, not counted in hours.",
+    description: "Turned in the Peer Evaluation (Version Control) for the course. Hours estimated on Dec 11.",
   },
   {
     date: "2026-10-23",
@@ -273,9 +340,9 @@ const entries = [
   },
   {
     date: "2026-10-05",
-    duration: 0,
+    duration: 1,
     category: "Other",
-    description: "Turned in the Peer Evaluation (Professional & Ethic Practice) for the course.",
+    description: "Turned in the Peer Evaluation (Professional & Ethic Practice) for the course. Hours estimated on Dec 11.",
   },
   {
     date: "2026-10-02",
@@ -287,15 +354,15 @@ const entries = [
   },
   {
     date: "2026-09-29",
-    duration: 0,
+    duration: 2,
     category: "Other",
-    description: "Gave the live presentation for the course and received 10/10 points with written feedback.",
+    description: "Gave the live presentation for the course and received 10/10 points with written feedback. Hours estimated on Dec 11.",
   },
   {
     date: "2026-09-28",
-    duration: 0,
+    duration: 1,
     category: "Other",
-    description: "Turned in the Peer Evaluation (Product Thinking) for the course.",
+    description: "Turned in the Peer Evaluation (Product Thinking) for the course. Hours estimated on Dec 11.",
   },
   {
     "date": "2026-09-25",
@@ -345,9 +412,9 @@ const entries = [
   },
   {
     date: "2026-09-14",
-    duration: 0,
+    duration: 3,
     category: "Other",
-    description: "Submitted the Slides (1st Draft) for the course and received 10/10 points.",
+    description: "Submitted the Slides (1st Draft) for the course and received 10/10 points. Hours estimated on Dec 11.",
   },
   {
     date: "2026-09-14",
@@ -381,9 +448,9 @@ const entries = [
   },
   {
     date: "2026-09-08",
-    duration: 0,
+    duration: 1,
     category: "Other",
-    description: "Turned in the Resume for the course. Homework, not counted in hours.",
+    description: "Turned in the Resume for the course. Hours estimated on Dec 11.",
   },
   {
     date: "2026-09-08",
@@ -447,8 +514,8 @@ const formatDate = (iso) =>
 
 // One entry card. Pulled out so the screen list (paged) and the print list
 // (always all entries) can both use it without copy-pasting the markup.
-const EntryCard = ({ entry, entryKey }) => (
-  <div className="timelog-entry" key={entryKey}>
+const EntryCard = ({ entry }) => (
+  <div className="timelog-entry">
     <div className="timelog-entry-header">
       <span className="timelog-entry-date">{formatDate(entry.date)}</span>
       <span className="timelog-entry-duration">{entry.duration}h</span>
@@ -538,14 +605,14 @@ const PopularVoteTimeLog = () => {
             <>
               <div className="timelog-entries">
                 {visibleEntries.map((entry, i) => (
-                  <EntryCard entry={entry} entryKey={`${entry.date}-${i}`} key={`${entry.date}-${i}`} />
+                  <EntryCard entry={entry} key={`${entry.date}-${i}`} />
                 ))}
               </div>
 
               {/* Print-only: always every entry, expanded, no View more button to click. */}
               <div className="timelog-entries timelog-print-entries">
                 {entries.map((entry, i) => (
-                  <EntryCard entry={entry} entryKey={`print-${entry.date}-${i}`} key={`print-${entry.date}-${i}`} />
+                  <EntryCard entry={entry} key={`print-${entry.date}-${i}`} />
                 ))}
               </div>
 

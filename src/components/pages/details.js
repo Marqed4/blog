@@ -95,10 +95,10 @@ const Details = () => {
               <h2 className="details-education-header">Education</h2>
               <p className="education-body">
                 Brooklyn College<br/>
+                • M.S. in Computer Science, Concentration: Information Systems (Expected Dec 2028)<br/><br/>
+                Brooklyn College<br/>
                 • B.S. in Information Systems, Minor: Computer Science (Expected Dec 2026)<br/>
                 • B.S. in Business Management (Expected Dec 2026)<br/><br/>
-                Brooklyn College<br/>
-                • M.S. in Computer Science, Concentration: Information Systems (Expected Dec 2028)<br/><br/>
                 Kingsborough Community College<br/>
                 • A.A. in Liberal Arts
               </p>
