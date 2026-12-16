@@ -106,6 +106,17 @@
   flex-direction: column;
 }
 
+/* Gallery only: a short last row sits in the middle instead of on the left */
+.ae-site .gallery-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ae-site .gallery-reveal {
+  flex: 0 1 283px; /* four across inside 1180px */
+}
+
 /* Card shell: shared border, background, glass blur */
 .ae-site .project-card,
 .ae-site .gallery-card,

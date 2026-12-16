@@ -1,4 +1,4 @@
-// DivaFFMPEG project page: title link, hero gif, feature sections (video done, image/audio in progress), then info boxes.
+// DivaFFMPEG project page: title link, hero gif, feature sections (video, image, audio), then info boxes.
 import { useEffect } from "react";
 import Navbar from "../layout/navbar.js";
 import Footer from "../layout/footer.jsx";
@@ -6,9 +6,11 @@ import "./diva-ffmpeg.css";
 
 import Frontpage from "../../resources/art/projects/diva-ffmpeg/frontpage.gif";
 import VideoTools from "../../resources/art/projects/diva-ffmpeg/video-tools.gif";
+import ImageTools from "../../resources/art/projects/diva-ffmpeg/image-tools.gif";
+import AudioTools from "../../resources/art/projects/diva-ffmpeg/audio-tools.gif";
 
 
-// One entry per section: gif (null = text only), heading, tag prefix, bullet text. flip puts the gif on the right, inProgress shows a badge.
+// One entry per section: gif (null = text only), heading, tag prefix, bullet text. flip puts the gif on the right, inProgress shows a badge (unused right now).
 const sections = [
   {
     gif: VideoTools,
@@ -23,24 +25,28 @@ const sections = [
     ],
   },
   {
-    gif: null,
+    gif: ImageTools,
     alt: "Image Processing",
     label: "Image Processing",
     tag: "ip",
-    inProgress: true,
+    flip: true,
     items: [
-      "In progress - image conversion and processing tools are being built out",
+      "Image conversion - change formats and pick the quality",
+      "Resize and compress - shrink the pixels or the file size",
+      "Crop and rotate - cut a rectangle, turn, mirror or flip",
+      "Filters - effects like grayscale and invert",
     ],
   },
   {
-    gif: null,
+    gif: AudioTools,
     alt: "Audio Processing",
     label: "Audio Processing",
     tag: "ap",
-    flip: true,
-    inProgress: true,
     items: [
-      "In progress - audio conversion and processing tools are being built out",
+      "Audio conversion - change formats and bitrate",
+      "Extract and trim - pull sound out of a video, keep only the part you want",
+      "Speed - slow down or speed up without changing the pitch",
+      "Fade and volume - ease in and out, louder or quieter",
     ],
   },
 ];
@@ -123,8 +129,8 @@ const DivaFFMPEG = () => {
             • <strong>Video compression</strong> - real compress slider with live progress bar<br /><br />
             • <strong>Trim and merge</strong> - cut what you don't need, stitch what you do<br /><br />
             • <strong>Resolution and FPS presets</strong> - 360p to 4k, 24fps to 120fps<br /><br />
-            • <strong>Image processing</strong> - in progress<br /><br />
-            • <strong>Audio processing</strong> - in progress
+            • <strong>Image tools</strong> - convert, resize, compress, crop, rotate, filter<br /><br />
+            • <strong>Audio tools</strong> - convert, extract, trim, speed, fade, volume
           </p>
         </div>
 

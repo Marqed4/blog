@@ -59,7 +59,7 @@ const Details = () => {
                   View resume
                 </a>
                 <br/>
-                <a className="ae-button ae-button--small" href={`${process.env.PUBLIC_URL}/documents/zacheryfrancis-resume-11-20-2026.pdf`} download>
+                <a className="ae-button ae-button--small" href={`${process.env.PUBLIC_URL}/documents/zacheryfrancis-resume-12-12-2026.pdf`} download>
                   Download resume
                 </a>
               </p>

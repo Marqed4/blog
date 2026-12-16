@@ -60,6 +60,12 @@
   border-radius: 8px;
 }
 
+/* Wide photos that the 4:5 crop cuts too tight: show the whole picture inside the same frame */
+.gallery-card .gallery-image.img_1221,
+.gallery-card .gallery-image.img_1222 {
+  object-fit: contain;
+}
+
 /* Caption under each photo */
 .gallery-description {
   margin: 0;
