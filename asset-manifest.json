@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.1bdbd9e6.css",
-    "main.js": "/static/js/main.bf4c08e8.js",
+    "main.css": "/static/css/main.c79029e3.css",
+    "main.js": "/static/js/main.b3eb274a.js",
     "static/js/461.7088d97c.chunk.js": "/static/js/461.7088d97c.chunk.js",
     "static/media/months-view.png": "/static/media/months-view.6cf8019c2dc5f66e040e.png",
     "static/media/img-0001.jpg": "/static/media/img-0001.b02a49cfc14e0aa0f6ea.jpg",
@@ -27,6 +27,8 @@
     "static/media/frontpage.gif": "/static/media/frontpage.926dbc13c8e14cf89c3c.gif",
     "static/media/view-app.png": "/static/media/view-app.982c2e79a5daec92c81d.png",
     "static/media/icon.png": "/static/media/icon.fa92551046846438d18d.png",
+    "static/media/image-tools.gif": "/static/media/image-tools.de3babdf024052f685fc.gif",
+    "static/media/audio-tools.gif": "/static/media/audio-tools.da393dd14843a471d9db.gif",
     "static/media/event-view.png": "/static/media/event-view.3cb7ff4cbc2588f35179.png",
     "static/media/southcrew-vgw2e.ttf": "/static/media/southcrew-vgw2e.01dce8bdae38c3987920.ttf",
     "static/media/iosevka-etoile-latin-400-normal.woff2": "/static/media/iosevka-etoile-latin-400-normal.0fda7dc96b511fe41a1a.woff2",
@@ -39,11 +41,11 @@
     "static/media/tick-2.wav": "/static/media/tick-2.424b65e9b097134a760a.wav",
     "static/media/tick-1.wav": "/static/media/tick-1.71d3359d0b1d46f070b2.wav",
     "index.html": "/index.html",
-    "main.1bdbd9e6.css.map": "/static/css/main.1bdbd9e6.css.map",
-    "main.bf4c08e8.js.map": "/static/js/main.bf4c08e8.js.map"
+    "main.c79029e3.css.map": "/static/css/main.c79029e3.css.map",
+    "main.b3eb274a.js.map": "/static/js/main.b3eb274a.js.map"
   },
   "entrypoints": [
-    "static/css/main.1bdbd9e6.css",
-    "static/js/main.bf4c08e8.js"
+    "static/css/main.c79029e3.css",
+    "static/js/main.b3eb274a.js"
   ]
 }
