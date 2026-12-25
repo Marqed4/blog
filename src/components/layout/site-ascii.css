@@ -1,0 +1,19 @@
+/* Full-viewport ASCII intro overlay. Fixed behind the real page content, but above
+   World/the film grain, since it needs to fully hide the live scene until world:reveal.
+   See site-ascii.js. */
+.site-ascii {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 900ms ease;
+}
+
+.site-ascii.is-fading {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-ascii { transition: opacity 300ms ease; }
+}

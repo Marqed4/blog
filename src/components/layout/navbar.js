@@ -4,6 +4,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { glideTo } from "./glide.js";
 import { sfxOn, setSfx } from "./sounds.js";
 import { useMusic, setMusic } from "./tapevisible.js";
+import { SettingsMenu, DayNightToggle } from "./settings-menu.js";
 
 // The site colors are picked in the Character panel on Home (see theme.js).
 
@@ -51,24 +52,28 @@ const Navbar = () => {
         <div className="ae-nav-toolbar">{renderLinks()}</div>
 
         <div className="ae-nav-actions">
-          <button
-            type="button"
-            className="ae-button ae-button--small ae-nav-link"
-            aria-pressed={fx}
-            aria-label="Scroll and click sounds"
-            onClick={() => { setSfx(!fx); setFx(!fx); }}
-          >
-            Sound {fx ? "on" : "off"}
-          </button>
-          <button
-            type="button"
-            className="ae-button ae-button--small ae-nav-link"
-            aria-pressed={music}
-            aria-label="Music tape"
-            onClick={() => setMusic(!music)}
-          >
-            Music {music ? "on" : "off"}
-          </button>
+          <DayNightToggle />
+          <SettingsMenu
+            extraRows={
+              <>
+                {/* Sound and Music: On and Off buttons, the same as every other row */}
+                <div className="ae-settings-row" role="group" aria-label="Scroll and click sounds">
+                  <span className="ae-settings-row-label">Sound</span>
+                  <div className="ae-settings-row-options">
+                    <button type="button" aria-pressed={fx} className={`ae-settings-option${fx ? " is-selected" : ""}`} onClick={() => { setSfx(true); setFx(true); }}>On</button>
+                    <button type="button" aria-pressed={!fx} className={`ae-settings-option${!fx ? " is-selected" : ""}`} onClick={() => { setSfx(false); setFx(false); }}>Off</button>
+                  </div>
+                </div>
+                <div className="ae-settings-row" role="group" aria-label="Music tape">
+                  <span className="ae-settings-row-label">Music</span>
+                  <div className="ae-settings-row-options">
+                    <button type="button" aria-pressed={music} className={`ae-settings-option${music ? " is-selected" : ""}`} onClick={() => setMusic(true)}>On</button>
+                    <button type="button" aria-pressed={!music} className={`ae-settings-option${!music ? " is-selected" : ""}`} onClick={() => setMusic(false)}>Off</button>
+                  </div>
+                </div>
+              </>
+            }
+          />
           <button
             type="button"
             className="ae-button ae-button--small ae-menu-toggle"

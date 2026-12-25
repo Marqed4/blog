@@ -5,11 +5,12 @@
 // It does nothing, and the link works normally, when the browser has no View Transitions, when the visitor asked
 // for less motion, or when the click opens a new tab (ctrl, shift, middle button).
 import { flushSync } from "react-dom";
+import { prefersReducedMotion } from "./settings.js";
 
 // before(e) runs just before the old page is photographed and may return a function. That function runs
 // right after the route changes, before the new page is photographed (use it to take names off the old page).
 export const glideTo = (navigate, to, before) => (e) => {
-  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const calm = prefersReducedMotion();
   if (!document.startViewTransition || calm || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   const after = before ? before(e) : null;

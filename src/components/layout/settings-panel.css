@@ -1,0 +1,187 @@
+/* Settings gear button, the Sol/Luna day-night button, and the settings popover. Glass like the rest of the chrome
+   (rgba(18,16,14,0.55) + blur), in the same rustic nav-button style as the other
+   nav items (reuses .ae-button/.ae-nav-link, this file only adds the gear icon and
+   the popover itself). */
+
+.ae-settings-anchor {
+  position: relative;
+}
+
+.ae-site .ae-button.ae-settings-gear {
+  height: var(--ae-nav-btn-h);
+  min-height: var(--ae-nav-btn-h);
+  min-width: var(--ae-nav-btn-h);
+  box-sizing: border-box;
+  padding: 4px 8px;
+}
+
+.ae-site .ae-button.ae-daynight-toggle {
+  height: var(--ae-nav-btn-h);
+  min-height: var(--ae-nav-btn-h);
+  min-width: var(--ae-nav-btn-h);
+  box-sizing: border-box;
+  padding: 4px 8px;
+}
+
+/* Nav icons: inline SVGs filled with the nav text color */
+.ae-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* The gear turns a quarter on hover and half a turn while the menu is open */
+.ae-gear-svg {
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1.2);
+}
+.ae-settings-gear:hover .ae-gear-svg,
+.ae-settings-gear:focus-visible .ae-gear-svg {
+  transform: rotate(90deg);
+}
+.ae-settings-gear[aria-expanded="true"] .ae-gear-svg {
+  transform: rotate(180deg);
+}
+
+/* Sol and Luna: drawn in the nav text color, with the faces carved in a dark line */
+.ae-icon .ae-face {
+  fill: none;
+  stroke: rgba(18, 16, 14, 0.92);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  transition: opacity 0.2s ease;
+}
+.ae-icon .ae-face circle {
+  fill: rgba(18, 16, 14, 0.92);
+  stroke: none;
+}
+.ae-sol .ae-sol-flames {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+/* Sol's rays turn slowly while hovered */
+.ae-sol .ae-sol-spikes,
+.ae-sol .ae-sol-flames {
+  transform-origin: 12px 12px;
+  transition: transform 0.8s ease;
+}
+.ae-daynight-toggle:hover .ae-sol-spikes,
+.ae-daynight-toggle:hover .ae-sol-flames {
+  transform: rotate(22.5deg);
+}
+/* On hover the nav button turns bright and the icon dark, so the carved face turns light */
+.ae-daynight-toggle:hover .ae-face,
+.ae-daynight-toggle:focus-visible .ae-face { stroke: rgba(255, 246, 230, 0.95); }
+.ae-daynight-toggle:hover .ae-face circle,
+.ae-daynight-toggle:focus-visible .ae-face circle { fill: rgba(255, 246, 230, 0.95); }
+/* Swap the faces on hover (or keyboard focus) */
+.ae-icon .ae-face-hover { opacity: 0; }
+.ae-daynight-toggle:hover .ae-face-rest,
+.ae-daynight-toggle:focus-visible .ae-face-rest { opacity: 0; }
+.ae-daynight-toggle:hover .ae-face-hover,
+.ae-daynight-toggle:focus-visible .ae-face-hover { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ae-gear-svg, .ae-sol .ae-sol-spikes, .ae-sol .ae-sol-flames { transition: none; }
+}
+
+/* Popover: anchored under the gear, same glass treatment as the rest of the site's
+   chrome panels. */
+.ae-settings-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 230px;
+  max-width: calc(100vw - 32px);
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  /* Nearly solid, so the page text behind the panel never shows through its options */
+  background: rgba(18, 16, 14, 0.92);
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+.ae-settings-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ae-settings-row-label {
+  color: rgba(230, 228, 236, 0.75);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.ae-settings-row-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* Each option is a real button, same rustic warm-brass accent as the home tiles when
+   selected, so the picked choice is obvious without relying on color alone (also
+   carries aria-checked for anyone using a screen reader). */
+.ae-settings-option {
+  min-height: 28px;
+  padding: 4px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(230, 228, 236, 0.85);
+  font: 600 0.64rem/1 var(--site-font, inherit);
+  cursor: pointer;
+}
+
+.ae-settings-option:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ae-settings-option.is-selected {
+  border-color: var(--scene-sun, #a8844a);
+  background: rgba(168, 132, 74, 0.28);
+  color: #fbf6ec;
+}
+
+.ae-settings-option:focus-visible,
+.ae-site .ae-button.ae-settings-gear:focus-visible {
+  outline: 2px solid var(--scene-sun, #a8844a);
+  outline-offset: 2px;
+}
+
+/* Phone: keep the popover inside the screen instead of overflowing past the edge */
+@media (max-width: 700px) {
+  .ae-settings-panel {
+    position: fixed;
+    top: 68px;
+    right: 10px;
+    left: 10px;
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* Art only view (art-view.js): every page panel, the guide and the tape are hidden and only the
+   navbar stays, so the 3D city fills the screen. visibility is inherited, so hiding the whole site
+   wrapper and showing the navbar again inside it leaves just the navbar. */
+body.art-only {
+  overflow: hidden;
+}
+
+body.art-only .ae-site,
+body.art-only .ae-tape {
+  visibility: hidden;
+}
+
+body.art-only .ae-top-nav {
+  visibility: visible;
+}

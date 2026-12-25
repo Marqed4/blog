@@ -17,8 +17,11 @@ const CISC4900PowerPoint = () => {
     document.title = "CISC 4900 - PopularVote PowerPoint";
 
     const node = wrapperRef.current;
-    // Set to true when leaving the page. A late fetch then draws nothing.
-    let cancelled = false;
+    // Cancels the actual network request on cleanup, not just the draw. React's dev-mode
+    // StrictMode runs this effect twice (mount, cleanup, mount again) to catch bugs like
+    // this one: without a real abort, the first fetch still downloads the full 3.9MB file
+    // for nothing before the second one starts.
+    const controller = new AbortController();
 
     const previewer = init(node, {
       width: 960,
@@ -27,15 +30,16 @@ const CISC4900PowerPoint = () => {
     });
 
     // Download the file as raw bytes, then hand them to the previewer
-    fetch(PPTX_URL)
+    fetch(PPTX_URL, { signal: controller.signal })
       .then((res) => res.arrayBuffer())
-      .then((buffer) => {
-        if (!cancelled) previewer.preview(buffer);
+      .then((buffer) => previewer.preview(buffer))
+      .catch((err) => {
+        if (err.name !== "AbortError") throw err;
       });
 
-    // Cleanup when leaving the page. Stop any pending render. Empty the div to avoid duplicate slides.
+    // Cleanup when leaving the page. Stop the download and any pending render. Empty the div to avoid duplicate slides.
     return () => {
-      cancelled = true;
+      controller.abort();
       if (node) node.innerHTML = "";
     };
   }, []);

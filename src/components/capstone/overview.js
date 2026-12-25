@@ -1,5 +1,6 @@
 // CISC 4900 capstone overview page: summary of PopularVote, deliverables, route reference and design notes.
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "../layout/navbar.js";
 import Footer from "../layout/footer.jsx";
 import "./overview.css";
@@ -84,13 +85,13 @@ const CISC4900PopularVote = () => {
     <div className="cisc4900-container">
       <Navbar />
       <div className="cisc4900-PopularVote-external-links">
-        <a href="/CISC-4900-PopularVote-TimeLog" className="ae-button ae-button--small cisc4900-timelog-link">
+        <Link to="/CISC-4900-PopularVote-TimeLog" className="ae-button ae-button--small cisc4900-timelog-link">
           View Time Log
-        </a>
+        </Link>
 
-        <a href="/CISC-4900-PopularVote-PowerPointPresentation" className="ae-button ae-button--small cisc4900-power-point">
+        <Link to="/CISC-4900-PopularVote-PowerPointPresentation" className="ae-button ae-button--small cisc4900-power-point">
           Power Point
-        </a>
+        </Link>
       </div>
 
       <h1 className="workspace-page-title">

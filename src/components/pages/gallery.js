@@ -40,6 +40,7 @@ const Gallery = () => {
                                 src={media.image}
                                 alt={media.description.replace(/\s+/g, " ")}
                                 className={`${media.id.toLowerCase()} gallery-image`}
+                                loading="lazy"
                                 />
                                 <p className={`${media.id.toLowerCase()} gallery-description`}>
                                     {media.description}

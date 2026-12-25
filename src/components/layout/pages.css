@@ -130,9 +130,9 @@
   border: 1px solid var(--ae-panel-border);
   border-radius: 8px;
   color: var(--ae-text);
-  background: linear-gradient(150deg, rgba(42, 44, 54, 0.9), rgba(27, 29, 36, 0.92));
+  background: linear-gradient(150deg, rgba(42, 44, 54, 0.45), rgba(27, 29, 36, 0.5));
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22), inset 0 1px rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(12px); /* blur(bg)=> frosted glass, bg image shows thru card */
+  backdrop-filter: blur(5px); /* blur(bg)=> frosted glass, the 3D world shows thru the card */
   box-sizing: border-box;
 }
 
@@ -369,7 +369,6 @@ every *-description class site-wide */
 }
 
 /* Screenshot + docs rows, shared across project pages */
-.ae-site .popular-vote-view-section,
 .ae-site .diva-ffmpeg-view-section,
 .ae-site .timerabbit-view-section,
 .ae-site .solvesudoku-view-section,
@@ -386,7 +385,6 @@ every *-description class site-wide */
   box-sizing: border-box;
 }
 
-.ae-site .popular-vote-view-section--flip,
 .ae-site .diva-ffmpeg-view-section--flip,
 .ae-site .timerabbit-view-section--flip,
 .ae-site .solvesudoku-view-section--flip,
@@ -394,7 +392,6 @@ every *-description class site-wide */
   flex-direction: row-reverse; /* [img|text] -> [text|img], same markup both ways */
 }
 
-.ae-site .popular-vote-screenshot,
 .ae-site .diva-ffmpeg-screenshot,
 .ae-site .timerabbit-screenshot,
 .ae-site .solvesudoku-screenshot,
@@ -405,7 +402,6 @@ every *-description class site-wide */
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
 }
 
-.ae-site .popular-vote-view-docs,
 .ae-site .diva-ffmpeg-view-docs,
 .ae-site .timerabbit-view-docs,
 .ae-site .solvesudoku-view-docs,
@@ -413,7 +409,6 @@ every *-description class site-wide */
   max-width: 440px;
 }
 
-.ae-site .popular-vote-view-label,
 .ae-site .diva-ffmpeg-view-label,
 .ae-site .timerabbit-view-label,
 .ae-site .solvesudoku-view-label,
@@ -428,7 +423,6 @@ every *-description class site-wide */
 }
 
 /* Per-project feature grids: overview, features, architecture */
-.ae-site .popular-vote-content,
 .ae-site .diva-ffmpeg-content,
 .ae-site .timerabbit-content,
 .ae-site .solvesudoku-content,
@@ -441,9 +435,6 @@ every *-description class site-wide */
   padding: 0;
 }
 
-.ae-site .popular-vote-layout-overview,
-.ae-site .popular-vote-layout-features,
-.ae-site .popular-vote-layout-architecture,
 .ae-site .diva-ffmpeg-layout-overview,
 .ae-site .diva-ffmpeg-layout-features,
 .ae-site .diva-ffmpeg-layout-architecture,
@@ -548,6 +539,9 @@ every *-description class site-wide */
 
 /* Resume page: download button and PDF frame */
 .ae-site .resume-download {
+  /* flex + fit-content so the auto margins can center the button over the PDF */
+  display: flex;
+  width: fit-content;
   margin: 0 auto 18px;
 }
 
@@ -597,8 +591,7 @@ every *-description class site-wide */
     grid-column: auto;
   }
 
-  .ae-site .popular-vote-view-section,
-.ae-site .diva-ffmpeg-view-section,
+  .ae-site .diva-ffmpeg-view-section,
 .ae-site .timerabbit-view-section,
 .ae-site .solvesudoku-view-section,
 .ae-site .months-view-section {
@@ -606,8 +599,7 @@ every *-description class site-wide */
     align-items: stretch;
   }
 
-  .ae-site .popular-vote-screenshot,
-.ae-site .diva-ffmpeg-screenshot,
+  .ae-site .diva-ffmpeg-screenshot,
 .ae-site .timerabbit-screenshot,
 .ae-site .solvesudoku-screenshot,
 .ae-site .months-view-example {

@@ -8,6 +8,7 @@
 // blue/teal accents). Lightness is never changed, so a bad pick cannot make
 // text unreadable. With the default colors the shift is 0 and the scale is 1,
 // so the site looks exactly as it did before.
+import { prefersReducedMotion } from "./components/layout/settings.js";
 
 const STORAGE_KEY = "ae-theme";
 const LEGACY_STROKE_KEY = "ae-stroke-color";
@@ -107,7 +108,7 @@ let pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
 window.addEventListener("pointerdown", (e) => { pointer = { x: e.clientX, y: e.clientY }; }, true);
 let sweeping = false;
 export const applyThemeAnimated = (theme) => {
-  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const calm = prefersReducedMotion();
   if (!document.startViewTransition || calm || sweeping) { applyTheme(theme); return; }
   sweeping = true;
   const root = document.documentElement;

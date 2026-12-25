@@ -78,6 +78,13 @@
   text-decoration: none;
 }
 
+/* Links inside the text boxes use the same accent color as the list above */
+.stack-body a,
+.apis-body a,
+.facts-body a {
+  color: var(--ae-accent, #8ab4ff);
+}
+
 .website-links-list a:hover {
   text-decoration: underline;
 }

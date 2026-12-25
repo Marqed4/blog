@@ -45,7 +45,13 @@ const youtube = async (url, host, on) => {
     playerVars: { autoplay: on.auto ? 1 : 0, playsinline: 1, rel: 0, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3 },
     events: {
       onReady: ready,
-      onAutoplayBlocked: () => on.pause(),
+      // The browser often blocks autoplay-with-sound on a freshly created iframe, even
+      // right after a real click, because the click happened on the parent page and the
+      // player itself only exists once an async script/API load finishes, by which point
+      // the browser no longer counts it as "from" that click. This is a distinct signal
+      // from a real pause, so tape.js can show a clear "tap play" hint instead of the
+      // song silently looking like it never changed.
+      onAutoplayBlocked: () => on.blocked(),
       onError: () => on.error(),
       onStateChange: (e) => {
         if (e.data === 1) {

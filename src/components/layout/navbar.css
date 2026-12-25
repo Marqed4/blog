@@ -16,7 +16,10 @@ body {
   box-sizing: border-box;
 }
 
-/* The bar itself: centered glass panel holding the links and buttons */
+/* The bar itself: centered glass panel holding the links and buttons.
+   --ae-nav-btn-h is the one height every button in this bar shares (links, the day/night
+   button, the gear, the hamburger), so they line up no matter how much padding or icon
+   size each one happens to have. */
 .ae-nav-window {
   display: flex;
   align-items: center;
@@ -33,6 +36,7 @@ body {
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32), inset 0 1px rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(14px);
   box-sizing: border-box;
+  --ae-nav-btn-h: 34px;
 }
 
 /* Desktop link row */
@@ -44,9 +48,13 @@ body {
   flex: 0 0 auto;
 }
 
-/* Nav links: flat by default, filled when hovered or on the current page */
+/* Nav links: flat by default, filled when hovered or on the current page.
+   Fixed height (not just min-height) and border-box sizing, so padding never changes
+   how tall the button actually is, matching the icon buttons next to it. */
 .ae-site .ae-button.ae-nav-link {
-  min-height: 31px;
+  height: var(--ae-nav-btn-h);
+  min-height: var(--ae-nav-btn-h);
+  box-sizing: border-box;
   padding: 5px 8px;
   border-color: transparent;
   background: transparent;
@@ -69,10 +77,14 @@ body {
   flex: 0 0 auto;
 }
 
-/* Hamburger button: hidden on desktop, shown in the phone breakpoint below */
+/* Hamburger button: hidden on desktop, shown in the phone breakpoint below.
+   Square, same height as the rest of the bar's buttons. */
 .ae-site .ae-button.ae-menu-toggle {
   display: none;
-  min-width: 34px;
+  height: var(--ae-nav-btn-h);
+  min-height: var(--ae-nav-btn-h);
+  min-width: var(--ae-nav-btn-h);
+  box-sizing: border-box;
   padding: 4px 8px;
   font-size: 1rem;
 }

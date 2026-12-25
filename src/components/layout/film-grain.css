@@ -1,0 +1,32 @@
+/* Full-page film grain overlay, used on Home and /lab (the two pages with the 3D scene
+   behind them), so the HTML interface reads as filmed together with the 3D rather than
+   a flat layer floating on top of it. Pure CSS noise (no image asset to fetch): a tiny
+   repeating pattern of random-looking dots via two offset radial-gradient layers,
+   stepped position each frame instead of a smooth pan (keeps the "a little trippy"/film
+   feel rather than a slick modern blur). */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  opacity: 0.06;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.9) 0.6px, transparent 0.6px),
+    radial-gradient(circle at 3px 2px, rgba(0, 0, 0, 0.9) 0.6px, transparent 0.6px);
+  background-size: 5px 5px;
+  animation: film-grain-step 220ms steps(1) infinite;
+}
+
+@keyframes film-grain-step {
+  0%   { background-position: 0px 0px, 0px 0px; }
+  25%  { background-position: 2px 1px, -1px 2px; }
+  50%  { background-position: -1px 2px, 1px -2px; }
+  75%  { background-position: 1px -1px, -2px -1px; }
+  100% { background-position: 0px 0px, 0px 0px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-grain {
+    animation: none;
+  }
+}

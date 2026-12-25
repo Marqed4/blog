@@ -60,8 +60,8 @@
   --a-sat: 1;
   --b-shift: 0;
   --b-sat: 1;
-  --ae-panel: rgba(28, 31, 39, 0.92);
-  --ae-panel-raised: rgba(39, 42, 52, 0.95);
+  --ae-panel: rgba(28, 31, 39, 0.55);
+  --ae-panel-raised: rgba(39, 42, 52, 0.7);
   --ae-panel-border: rgba(178, 176, 204, 0.25);
   --ae-text: hsl(calc(250.0 + var(--a-shift)) calc(27.3% * var(--a-sat)) 95.7%);
   --ae-muted: #b5b1c7;
@@ -98,9 +98,15 @@
   transition: border-color 140ms ease, color 140ms ease, text-shadow 140ms ease, transform 120ms ease, box-shadow 120ms ease;
 }
 
-/* Hover and keyboard focus: fruit gradient with dark text, lifts 1px */
+/* Hover and keyboard focus: fruit gradient with dark text, lifts 1px. Also reused by the
+   tape's title pill and track-list rows (tape.css/panel.js), so every clickable button
+   on the site shares one hover look instead of each place inventing its own. */
 .ae-site .ae-button:hover:not(:disabled),
-.ae-site .ae-button:focus-visible:not(:disabled) {
+.ae-site .ae-button:focus-visible:not(:disabled),
+.ae-site .ae-tape-title-btn:hover,
+.ae-site .ae-tape-title-btn:focus-visible,
+.ae-site .ae-tape-list-row:hover,
+.ae-site .ae-tape-list-row:focus-visible {
   border-color: transparent;
   color: var(--on-fruit);
   text-shadow: none;
@@ -140,21 +146,60 @@
   outline-offset: 3px;
 }
 
-/* Page background: two soft glows over a dark gradient; scrollbar hidden but page still scrolls */
+/* Page background: WebGL nebula layer behind everything; CSS keeps only the
+   base dark gradient as a fallback if the canvas fails to init */
 html, body {
   overflow-x: hidden;
   overflow-y: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  background:
-    radial-gradient(ellipse at 18% 8%, hsl(calc(254.6 + var(--a-shift)) calc(54.8% * var(--a-sat)) 57.5% / 0.24), transparent 38%),
-    radial-gradient(ellipse at 82% 86%, hsl(calc(198.1 + var(--b-shift)) calc(54.6% * var(--b-sat)) 40.6% / 0.16), transparent 34%),
-    linear-gradient(135deg, #10131d 0%, #171a27 52%, #10151d 100%);
+  /* Firefox: thin bar, light thumb against the dark page track */
+  scrollbar-width: thin;
+  scrollbar-color: #e9e9ee transparent;
+  background: linear-gradient(135deg, #10131d 0%, #171a27 52%, #10151d 100%);
   color: var(--ae-text);
 }
 
+
+/* Vista Aero-style scrollbar: thin white pill thumb, glassy highlight, grip dots */
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
+  width: 16px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  /* Grip texture: three short horizontal lines centered on the thumb, over the glassy gradient */
+  background-image:
+    repeating-linear-gradient(0deg, rgba(90, 92, 108, 0.45) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #ffffff 0%, #f1f1f5 45%, #dcdce4 55%, #e9e9ee 100%);
+  background-size: 8px 9px, 100% 100%;
+  background-position: center center, center center;
+  background-repeat: no-repeat, no-repeat;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.12),
+    0 0 3px rgba(0, 0, 0, 0.25);
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(70, 95, 120, 0.45) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #ffffff 0%, #eef6ff 45%, #cfe4fb 55%, #dceefc 100%);
+  background-size: 8px 9px, 100% 100%;
+  background-position: center center, center center;
+  background-repeat: no-repeat, no-repeat;
+}
+
+html::-webkit-scrollbar-button {
   display: none;
 }
 
@@ -179,8 +224,21 @@ pre {
   font-feature-settings: "calt" 1;
 }
 
-/* Ligatures: common ones on for site text, off where exact characters matter */
+/* Ligatures: common ones on for site text, off where exact characters matter.
+   z-index: this element's own transform (the parallax spring in app.js) already makes
+   it a real stacking context; without an explicit z-index it was comparing as 0 against
+   the ASCII intro overlay's z-index:10, so the whole page (navbar included, despite its
+   own z-index:9999) painted BEHIND the intro overlay. Giving this context a higher
+   value than the overlay's keeps the navbar genuinely visible at all times, as asked.
+
+   Site-wide z-index order (low to high), so the next full-page layer knows where it
+   sits without guessing: World canvas 0 (app.js) < SiteAscii intro 10 (site-ascii.css)
+   < .ae-site 20 (here) < FilmGrain 50 (film-grain.css) < guide/tape panels 9000
+   (guide.css, tape.css) < navbar 9999 (navbar.css) < settings popover 10000
+   (settings-panel.css). */
 .ae-site {
+  position: relative;
+  z-index: 20;
   font-variant-ligatures: common-ligatures;
 }
 

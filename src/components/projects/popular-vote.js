@@ -1,5 +1,6 @@
 // PopularVote project page: dead end. The original repo is retired in favour of CISC-4900-PopularVote.
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "../layout/navbar.js";
 import Footer from "../layout/footer.jsx";
 import "./popular-vote.css";
@@ -55,7 +56,7 @@ const PopularVote = () => {
 
       <p className="popular-vote-description">This extension is deprecated.</p>
       <p className="popular-vote-description">
-        See <a href="/CISC-4900-PopularVote">CISC-4900-PopularVote</a> for the maintained build.
+        See <Link to="/CISC-4900-PopularVote">CISC-4900-PopularVote</Link> for the maintained build.
       </p>
 
       <Footer />

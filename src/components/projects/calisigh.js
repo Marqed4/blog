@@ -16,16 +16,20 @@ const sections = [
   {
     img: MonthsView,
     alt: "Month View",
-    label: "Months View",
+    label: "Month View",
     tag: "mv",
     items: [
-      "Month & Year 🗓️ displayed at the top center of the calendar grid",
-      "mv.1.1 * This also acts as a button allowing toggle between months & years views",
-      "Column day headers → marks the start day of the week",
-      "Event card → displays a truncated event title and its scheduled time",
-      "mv.3.1 * Multiple events can be viewed via scrollbar",
-      "Day cell → contains the day number, events, and times",
-      "mv.4.1 * Current day is shaded",
+      "mv.1 * Month & Year 🗓️ displayed at the top of the calendar grid",
+      "mv.2 * Column day headers → the week starts on Sunday or Monday (a setting)",
+      "mv.3 * Event chip → shows the event's time and title, colored by its preset",
+      "mv.4 * Day cell → contains the day number and that day's events",
+      "mv.4.1 * Current day is highlighted",
+      "mv.5 * Today button → jumps back to the current month",
+      "mv.6 * Search → finds events and highlights the matching days",
+      "mv.7 * View switch → Month, Week or Year",
+      "mv.8 * Upcoming → the next events on the calendar",
+      "mv.9 * Bookmarks → pinned events, ✕ removes the bookmark",
+      "mv.10 * Chat sees → picks which dates the AI assistant can read",
     ],
   },
   {
@@ -35,14 +39,16 @@ const sections = [
     tag: "av",
     flip: true,
     items: [
-      "Date label → displays the selected date the alarm is being added to",
-      "Title field → text input for the alarm's title",
-      "Description field → multiline text input for an optional alarm description",
-      "Time field → time input for scheduling the alarm",
-      "Clock icon → native time picker display for the time field",
-      "av.5.1 * Time dropdown (hours, minutes, meridiems)",
-      "Save button → validates and saves the alarm, closes the view",
-      "Cancel button → discards changes and closes the view",
+      "av.1 * Date label → the day the alarm is being added to",
+      "av.2 * Title field → text input for the alarm's title",
+      "av.3 * Description field → optional notes",
+      "av.4 * Time field → the clock icon opens a time picker",
+      "av.5 * Preset row → applies a preset's color and starting text",
+      "av.6 * Bookmark checkbox → pins the event to the sidebar",
+      "av.7 * Add picture → attaches an image shown in the day cell",
+      "av.8 * Repeat → No repeat, Weekly or Yearly",
+      "av.9 * Save button → saves the alarm and closes the view",
+      "av.10 * Cancel button → discards changes and closes the view",
     ],
   },
   {
@@ -51,33 +57,36 @@ const sections = [
     label: "Edit Alarm View",
     tag: "ev",
     items: [
-      "Date label → displays the selected date of the alarm being edited",
-      "Title field → text input pre-filled with the alarm's current title",
-      "Description field → multiline text input pre-filled with the alarm's current description",
-      "Time field → time input pre-filled with the alarm's current scheduled time",
-      "ev.4.1 * Clock icon → native time picker (same as Add Alarm View)",
-      "Repeat Until section → group containing repeat frequency options and end date",
-      "Frequency toggle buttons → select repeat interval (e.g., Weekly, Yearly)",
-      "End date field → date input for when the repeat should stop, with calendar icon",
-      "Confirm button → confirms repeat settings and collapses the repeat section",
-      "Cancel (repeat) button → discards repeat changes and collapses the repeat section",
-      "Save button → validates and saves all edits, closes the view",
-      "Duplicate button → toggles the Repeat Until view",
-      "Delete button → permanently removes the alarm for that day and closes the view",
-      "Cancel button → discards all changes and closes the view",
+      "ev.1 * Date label → the date of the alarm being edited",
+      "ev.2 * Title field → pre-filled with the alarm's current title",
+      "ev.3 * Description field → pre-filled with the alarm's current notes",
+      "ev.4 * Time field → pre-filled with the alarm's current time",
+      "ev.5 * Preset row → the event's preset is highlighted",
+      "ev.6 * Bookmark checkbox → pins or unpins the event",
+      "ev.7 * Add picture → attaches an image shown in the day cell",
+      "ev.8 * Save button → saves all edits and closes the view",
+      "ev.9 * Repeat button → opens the Repeat Until section",
+      "ev.10 * Delete button → removes the alarm and closes the view",
+      "ev.11 * Cancel button → discards all changes and closes the view",
+      "ev.12 * Weekly → repeat the alarm every week",
+      "ev.13 * Yearly → repeat the alarm every year",
+      "ev.14 * End date field → the last day the repeat runs",
+      "ev.15 * Confirm button → confirms the repeat and collapses the section",
+      "ev.16 * Cancel (repeat) button → discards the repeat and collapses the section",
     ],
   },
   {
     img: YearsView,
-    alt: "Years View",
-    label: "Years View",
+    alt: "Year View",
+    label: "Year View",
     tag: "yv",
     flip: true,
     items: [
-      "Year 🗓️ displayed at the top center of the calendar grid",
-      "yv.1.1 * This also acts as a button allowing toggle between months & years views",
-      "Year cell → contains the year number",
-      "yv.2.1 * Current year is shaded",
+      "yv.1 * Year 🗓️ displayed at the top of the calendar",
+      "yv.2 * Month card → click it to open that month",
+      "yv.3 * Dot → marks a day with events",
+      "yv.4 * Current day is highlighted",
+      "yv.5 * View switch → Year is selected",
     ],
   },
   {
@@ -86,10 +95,13 @@ const sections = [
     label: "Chat View",
     tag: "c",
     items: [
-      "Assistant message bubble → displays system or AI responses",
-      "Send button → sends message to chatbot",
-      "Calisigh Helper's message → initiate/response",
-      "User's message → reply/response",
+      "c.1 * Message box → type a question about your calendar",
+      "c.2 * Send button → sends the message to the assistant",
+      "c.3 * Calisigh Helper's message → initiate/response",
+      "c.4 * User's message → reply/response",
+      "c.5 * Model picker → choose which local Ollama model answers",
+      "c.6 * History and New chat → reopen past conversations or start fresh",
+      "c.7 * Attach button → add a picture or document to the message",
     ],
   },
   {
@@ -99,9 +111,10 @@ const sections = [
     tag: "e",
     flip: true,
     items: [
-      "Event title → displays the alarm's title in large text",
-      "Event description → displays the alarm's description below the title",
-      "Stop Alarm button → stops the active alarm and closes the event view",
+      "e.1 * Event title → displays the alarm's title in large text",
+      "e.2 * Event description → displays the alarm's notes below the title",
+      "e.3 * Stop button → stops the alarm and closes the event view",
+      "e.4 * Snooze buttons → ring again in 5 or 10 minutes",
     ],
   },
 ];
@@ -143,19 +156,20 @@ const Calisigh = () => {
       </div>
 
       <div className="calisigh-views">
-        {sections.map(({ img, imgs, alt, label, tag, flip, items }) => (
+        {sections.map(({ img, imgs, alt, label, tag, flip, items }, sectionIndex) => (
           <div
             key={tag}
             className={`months-view-section${flip ? " months-view-section--flip" : ""}`}
           >
+            {/* First section's screenshot is visible on page load, so it loads eagerly; the rest lazy-load as the visitor scrolls down. */}
             {imgs ? (
               <div className="png-column">
                 {imgs.map((src, i) => (
-                  <img key={i} src={src} className="months-view-example" alt={alt} />
+                  <img key={i} src={src} className="months-view-example" alt={alt} loading={sectionIndex === 0 ? "eager" : "lazy"} />
                 ))}
               </div>
             ) : (
-              <img src={img} className="months-view-example" alt={alt} />
+              <img src={img} className="months-view-example" alt={alt} loading={sectionIndex === 0 ? "eager" : "lazy"} />
             )}
             <div className="months-view-docs">
               <p className="months-view-docs-label">{label}</p>
@@ -204,8 +218,8 @@ const Calisigh = () => {
         <div className="custom-calendar-layout-features">
           <h2 className="section-heading">Features</h2>
           <p className="features-body">
-            • Switch between <strong>Months</strong> and <strong>Years</strong> views with a single tap on the header<br/><br/>
-            • Add, view, duplicate, and remove <strong>events</strong> with titles, times, and multi-event scrolling per day cell<br/><br/>
+            • Switch between <strong>Month</strong>, <strong>Week</strong> and <strong>Year</strong> views<br/><br/>
+            • Add, edit, repeat, bookmark and remove <strong>events</strong>, with color-coded presets<br/><br/>
             • Built-in <strong>AI assistant</strong> with awareness of events recorded on your calendar<br/><br/>
             • Personalize your experience with custom <strong>backgrounds</strong> (JPG, PNG, GIF, WEBP) and <strong>alert sounds</strong> (MP3, WAV, and more)<br/><br/>
             • Compact <strong>mini calendar sidebar</strong> for quick date navigation at a glance

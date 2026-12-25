@@ -14,7 +14,7 @@
   width: 280px;
   max-width: calc(100vw - 32px);
   margin: 0;
-  padding: 10px 12px 10px 26px;
+  padding: 10px 12px;
   border: 1px solid var(--ae-panel-border);
   border-radius: 6px;
   background: var(--ae-panel);
@@ -24,8 +24,33 @@
   animation: ae-guide-in 120ms ease-out;
 }
 
-.ae-guide-panel li + li {
+.ae-guide-list {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.ae-guide-list li + li {
   margin-top: 5px;
+}
+
+/* The tour description: same panel text size, a thin divider above so it reads as its
+   own section under the direction list, no new colors (reuses --ae-panel-border/text). */
+.ae-guide-tour {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ae-panel-border);
+}
+
+.ae-guide-tour-heading {
+  margin: 0 0 5px;
+  color: var(--ae-text);
+  font: 700 0.72rem/1.5 var(--site-font);
+}
+
+.ae-guide-tour p {
+  margin: 0;
+  color: var(--ae-text);
+  font: 400 0.72rem/1.5 var(--site-font);
 }
 
 /* Fade in: opacity only, so nothing around it moves */

@@ -14,6 +14,12 @@ export default function Footer() {
         <FaGithub aria-hidden="true" />
         <span>GitHub</span>
       </a>
+      {/* Map data credit for the 3D city: building footprints and borough outlines from NYC Open Data */}
+      {/* Central Park trees and paths use OpenStreetMap data, which asks for this credit (ODbL) */}
+      <span className="pv-footer-credit">
+        Map data: NYC Open Data, modified. Central Park: ©{" "}
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, ODbL.
+      </span>
     </footer>
   );
 }

@@ -12,12 +12,15 @@ const Details = () => {
   // Which email was just copied, so its button can say "Copied!" for a moment
   const [copied, setCopied] = useState("");
 
-  // Copies text to the clipboard, then shows "Copied!" on that button for 2 seconds
+  // Copies text to the clipboard, then shows "Copied!" on that button for 2 seconds.
+  // The timer only clears its own message, so copying the second email right after the first
+  // does not get wiped early by the first one's timer. A blocked clipboard is ignored: the
+  // address is printed on the page anyway, so there is nothing to recover from.
   const copy = (text) => {
     navigator.clipboard.writeText(text).then(() => {
       setCopied(text);
-      setTimeout(() => setCopied(""), 2000);
-    });
+      setTimeout(() => setCopied((c) => (c === text ? "" : c)), 2000);
+    }).catch(() => {});
   };
 
   // Sets the browser tab title when the page loads ([] = run once)
@@ -59,7 +62,7 @@ const Details = () => {
                   View resume
                 </a>
                 <br/>
-                <a className="ae-button ae-button--small" href={`${process.env.PUBLIC_URL}/documents/zacheryfrancis-resume-12-12-2026.pdf`} download>
+                <a className="ae-button ae-button--small" href={`${process.env.PUBLIC_URL}/documents/zacheryfrancis-resume-12-22-2026.pdf`} download>
                   Download resume
                 </a>
               </p>

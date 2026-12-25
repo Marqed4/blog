@@ -1,12 +1,3 @@
-/* Label font: Pacifico (OFL), basic Latin only so the file stays small */
-@font-face {
-  font-family: "Pacifico";
-  src: url("../../resources/fonts/pacifico-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* Tape colors: orange and pink accents that follow the theme knob */
 .ae-tape {
   --tape-a: hsl(calc(28 + var(--a-shift)) calc(95% * var(--a-sat)) 64%);
@@ -66,27 +57,6 @@ body { padding-bottom: var(--tape-clear, 0); }
   height: 200px;
   border-radius: 10px;
   pointer-events: none;
-}
-
-/* "move your mouse": beside the card, never on top of it (YouTube forbids anything over the player) */
-.ae-tape-hint {
-  position: absolute;
-  right: calc(100% + 10px);
-  bottom: 84px;
-  padding: 5px 12px;
-  border: 1px solid var(--ae-panel-border);
-  border-radius: 14px;
-  background: var(--ae-panel);
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-.ae-tape-hint span {
-  background: var(--fruit);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font: 700 0.72rem/1.3 var(--site-font);
 }
 
 /* Volume slider in the controls panel */
@@ -210,6 +180,19 @@ body { padding-bottom: var(--tape-clear, 0); }
 .ae-tape-play { left: 84.1%; }
 .ae-tape-editor:disabled { cursor: default; }
 
+/* A clear nudge when the browser silently blocked autoplay on a freshly picked song:
+   pulses the real Play key so the next tap (a genuine click, always allowed) actually
+   starts it. Not just text, since the title line can be easy to miss. */
+@keyframes ae-tape-needs-tap {
+  0%, 100% { box-shadow: 0 0 0 0 var(--tape-a); }
+  50% { box-shadow: 0 0 0 6px transparent; }
+}
+
+.ae-tape-play.needs-tap {
+  border-radius: 5px;
+  animation: ae-tape-needs-tap 900ms ease-in-out 3;
+}
+
 .ae-tape-toggle:focus-visible,
 .ae-tape-pause:focus-visible,
 .ae-tape-play:focus-visible,
@@ -248,11 +231,25 @@ body { padding-bottom: var(--tape-clear, 0); }
   place-items: center;
   color: #3a2f1a;
   font: 700 0.6rem/1 var(--site-font);
-  pointer-events: none;
 }
 
-/* Idle label: loose script font, shown until the first track plays */
-.ae-tape-vibes { font: 400 0.82rem/1.1 "Pacifico", cursive; }
+/* The title is a real button now (opens the track list); it keeps the plain printed-
+   label look at rest, so the reset below removes every default button chrome. Hover
+   and focus-visible reuse the site's shared button effect, see app.css. */
+.ae-tape-title-btn {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
 
 /* Shuffle: each title rolls up into the label window like a slot machine, in the fruit colors */
 .ae-tape-spin {
@@ -307,22 +304,33 @@ body { padding-bottom: var(--tape-clear, 0); }
   list-style: none;
 }
 
-/* The list is only to look at: the song that is playing is highlighted */
+/* Each row is a real button now: click any track to play it (shuffle is still the
+   other way to change song). The li is just a layout wrapper so the row's own
+   highlight (is-current, on the li) still shows behind the button's transparent rest
+   state. */
 .ae-tape-list li {
-  padding: 5px 6px;
   border-radius: 4px;
+  overflow: hidden;
+}
+
+.ae-tape-list-row {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 5px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
   color: var(--ae-text);
   font: 400 0.68rem/1.3 var(--site-font);
+  text-align: left;
+  cursor: pointer;
 }
 
 .ae-tape-list li.is-current {
   background: var(--ae-accent-bg);
   box-shadow: inset 3px 0 0 var(--ae-accent);
   font-weight: 700;
-}
-
-@media (max-width: 640px) {
-  .ae-tape-hint { display: none; }
 }
 
 /* Genre tag: small outlined pill next to a track name */
@@ -346,6 +354,7 @@ body { padding-bottom: var(--tape-clear, 0); }
   .ae-tape-flash { animation-duration: 1ms; }
   .ae-tape-spin, .ae-tape-land { animation: none; }
   .ae-tape.is-playing .ae-tape-reel, .ae-tape.is-shuffling .ae-tape-reel { animation: none; }
+  .ae-tape-play.needs-tap { animation: none; outline: 2px solid var(--tape-a); outline-offset: 2px; }
 }
 
 /* Every page except Home: the video card sits on top, the recorder's deck strip (same keys and knob) right under it.
