@@ -4,6 +4,7 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import './components/pages/missing.css';
 import NotFound from "./components/pages/missing.jsx";
+import { prefersReducedMotion as getPrefersReducedMotion } from "./components/layout/settings.js";
 
 import './app.css';
 
@@ -11,8 +12,8 @@ import './app.css';
 import './components/layout/navbar.css';
 import './components/layout/footer.css'
 import './components/pages/home/body.css';
-import './components/pages/home/portfolio.css'
 import './components/pages/home/text.css';
+
 
 // <---- Landing Page ---->
 import Home from "./components/pages/home/home.js";
@@ -80,6 +81,14 @@ import './components/layout/tape.css';
 import Tape from "./components/layout/tape.js";
 import { useMusic } from "./components/layout/tapevisible.js";
 
+// <---- Animated background (replaced by the NYC World, site-wide, see below) ---->
+import World from "./components/pages/lab/world.js";
+import FilmGrain from "./components/layout/film-grain.js";
+import SiteAscii from "./components/layout/site-ascii.js";
+import { startArtView } from "./components/layout/art-view.js";
+import "./components/layout/site-ascii.css";
+
+
 
 // Why internal links use react-router's <Link> and not <a href>:
 // A plain <a href="/Projects"> makes the browser load a brand new document. That
@@ -111,7 +120,7 @@ const App = () => {
   const rawY = useMotionValue(0);
   // Whether the user asked their OS for less motion; read once on first render
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    typeof window !== 'undefined' && getPrefersReducedMotion()
   );
   // Springs smooth the raw mouse values; reduced motion uses softer settings
   const springConfig = { stiffness: prefersReducedMotion ? 18 : 40, damping: prefersReducedMotion ? 28 : 20, mass: 0.5 };
@@ -121,6 +130,9 @@ const App = () => {
   // Parallax: content moves 50px opposite the mouse; it stays still for reduced motion
   const contentX = useTransform(x, (v) => prefersReducedMotion ? 0 : v * -50);
   const contentY = useTransform(y, (v) => prefersReducedMotion ? 0 : v * -50);
+
+  // The "Art only" view (settings cog): restore it for this visit and wire up Escape
+  useEffect(() => { startArtView(); }, []);
 
   // Keeps prefersReducedMotion in sync if the user changes the OS setting while the site is open
   useEffect(() => {
@@ -152,6 +164,9 @@ const App = () => {
   return (
     <>
       <ScrollToTop />
+      <World />
+      <SiteAscii />
+      <FilmGrain />
       <motion.div className="ae-site" style={{ x: contentX, y: contentY }}>
         <Routes>
           <Route path="/" element={<Home/>} />

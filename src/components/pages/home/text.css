@@ -10,6 +10,8 @@
   z-index: 1;
 }
 
+@property --lift { syntax: "<length>"; inherits: true; initial-value: 0px; }
+
 /* Floating link tiles layer: covers the stage but ignores the mouse, only the tiles are clickable */
 .ae-floating-rectangles {
   position: absolute;
@@ -20,54 +22,45 @@
   pointer-events: none;
 }
 
+/* Quieter and smaller than before (brief rule 2: most of the stage stays empty scene) */
 .ae-floating-rectangle {
   position: absolute;
   width: 116px;
-  height: 82px;
-  transform-style: preserve-3d;
+  height: 66px;
   pointer-events: auto;
 }
 
-/* Tile spots: four corners + bottom center */
+/* All 5 tiles sit in one quiet bottom row, same spot used to use while a video played.
+   This keeps the whole top of the stage clear for the corner text and the 3D scene's
+   hero object (brief rule 2: most of the frame stays empty). One shared baseline so
+   all 5 line up evenly. */
 .ae-floating-rectangle--popularvote {
-  top: 7%;
-  left: 3%;
-}
-
-.ae-floating-rectangle--calisigh {
-  top: 7%;
-  right: 3%;
-}
-
-.ae-floating-rectangle--projects {
-  bottom: 7%;
-  left: 3%;
-}
-
-.ae-floating-rectangle--gallery {
-  right: 3%;
-  bottom: 7%;
-}
-
-.ae-floating-rectangle--contact {
-  bottom: 7%;
-  left: calc(50% - 58px);
-}
-
-/* While a video plays on Home the two top tiles slide down into the bottom row */
-.ae-floating-rectangle {
-  transition: top 700ms cubic-bezier(0.22, 1, 0.36, 1), left 700ms cubic-bezier(0.22, 1, 0.36, 1), right 700ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-body.has-home-video .ae-floating-rectangle--popularvote {
-  top: calc(93% - 82px);
+  bottom: 9%;
   left: calc(27% - 58px);
 }
 
-body.has-home-video .ae-floating-rectangle--calisigh {
-  top: calc(93% - 82px);
+.ae-floating-rectangle--calisigh {
+  bottom: 9%;
   right: calc(27% - 58px);
-  transition-delay: 80ms;
+}
+
+.ae-floating-rectangle--projects {
+  bottom: 9%;
+  left: 5%;
+}
+
+.ae-floating-rectangle--gallery {
+  right: 5%;
+  bottom: 9%;
+}
+
+.ae-floating-rectangle--contact {
+  bottom: 9%;
+  left: calc(50% - 58px);
+}
+
+.ae-floating-rectangle {
+  transition: top 700ms cubic-bezier(0.22, 1, 0.36, 1), left 700ms cubic-bezier(0.22, 1, 0.36, 1), right 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* The stage grows while a video plays, so the tile row ends up below the video */
@@ -82,8 +75,6 @@ body.has-home-video .home-content {
   background: none;
   pointer-events: none;
 }
-
-body.has-home-video .home-content::before { visibility: hidden; }
 
 /* The intro card fades out behind the video so its edges do not peek out */
 .home-intro-card { transition: opacity 400ms ease; }
@@ -111,7 +102,10 @@ body.has-home-video .home-intro-card { opacity: 0; }
   outline-offset: 7px;
 }
 
-/* Tile face: glassy gradient card that bobs up and down */
+/* Tile face: the real text sits here. The 3D tilt comes from floating-boxes-gl.js through --rx
+   and --ry. The look is "liquid glass" with an Animus (Assassin's Creed) feel: a clear pane that
+   blurs and brightens the city behind it, a bright rim where light catches the edge, a soft shine
+   across the top, and thin white corner brackets like a holographic HUD. */
 .ae-floating-rectangle-face {
   position: absolute;
   inset: 0;
@@ -119,73 +113,113 @@ body.has-home-video .home-intro-card { opacity: 0; }
   align-content: center;
   justify-items: center;
   gap: 7px;
-  border: 1px solid hsl(calc(250.0 + var(--a-shift)) calc(100.0% * var(--a-sat)) 83.5% / 0.62);
-  border-radius: 4px;
-  background: linear-gradient(145deg, hsl(calc(251.1 + var(--a-shift)) calc(54.5% * var(--a-sat)) 61.2% / 0.42), hsl(calc(204.4 + var(--b-shift)) calc(44.3% * var(--b-sat)) 38.0% / 0.3));
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.3), inset 0 1px rgba(255, 255, 255, 0.2);
-  color: hsl(calc(253.8 + var(--a-shift)) calc(100.0% * var(--a-sat)) 97.5%);
-  transform-style: preserve-3d;
-  animation: ae-rectangle-float 7s ease-in-out infinite;
-  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  border-radius: 14px;
+  color: #f4fbff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.04) 46%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(135deg, rgba(200, 236, 255, 0.12), rgba(255, 255, 255, 0.03) 60%, rgba(150, 210, 255, 0.1));
+  /* Glass: blur and brighten whatever is behind */
+  -webkit-backdrop-filter: blur(9px) saturate(1.7) brightness(1.15);
+  backdrop-filter: blur(9px) saturate(1.7) brightness(1.15);
+  /* Light on the rim: bright top edge, faint bottom edge, a thin inner line, then a soft shadow */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 -10px 18px rgba(140, 210, 255, 0.08),
+    0 10px 28px rgba(0, 6, 14, 0.38);
+  text-shadow: 0 0 8px rgba(160, 225, 255, 0.45);
+  transform: perspective(520px) translateY(var(--lift, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: box-shadow 180ms ease, border-color 180ms ease, background 180ms ease, --lift 180ms ease;
+  overflow: hidden;
 }
 
+/* HUD corner brackets, drawn just outside the pane (not clipped, see the wrapper rule below) */
+.ae-floating-rectangles .ae-floating-rectangle-link::after {
+  position: absolute;
+  inset: -5px;
+  content: "";
+  pointer-events: none;
+  --hud: rgba(220, 244, 255, 0.85);
+  background:
+    linear-gradient(var(--hud), var(--hud)) top left / 10px 1px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) top left / 1px 10px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) top right / 10px 1px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) top right / 1px 10px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) bottom left / 10px 1px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) bottom left / 1px 10px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) bottom right / 10px 1px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) bottom right / 1px 10px no-repeat;
+  opacity: 0.45;
+  transition: inset 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+.ae-floating-rectangle-link {
+  position: relative;
+}
+
+/* Hover: the pane rises, glows cool blue, the brackets open outward */
 .ae-floating-rectangle-link:hover .ae-floating-rectangle-face,
 .ae-floating-rectangle-link:focus-visible .ae-floating-rectangle-face {
-  border-color: hsl(calc(254.0 + var(--a-shift)) calc(100.0% * var(--a-sat)) 88.2% / 0.9);
-  background: linear-gradient(145deg, hsl(calc(251.8 + var(--a-shift)) calc(83.6% * var(--a-sat)) 71.4% / 0.62), hsl(calc(200.4 + var(--b-shift)) calc(46.1% * var(--b-sat)) 45.1% / 0.48));
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42), 0 0 20px hsl(calc(250.4 + var(--a-shift)) calc(100.0% * var(--a-sat)) 72.7% / 0.2), inset 0 1px rgba(255, 255, 255, 0.28);
+  --lift: -3px;
+  border-color: rgba(255, 255, 255, 0.55);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.07) 46%, rgba(255, 255, 255, 0.02) 52%),
+    linear-gradient(135deg, rgba(190, 235, 255, 0.2), rgba(255, 255, 255, 0.05) 60%, rgba(150, 210, 255, 0.16));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 -12px 22px rgba(140, 210, 255, 0.16),
+    0 0 22px rgba(130, 205, 255, 0.35),
+    0 14px 32px rgba(0, 6, 14, 0.42);
+  /* A slight split-color edge on the text, like a hologram */
+  text-shadow: -1px 0 rgba(120, 220, 255, 0.7), 1px 0 rgba(255, 255, 255, 0.5), 0 0 10px rgba(160, 225, 255, 0.6);
+}
+
+.ae-floating-rectangles .ae-floating-rectangle-link:hover::after,
+.ae-floating-rectangles .ae-floating-rectangle-link:focus-visible::after {
+  inset: -9px;
+  opacity: 0.95;
+}
+
+/* Pressed: it sinks onto its base */
+.ae-floating-rectangle-link:active .ae-floating-rectangle-face {
+  --lift: 4px;
 }
 
 .ae-floating-rectangle-face strong {
-  font: 650 0.68rem/1.2 var(--site-font);
+  font: 700 0.72rem/1.2 var(--site-font);
   text-align: center;
 }
 
+/* The action as a small glass chip with a thin light outline, in spaced capitals like a HUD label */
 .ae-floating-rectangle-face small {
-  color: hsl(calc(252.0 + var(--a-shift)) calc(100.0% * var(--a-sat)) 89.2%);
-  font: 600 0.48rem/1 var(--site-font);
-  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border: 1px solid rgba(200, 236, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  color: #dff4ff;
+  text-shadow: none;
+  font: 600 0.5rem/1 var(--site-font);
+  letter-spacing: 0.14em;
+  white-space: nowrap;
 }
 
-/* Fake 3D box: ::before is the top side, ::after the right side, both skewed */
-.ae-floating-rectangle-face::before,
-.ae-floating-rectangle-face::after {
-  position: absolute;
-  content: "";
-}
-
-.ae-floating-rectangle-face::before {
-  top: -10px;
-  left: 6px;
-  width: 100%;
-  height: 10px;
-  border: 1px solid hsl(calc(250.0 + var(--a-shift)) calc(100.0% * var(--a-sat)) 83.5% / 0.42);
-  border-bottom: 0;
-  background: hsl(calc(251.4 + var(--a-shift)) calc(62.5% * var(--a-sat)) 68.6% / 0.35);
-  transform: skewX(-38deg);
-  transform-origin: bottom;
-}
-
-.ae-floating-rectangle-face::after {
-  top: 5px;
-  right: -10px;
-  width: 10px;
-  height: 100%;
-  border: 1px solid hsl(calc(203.1 + var(--b-shift)) calc(39.0% * var(--b-sat)) 60.8% / 0.42);
-  border-left: 0;
-  background: hsl(calc(202.6 + var(--b-shift)) calc(41.5% * var(--b-sat)) 40.2% / 0.32);
-  transform: skewY(-38deg);
-  transform-origin: left;
-}
-
-/* Bob up 4px and back */
-@keyframes ae-rectangle-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+.ae-floating-rectangle-link:hover .ae-floating-rectangle-face small,
+.ae-floating-rectangle-link:focus-visible .ae-floating-rectangle-face small {
+  border-color: rgba(255, 255, 255, 0.9);
+  background: rgba(220, 244, 255, 0.85);
+  color: #08202e;
 }
 
 /* Old banner images: hidden, markup still renders them */
-/* Workspace window: the After Effects style frame around the whole home page */
+/* Workspace window: the After Effects style frame around the whole home page. The
+   shell itself stays fully transparent with no blur, so the stage underneath is a
+   clear window onto the city; the glass lives on the individual chrome panels only
+   (titlebar, menubar, toolbar, tab strip, side panels, timeline), not the shell. */
 .ae-workspace-shell {
   position: relative;
   z-index: 1;
@@ -195,7 +229,7 @@ body.has-home-video .home-intro-card { opacity: 0; }
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 7px;
   color: var(--ae-text);
-  background: linear-gradient(180deg, #2a2d34 0%, #1f2129 28%, #171a1f 100%);
+  background: transparent;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42), inset 0 1px rgba(255, 255, 255, 0.06);
 }
 
@@ -207,7 +241,9 @@ body.has-home-video .home-intro-card { opacity: 0; }
   min-height: 38px;
   padding: 0 0 0 12px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  background: linear-gradient(#32353d, #252830);
+  background: rgba(18, 16, 14, 0.18);
+  backdrop-filter: blur(5px) saturate(1.2);
+  -webkit-backdrop-filter: blur(5px) saturate(1.2);
   font: 600 0.66rem/1 var(--site-font);
 }
 
@@ -261,13 +297,103 @@ body.has-home-video .home-intro-card { opacity: 0; }
   font-weight: 400;
 }
 
-/* Fake menu bar and toolbar (decorative only) */
+/* Fake menu bar and toolbar (decorative only), smoked glass like the rest of the chrome */
 .ae-workspace-menubar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 7px 14px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   color: #d7d4e0;
-  background: rgba(29, 32, 38, 0.82);
+  background: rgba(18, 16, 14, 0.2);
+  backdrop-filter: blur(5px) saturate(1.2);
+  -webkit-backdrop-filter: blur(5px) saturate(1.2);
   font: 0.67rem/1.3 var(--site-font);
+}
+
+/* File menu: File > Import adds or removes parts of the 3D world */
+.ae-file-menu {
+  position: relative;
+}
+
+.ae-file-menu-button {
+  padding: 1px 6px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Until it has been opened once, File pulses like the Element 3D button (same keyframes) */
+.ae-file-menu-button--call {
+  animation: ae-call 1.6s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ae-file-menu-button--call { animation-name: ae-call-still; }
+}
+
+.ae-file-menu-button:hover,
+.ae-file-menu-button.is-open {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ae-file-menu-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 190px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  /* nearly solid: a blur inside the menu bar's own blur does not work in Chrome */
+  background: rgba(18, 16, 14, 0.96);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.ae-file-menu-heading {
+  padding: 3px 8px 5px;
+  color: #9d98ab;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ae-file-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 4px;
+  color: #ece9f3;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ae-file-menu-item:hover,
+.ae-file-menu-item:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ae-file-menu-check {
+  width: 1em;
+  color: #8fd18a;
+}
+
+.ae-file-menu-note {
+  padding: 6px 8px 2px;
+  color: #9d98ab;
+  font-size: 0.6rem;
 }
 
 .ae-workspace-tools {
@@ -278,7 +404,9 @@ body.has-home-video .home-intro-card { opacity: 0; }
   padding: 0 12px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   color: #d5d3df;
-  background: rgba(42, 45, 52, 0.9);
+  background: rgba(18, 16, 14, 0.22);
+  backdrop-filter: blur(5px) saturate(1.2);
+  -webkit-backdrop-filter: blur(5px) saturate(1.2);
   font: 0.78rem/1 var(--site-font);
 }
 
@@ -346,7 +474,9 @@ body.has-home-video .home-intro-card { opacity: 0; }
   min-height: 34px;
   padding: 0 10px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(31, 34, 40, 0.96);
+  background: rgba(18, 16, 14, 0.24);
+  backdrop-filter: blur(5px) saturate(1.2);
+  -webkit-backdrop-filter: blur(5px) saturate(1.2);
   font: 600 0.61rem/1 var(--site-font);
   letter-spacing: 0.06em;
 }
@@ -387,20 +517,23 @@ body.has-home-video .home-intro-card { opacity: 0; }
   background: hsl(calc(255.3 + var(--a-shift)) calc(37.2% * var(--a-sat)) 52.5% / 0.18);
 }
 
-/* Main area: 3 columns -> left panel | stage | right panel */
+/* Main area: 3 columns -> left panel | stage | right panel. No background of its own
+   now (was a near-opaque gradient); the stage column inside stays fully see-through,
+   see .ae-stage-pane below, and the side panels carry their own glass. */
 .ae-workspace-main {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr) 180px;
   min-height: 560px;
-  background: linear-gradient(180deg, rgba(17, 20, 26, 0.92), rgba(14, 15, 20, 0.95));
 }
 
-/* Side panels: scroll vertically if content is too tall */
+/* Side panels: scroll vertically if content is too tall. Smoked glass like the rest. */
 .ae-project-panel,
 .ae-inspector-panel {
   min-width: 0;
   overflow-y: auto;
-  background: rgba(20, 21, 27, 0.96);
+  background: rgba(18, 16, 14, 0.24);
+  backdrop-filter: blur(5px) saturate(1.2);
+  -webkit-backdrop-filter: blur(5px) saturate(1.2);
   border-right: 1px solid rgba(255, 255, 255, 0.07);
 }
 
@@ -580,86 +713,60 @@ body.has-home-video .home-intro-card { opacity: 0; }
   background: rgba(36, 38, 45, 0.9);
 }
 
-/* Stage: where the active tab's content shows */
+/* Stage: where the active tab's content shows. Fully transparent now, not glass - this
+   is the real viewport into the world, not chrome over it; the owner wants the world to
+   BE the site here, not just show through a tint. */
 .ae-stage-pane {
   position: relative;
-  background: linear-gradient(180deg, rgba(28, 30, 36, 0.86), rgba(25, 27, 34, 0.96));
+  background: transparent;
 }
 
-/* Intro tab: 2-column grid, big side padding keeps text clear of the floating tiles */
+/* Intro tab: the stage is left mostly empty (rule 2 of the inspiration brief) so the
+   3D scene reads clearly; the intro text is the only thing positioned on it. */
 .home-content {
   position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
   min-height: 560px;
-  padding: 116px 126px 96px;
-  background:
-    radial-gradient(circle at center, hsl(calc(246.8 + var(--a-shift)) calc(95.0% * var(--a-sat)) 76.5% / 0.05), transparent 34%),
-    linear-gradient(180deg, rgba(26, 29, 35, 0.34), rgba(17, 18, 21, 0.28));
-  box-sizing: border-box;
-  align-content: center;
 }
 
-/* Fake composition canvas behind the card: 16:9 box with a checkerboard background */
-.home-content::before {
-  position: absolute;
-  z-index: -1;
-  top: 50%;
-  left: 50%;
-  width: min(88%, 960px);
-  aspect-ratio: 16 / 9;
-  transform: translate(-50%, -50%);
-  border: 1px solid hsl(calc(245.2 + var(--a-shift)) calc(25.8% * var(--a-sat)) 82.5% / 0.18);
-  border-radius: 2px;
-  background-color: #17191e;
-  background-image:
-    linear-gradient(45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.035) 75%),
-    linear-gradient(45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.035) 75%);
-  background-position: 0 0, 12px 12px;
-  background-size: 24px 24px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32), inset 0 0 60px hsl(calc(253.8 + var(--a-shift)) calc(31.6% * var(--a-sat)) 54.1% / 0.08);
-  content: "";
-  pointer-events: none;
-}
-
+/* Text lives in one corner, no box, no backdrop panel (the owner asked for the dark patch gone):
+   left margin ~6%, title ~8% down, narrow column so most of the stage stays empty scene. Each
+   text line carries its own soft dark halo (see home-intro-label/headline/body) instead, so
+   letters still read over a bright patch of the scene without a visible rectangle behind them. */
 .home-intro-card {
-  grid-column: 1 / -1;
+  position: absolute;
+  top: 8%;
+  left: 6%;
+  max-width: 420px;
+  padding: 20px 26px 22px 0;
 }
 
-/* Card shell: border, bg, soft shadow */
-.home-card {
-  min-width: 0;
-  padding: 15px 16px;
-  border: 1px solid rgba(181, 181, 206, 0.18);
-  border-radius: 8px;
-  background: rgba(47, 48, 58, 0.78);
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.04), 0 10px 18px rgba(12, 11, 19, 0.12);
-  box-sizing: border-box;
-}
-
-.home-card p {
-  margin: 0;
-  color: hsl(calc(249.2 + var(--a-shift)) calc(44.8% * var(--a-sat)) 94.3%);
-  font: 400 0.93rem/1.6 var(--site-font);
-}
-
-.home-card p + p {
-  margin-top: 8px;
-}
-
-.home-card p.home-card-label {
-  margin: 0 0 10px;
-  color: hsl(calc(253.0 + var(--a-shift)) calc(100.0% * var(--a-sat)) 82.0%);
+/* Small eyebrow label, muted: one of the two text shades, the quieter one */
+.home-intro-label {
+  margin: 0 0 8px;
+  color: #b9b2a4;
   font: 700 0.64rem/1.4 var(--site-font);
   letter-spacing: 0.11em;
   text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 10px rgba(0, 0, 0, 0.6);
 }
 
-.home-card strong {
-  color: #fff;
-  font-weight: 700;
+/* Headline: the brighter, bigger of the two text sizes/shades */
+.home-intro-headline {
+  margin: 0 0 12px;
+  color: #fbf6ec;
+  font: 650 1.6rem/1.22 var(--site-font, inherit);
+  /* Lit by the same sunset as the scene behind it; a very soft glow, not a hard outline,
+     so it still reads as calm text first. Falls back to no visible glow until Bobbert's
+     World starts writing --scene-sun. A dark halo underneath keeps it legible with no panel. */
+  text-shadow: 0 0 18px var(--scene-sun, transparent), 0 1px 4px rgba(0, 0, 0, 0.85), 0 0 14px rgba(0, 0, 0, 0.6);
+}
+
+/* Body: smaller, one step down in brightness, one short block (brief's "subtitle") */
+.home-intro-body {
+  margin: 0;
+  color: #cfc8ba;
+  font: 400 0.92rem/1.55 var(--site-font);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 10px rgba(0, 0, 0, 0.6);
 }
 
 /* Render Queue tab: list of projects */
@@ -771,9 +878,18 @@ body.has-home-video .home-intro-card { opacity: 0; }
 }
 
 .ae-effect-list li {
+  padding: 0;
+  border: 0;
+}
+
+/* Each effect is a real toggle button now (dispatches window "scene:fx" on click), kept
+   visually identical to the old plain row at rest so the panel doesn't look different
+   until something is actually toggled on. */
+.ae-effect-toggle {
   display: flex;
   align-items: center;
   gap: 7px;
+  width: 100%;
   min-height: 24px;
   padding: 3px 7px;
   border: 1px solid rgba(255, 255, 255, 0.055);
@@ -781,10 +897,64 @@ body.has-home-video .home-intro-card { opacity: 0; }
   color: #d3d0e0;
   background: rgba(27, 30, 37, 0.68);
   font: 0.62rem/1.2 var(--site-font);
+  text-align: left;
   box-sizing: border-box;
+  cursor: pointer;
 }
 
-.ae-effect-list li span {
+.ae-effect-toggle:hover,
+.ae-effect-toggle:focus-visible {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.ae-effect-toggle:focus-visible {
+  outline: 2px solid #7fd4ff;
+  outline-offset: 1px;
+}
+
+/* Pressed state: lit marker + accent border, so it's visible which effects are on */
+.ae-effect-toggle[aria-pressed="true"] {
+  border-color: hsl(calc(251.5 + var(--a-shift)) calc(70% * var(--a-sat)) 75.7%);
+  background: rgba(27, 30, 37, 0.9);
+}
+
+.ae-effect-toggle[aria-pressed="true"] .ae-effect-marker {
+  color: hsl(calc(251.5 + var(--a-shift)) calc(100% * var(--a-sat)) 80%);
+  text-shadow: 0 0 6px hsl(calc(251.5 + var(--a-shift)) calc(100% * var(--a-sat)) 75.7% / 0.8);
+}
+
+/* Element 3D calls for a click: it pulses between the theme's stroke and fill colors and
+   pops forward a little (7%), until it is turned on */
+.ae-effect-toggle--call:not([aria-pressed="true"]) {
+  position: relative;
+  z-index: 1;
+  animation: ae-call 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes ae-call {
+  from {
+    border-color: hsl(calc(248 + var(--a-shift)) calc(88% * var(--a-sat)) 73%);
+    background: hsl(calc(248 + var(--a-shift)) calc(88% * var(--a-sat)) 73% / 0.18);
+    transform: perspective(400px) translateZ(0) scale(1);
+  }
+  to {
+    border-color: hsl(calc(199 + var(--b-shift)) calc(48% * var(--b-sat)) 48%);
+    background: hsl(calc(199 + var(--b-shift)) calc(48% * var(--b-sat)) 48% / 0.35);
+    transform: perspective(400px) translateZ(7px) scale(1.07);
+  }
+}
+
+/* Reduced motion: keep the color pulse, skip the movement */
+@keyframes ae-call-still {
+  from { border-color: hsl(calc(248 + var(--a-shift)) calc(88% * var(--a-sat)) 73%); }
+  to { border-color: hsl(calc(199 + var(--b-shift)) calc(48% * var(--b-sat)) 48%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ae-effect-toggle--call:not([aria-pressed="true"]) { animation-name: ae-call-still; }
+}
+
+.ae-effect-marker {
   color: hsl(calc(251.5 + var(--a-shift)) calc(62.9% * var(--a-sat)) 75.7%);
   font-size: 0.55rem;
 }
@@ -804,9 +974,9 @@ body.has-home-video .home-intro-card { opacity: 0; }
   border: 1px solid hsl(calc(251.3 + var(--a-shift)) calc(46.1% * var(--a-sat)) 77.5% / 0.22);
   border-radius: 8px;
   color: hsl(calc(250.0 + var(--a-shift)) calc(27.3% * var(--a-sat)) 95.7%);
-  background:
-    radial-gradient(ellipse at 82% 50%, hsl(calc(255.3 + var(--a-shift)) calc(50.0% * var(--a-sat)) 53.7% / 0.14), transparent 44%),
-    linear-gradient(140deg, rgba(33, 35, 44, 0.97), rgba(20, 21, 28, 0.98));
+  background: rgba(18, 16, 14, 0.24);
+  backdrop-filter: blur(5px) saturate(1.2);
+  -webkit-backdrop-filter: blur(5px) saturate(1.2);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32), inset 0 1px rgba(255, 255, 255, 0.05);
   scroll-margin-top: 96px;
   box-sizing: border-box;
@@ -986,11 +1156,13 @@ body.has-home-video .home-intro-card { opacity: 0; }
   to { transform: translate3d(5px, -3px, 0) scale(1.03); }
 }
 
-/* Decorative timeline: ruler + colored clips */
+/* Timeline: ruler + clips, wired to the camera flight (flight-timeline.js). Smoked glass like the rest of the chrome. */
 .ae-timeline {
   padding: 12px 16px 15px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(26, 28, 33, 1);
+  background: rgba(18, 16, 14, 0.24);
+  backdrop-filter: blur(5px) saturate(1.2);
+  -webkit-backdrop-filter: blur(5px) saturate(1.2);
   font-family: var(--site-font);
 }
 
@@ -1030,6 +1202,87 @@ body.has-home-video .home-intro-card { opacity: 0; }
   color: #b5b3c0;
   font-size: 0.6rem;
   letter-spacing: 0.04em;
+}
+
+/* The flight lane: stop clips laid out by their place on the loop, plus the playhead.
+   The whole lane is the scrub area (click or drag to move the camera). */
+.ae-flight-lane {
+  position: relative;
+  height: 20px;
+  align-self: center;
+  cursor: ew-resize;
+  touch-action: none;
+  border-radius: 3px;
+}
+
+/* Bigger hit area: an invisible strip the same height as the playhead needle (22px above the
+   lane, 32px below), so anywhere along the needle's height scrubs. Clicks on it count as lane clicks. */
+.ae-flight-lane::before {
+  content: "";
+  position: absolute;
+  inset: -22px 0 -32px;
+}
+
+.ae-flight-lane:focus-visible {
+  outline: 2px solid var(--scene-sun, #a8844a);
+  outline-offset: 2px;
+}
+
+.ae-flight-clip {
+  position: absolute;
+  top: 2px;
+  height: 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 0 5px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(120, 104, 180, 0.62), rgba(84, 74, 126, 0.5));
+  color: rgba(240, 236, 250, 0.85);
+  font-size: 0.55rem;
+  line-height: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+/* The stop the camera is at right now */
+.ae-flight-clip.is-current {
+  background: linear-gradient(90deg, rgba(232, 178, 92, 0.78), rgba(184, 126, 58, 0.62));
+  color: #1b140c;
+}
+
+/* Playhead: a notch on the ruler and a thin line down through every layer, like After Effects.
+   It sits in the body (not one lane), placed by --u (0 to 1) across the lane column. */
+.ae-timeline-body {
+  --name-w: 124px; /* width of the layer-name column, matches the track grid */
+  position: relative;
+}
+
+.ae-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--name-w) + (100% - var(--name-w)) * var(--u, 0));
+  width: 0;
+  border-left: 1px solid #ff8a4c;
+  pointer-events: none;
+  transition: left 0.1s linear;
+}
+
+.ae-playhead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -6px;
+  width: 11px;
+  height: 9px;
+  background: #ff8a4c;
+  clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ae-playhead { transition: none; }
 }
 
 /* Clip bars; width + margin-left place them along the track */
@@ -1076,22 +1329,6 @@ body.has-home-video .home-intro-card { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .ae-track-clip-audio.is-playing { animation: none; }
-}
-
-.ae-track-clip-intro {
-  width: 41%;
-}
-
-.ae-track-clip-projects {
-  width: 53%;
-  margin-left: 18%;
-  background: linear-gradient(90deg, hsl(calc(201.4 + var(--b-shift)) calc(39.4% * var(--b-sat)) 43.3% / 0.82), hsl(calc(203.2 + var(--b-shift)) calc(36.0% * var(--b-sat)) 33.7% / 0.68));
-}
-
-.ae-track-clip-contact {
-  width: 30%;
-  margin-left: 60%;
-  background: linear-gradient(90deg, hsl(calc(314.7 + var(--b-shift)) calc(17.9% * var(--b-sat)) 49.2% / 0.82), hsl(calc(310.9 + var(--b-shift)) calc(18.4% * var(--b-sat)) 35.1% / 0.68));
 }
 
 /* Tablet: drop the right panel and floating tiles */
@@ -1156,7 +1393,8 @@ body.has-home-video .home-intro-card { opacity: 0; }
     padding: 12px;
   }
 
-  .ae-workspace-menubar {
+  /* Phones keep only the File menu, so the world's layers can still be imported */
+  .ae-workspace-menubar-rest {
     display: none;
   }
 
@@ -1185,10 +1423,6 @@ body.has-home-video .home-intro-card { opacity: 0; }
     grid-column: auto;
   }
 
-  .home-card {
-    padding: 13px;
-  }
-
   .ae-render-queue {
     padding: 14px 10px;
   }
@@ -1196,7 +1430,9 @@ body.has-home-video .home-intro-card { opacity: 0; }
 
 /* Respect reduced-motion: turn off animations and transitions */
 @media (prefers-reduced-motion: reduce) {
-  .ae-floating-rectangle-face {
+  .ae-floating-rectangle-face,
+  .ae-floating-rectangle-link:hover .ae-floating-rectangle-face,
+  .ae-floating-rectangle-link:focus-visible .ae-floating-rectangle-face {
     animation: none;
   }
 
@@ -1246,6 +1482,10 @@ body.has-home-video .home-intro-card { opacity: 0; }
 
   .ae-timeline-track {
     grid-template-columns: 88px minmax(0, 1fr);
+  }
+
+  .ae-timeline-body {
+    --name-w: 88px;
   }
 
   .ae-track-name {
@@ -1614,4 +1854,94 @@ body.has-home-video .home-intro-card { opacity: 0; }
   .ae-leetcode-actions {
     width: 100%;
   }
+}
+
+/* ---- Layer bars above the footage: the Camera and the adjustment layers ---- */
+.ae-layer-bar {
+  position: relative;
+  align-self: center;
+  height: 16px;
+  box-sizing: border-box;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.ae-layer-bar-label {
+  position: absolute;
+  left: 6px;
+  top: 0;
+  font-size: 0.55rem;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+/* Camera: After Effects' pink label color */
+.ae-track-name--camera {
+  color: #f3a6cf;
+}
+
+.ae-layer-bar--camera {
+  border: 1px solid rgba(255, 190, 225, 0.5);
+  background: linear-gradient(90deg, rgba(231, 120, 182, 0.7), rgba(190, 90, 150, 0.55));
+  color: #2a0f1e;
+}
+
+/* Keyframes: small diamonds on the camera bar, one per stop */
+.ae-keyframe {
+  position: absolute;
+  top: 4px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  background: #fff3fa;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 1px rgba(80, 20, 55, 0.6);
+}
+
+/* Adjustment layers: a light lavender bar with a soft stripe, so they read as "affects below" */
+.ae-track-name--adjust {
+  overflow: hidden;
+  color: #d9ccff;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-right: 6px;
+}
+
+.ae-layer-bar--adjust {
+  border: 1px solid rgba(210, 195, 255, 0.5);
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0 6px, transparent 6px 12px),
+    linear-gradient(90deg, rgba(150, 130, 230, 0.72), rgba(110, 95, 190, 0.58));
+  color: #f4f0ff;
+  animation: ae-layer-in 260ms ease-out;
+}
+
+@keyframes ae-layer-in {
+  from { opacity: 0; transform: scaleX(0.6); transform-origin: left; }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+/* The x at the right end of an adjustment layer turns that effect off */
+.ae-layer-remove {
+  position: absolute;
+  right: 3px;
+  top: 0;
+  height: 14px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.7rem;
+  line-height: 14px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.ae-layer-remove:hover,
+.ae-layer-remove:focus-visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ae-layer-bar--adjust { animation: none; }
 }

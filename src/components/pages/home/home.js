@@ -1,29 +1,18 @@
 // Home page: an After Effects style workspace with tabs (Home, Render Queue, LeetCode),
 // floating project tiles, a theme color picker, and a contact form.
 import { Fragment, useEffect, useRef, useState } from "react";
-import { motion, useSpring } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { subscribeNow } from "../../layout/nowplaying.js";
 import { ProjectsArray } from "../projects.js";
 import LeetCodeDex from "./leetcode.js";
 import { applyThemeAnimated, loadTheme, resetTheme, saveTheme } from "../../../theme.js";
+import { useFloatingBoxesGL } from "./floating-boxes-gl.js";
+import FlightTimeline from "./flight-timeline.js";
+import FileMenu from "./file-menu.js";
+import { EFFECTS as Effects, ELEMENT_3D } from "./effects.js";
 
 import Navbar from "../../layout/navbar.js";
 import Footer from "../../layout/footer.jsx";
-
-// Fake effect names shown in the left panel (decorative)
-const Effects = [
-  "Twixtor",
-  "RSMB",
-  "Element 3D",
-  "FilConvert Nitrate",
-  "Glow",
-  "Shine",
-  "Transform",
-  "S_ClampChroma",
-  "Mocha AE",
-  "Add Grain",
-];
 
 // Toolbar tools; each one switches the page cursor to the matching CSS cursor ("auto" = normal)
 const CursorTools = [
@@ -35,6 +24,31 @@ const CursorTools = [
 ];
 
 const CURSOR_STORAGE_KEY = "home-cursor-tool";
+const EFFECTS_STORAGE_KEY = "home-active-effects";
+
+// Reads the saved effect names from localStorage, oldest-toggled-on first (the same order they
+// were originally turned on), dropping anything that isn't a real button today (a name can
+// change, like "FilmConvert Nitrate" did once already, and an old saved name would otherwise
+// silently light up a button that no longer matches any effect).
+const loadEffects = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(EFFECTS_STORAGE_KEY) || "[]");
+    if (Array.isArray(saved)) return saved.filter((name) => Effects.includes(name));
+  } catch {
+    /* storage can be blocked or hold bad data; start with nothing on */
+  }
+  return [];
+};
+
+// Remembers which effects are on between visits, in the order they were turned on
+const saveEffects = (names) => {
+  try {
+    localStorage.setItem(EFFECTS_STORAGE_KEY, JSON.stringify(names));
+  } catch {
+    /* noop */
+  }
+};
+
 
 // Touch screens have no cursor, so the tools are shown but disabled there
 const canChangeCursor = () => window.matchMedia("(hover: hover)").matches;
@@ -59,68 +73,16 @@ const saveCursorTool = (cursor) => {
   }
 };
 
-// One floating tile that drifts toward/away from the mouse. Internal pages use `to` (router Link), the contact tile uses `href`.
+// One floating tile: its visual tilt/glow is now drawn by the shared WebGL canvas in
+// floating-boxes-gl.js. This component only renders the real HTML text and link, so the
+// tile is always readable, clickable and reachable by Tab, no matter what the canvas is doing.
 const FloatingRectangle = ({ className, to, href, label }) => {
-  const rectangleRef = useRef(null);
-  // Springs make the tile ease to its target instead of snapping. A lower stiffness and a higher damping make it settle slower, with less bounce.
-  const springConfig = { stiffness: 110, damping: 24, mass: 0.6 };
-  const x = useSpring(0, springConfig);
-  const y = useSpring(0, springConfig);
-  const rotateX = useSpring(0, springConfig);
-  const rotateY = useSpring(0, springConfig);
-  const scale = useSpring(1, springConfig);
   // Pick the element: router Link for pages, plain <a> for the #contact anchor
   const TileLink = to ? Link : "a";
   const destination = to ? { to } : { href };
 
-  // Listens to the mouse on the whole window so the tile reacts when the cursor gets near
-  useEffect(() => {
-    const handleMouseMove = (event) => {
-      const rectangle = rectangleRef.current;
-      if (!rectangle) return;
-
-      const bounds = rectangle.getBoundingClientRect();
-      const offsetX = bounds.left + bounds.width / 2 - event.clientX;
-      const offsetY = bounds.top + bounds.height / 2 - event.clientY;
-      const distance = Math.hypot(offsetX, offsetY);
-      // Tile only reacts within 280px of the cursor
-      const range = 280;
-
-      // Too far away (or reduced motion): settle back to rest
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || distance >= range) {
-        x.set(0);
-        y.set(0);
-        rotateX.set(0);
-        rotateY.set(0);
-        scale.set(1);
-        return;
-      }
-
-      // proximity: 0 at the edge of the range, 1 when the cursor is on the tile
-      const proximity = 1 - distance / range;
-      // Unit direction away from the cursor (|| 1 avoids dividing by zero)
-      const directionX = offsetX / (distance || 1);
-      const directionY = offsetY / (distance || 1);
-
-      // Push away from the cursor, tilt in 3D and grow slightly, all scaled by how close the cursor is.
-      // These amounts are half of the original ones (30px push, 18 degree tilt, 6% growth) to keep the movement gentle.
-      x.set(directionX * 15 * proximity);
-      y.set(directionY * 15 * proximity);
-      rotateX.set(-directionY * 9 * proximity);
-      rotateY.set(directionX * 9 * proximity);
-      scale.set(1 + 0.03 * proximity);
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [rotateX, rotateY, scale, x, y]);
-
   return (
-    <motion.div
-      ref={rectangleRef}
-      className={`ae-floating-rectangle ${className}`}
-      style={{ x, y, rotateX, rotateY, scale }}
-    >
+    <div className={`ae-floating-rectangle ${className}`}>
       <TileLink
         {...destination}
         className="ae-floating-rectangle-link"
@@ -128,17 +90,23 @@ const FloatingRectangle = ({ className, to, href, label }) => {
       >
         <span className="ae-floating-rectangle-face">
           <strong>{label}</strong>
-          <small>{to ? "OPEN PROJECT ↗" : "SCROLL TO CONTACT ↓"}</small>
+          <small>{to ? "OPEN ↗" : "CONTACT ↓"}</small>
         </span>
       </TileLink>
-    </motion.div>
+    </div>
   );
 };
 
 // Home page component
 const Home = () => {
+  // Holds the floating-tiles container, so the tilt loop can find the real tile elements
+  // inside it. See floating-boxes-gl.js for what drives them.
+  const floatingRectanglesRef = useRef(null);
   // Which tab is open: composition (Home), renderQueue or leetCode
   const [activePanel, setActivePanel] = useState("composition");
+  // The tiles are rebuilt when the composition tab is reopened, so the tilt loop needs the
+  // open tab to know when to pick up the new elements
+  useFloatingBoxesGL(floatingRectanglesRef, activePanel);
   // Cursor chosen from the toolbar; "auto" is the normal cursor
   const [cursorTool, setCursorTool] = useState(loadCursorTool);
   const cursorToolsEnabled = canChangeCursor();
@@ -175,6 +143,32 @@ const Home = () => {
 
   // Reset: resetTheme clears storage, applies defaults and returns them for state
   const handleThemeReset = () => setTheme(resetTheme());
+
+  // Which effects are currently toggled on, restored from localStorage (see loadEffects/
+  // saveEffects above) and kept in sync with it on every toggle. Keyed by the exact name shown
+  // on the button, dispatched to whatever listens for window "scene:fx" (Bobbert's World); the
+  // scene only ever learns about an effect through that event, so a restored effect is re-fired
+  // once on mount below, or the button would show pressed while the scene shows nothing.
+  const [activeEffects, setActiveEffects] = useState(() => new Set(loadEffects()));
+  const toggleEffect = (name) => () => {
+    setActiveEffects((prev) => {
+      const next = new Set(prev);
+      const on = !next.has(name);
+      if (on) next.add(name); else next.delete(name);
+      window.dispatchEvent(new CustomEvent("scene:fx", { detail: { name, on } }));
+      saveEffects([...next]);
+      return next;
+    });
+  };
+
+  // Tell the scene about every effect restored from localStorage, once, after mount (the
+  // initial state above only sets React's state, it never reaches the "scene:fx" listener).
+  useEffect(() => {
+    activeEffects.forEach((name) => {
+      window.dispatchEvent(new CustomEvent("scene:fx", { detail: { name, on: true } }));
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Set the browser tab title when the page loads
   useEffect(() => {
@@ -223,7 +217,7 @@ const Home = () => {
   };
 
   // Layout: navbar, then the workspace window (titlebar, tab buttons, left panel | stage | right panel,
-  // timeline), then the contact form. The stage shows Home, LeetCode or the Render Queue depending on activePanel.
+  // flight timeline), then the contact form. The stage shows Home, LeetCode or the Render Queue depending on activePanel.
   return (
     <>
       <div className="home-container" data-cursor={cursorTool}>
@@ -239,8 +233,12 @@ const Home = () => {
               <span className="ae-window-close">×</span>
             </div>
           </div>
-          <div className="ae-workspace-menubar" aria-hidden="true">
-            File&nbsp;&nbsp; Edit&nbsp;&nbsp; Composition&nbsp;&nbsp; Layer&nbsp;&nbsp; Effect&nbsp;&nbsp; Animation&nbsp;&nbsp; View&nbsp;&nbsp; Window&nbsp;&nbsp; Help
+          <div className="ae-workspace-menubar">
+            {/* File is a real menu (File > Import adds parts of the 3D world); the rest is decoration */}
+            <FileMenu />
+            <span className="ae-workspace-menubar-rest" aria-hidden="true">
+              Edit&nbsp;&nbsp; Composition&nbsp;&nbsp; Layer&nbsp;&nbsp; Effect&nbsp;&nbsp; Animation&nbsp;&nbsp; View&nbsp;&nbsp; Window&nbsp;&nbsp; Help
+            </span>
           </div>
           <div className="ae-workspace-tools" role="toolbar" aria-label="Cursor tools">
             {CursorTools.map((tool, index) => (
@@ -310,8 +308,15 @@ const Home = () => {
               <ul className="ae-effect-list" aria-label="Effects">
                 {Effects.map((effect) => (
                   <li key={effect}>
-                    <span aria-hidden="true">▸</span>
-                    {effect}
+                    <button
+                      type="button"
+                      className={effect === ELEMENT_3D ? "ae-effect-toggle ae-effect-toggle--call" : "ae-effect-toggle"}
+                      aria-pressed={activeEffects.has(effect)}
+                      onClick={toggleEffect(effect)}
+                    >
+                      <span aria-hidden="true" className="ae-effect-marker">▸</span>
+                      {effect}
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -326,6 +331,8 @@ const Home = () => {
             </aside>
 
             <div className="ae-stage-pane">
+              {/* World is now mounted once at the app level (app.js) behind every
+                  route; the stage itself stays see-through so it shows through here. */}
               {activePanel === "composition" ? (
                 <>
                   <div
@@ -334,16 +341,16 @@ const Home = () => {
                     role="tabpanel"
                     aria-labelledby="composition-tab"
                   >
-                    <section className="home-card home-intro-card">
-                      <p className="home-card-label">Composition / Introduction</p>
-                      <p>
-                        Hi, I’m Zach; online, I go by Marqed.<br /><br />
-                        I’m a Brooklyn College senior finishing a B.S. in Information Systems (Dec 2026), with an M.S. in Computer Science to follow. I build full-stack apps and desktop tools. I’m interested in software and IT opportunities, and I share my technical and creative work here.
+                    <section className="home-intro-card">
+                      <p className="home-intro-label">Composition / Introduction</p>
+                      <p className="home-intro-headline">Hi, I’m Zach; online, I go by Marqed.</p>
+                      <p className="home-intro-body">
+                        I’m a Brooklyn College senior finishing a B.S. in Information Systems and a B.S. in Business Management (Dec 2026), and an M.S. Computer Science student. I build full-stack apps and desktop tools. I’m interested in software and IT opportunities, and I share my technical and creative work here.
                       </p>
                     </section>
 
                   </div>
-                  <div className="ae-floating-rectangles">
+                  <div className="ae-floating-rectangles" ref={floatingRectanglesRef}>
                     <FloatingRectangle
                       className="ae-floating-rectangle--popularvote"
                       to="/PopularVote"
@@ -463,31 +470,8 @@ const Home = () => {
             </aside>
           </div>
 
-          <section className="ae-timeline" aria-label="Decorative composition timeline">
-            <div className="ae-timeline-heading">
-              <strong>Timeline</strong>
-              <span>HOME_COMP&nbsp; | &nbsp;00:00:12:18</span>
-            </div>
-            <div className="ae-timeline-ruler" aria-hidden="true">
-              <span>0s</span><span>3s</span><span>6s</span><span>9s</span><span>12s</span>
-            </div>
-            <div className="ae-timeline-track" aria-hidden="true">
-              <span className="ae-track-name">INTRO / TYPE</span>
-              <span className="ae-track-clip ae-track-clip-intro" />
-            </div>
-            <div className="ae-timeline-track" aria-hidden="true">
-              <span className="ae-track-name">PROJECTS</span>
-              <span className="ae-track-clip ae-track-clip-projects" />
-            </div>
-            <div className="ae-timeline-track" aria-hidden="true">
-              <span className="ae-track-name">CONTACT</span>
-              <span className="ae-track-clip ae-track-clip-contact" />
-            </div>
-            <div className="ae-timeline-track">
-              <span className="ae-track-name">AUDIO</span>
-              <span className={`ae-track-clip ae-track-clip-audio${song.title ? " has-song" : ""}${song.playing ? " is-playing" : ""}`}>{song.title}</span>
-            </div>
-          </section>
+          {/* The Timeline follows the 3D camera's flight and can move it (see flight-timeline.js) */}
+          <FlightTimeline song={song} effects={[...activeEffects].reverse()} onRemoveEffect={(name) => toggleEffect(name)()} />
         </main>
         <section className="ae-contact-section" id="contact" aria-labelledby="contact-title">
           <div className="ae-contact-cloud" aria-hidden="true">

@@ -1,0 +1,14 @@
+/* The NYC world canvas: fixed behind every page, never scrolls itself */
+.lab-world {
+  position: fixed;
+  inset: 0;
+  z-index: -1; /* behind the page, which sits above it in the body */
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lab-world canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
