@@ -16,8 +16,9 @@ createServer(async (req, res) => {
   const path = normalize(decodeURIComponent(req.url.split("?")[0])).replace(/^(\.\.[/\\])+/, "");
   const file = async (p) => readFile(join(ROOT, p));
   try {
-    const body = await file(path === "/" ? "index.html" : path);
-    res.writeHead(200, { "Content-Type": TYPES[extname(path)] || "application/octet-stream" });
+    const name = path === "/" || path === "\\" ? "index.html" : path;
+    const body = await file(name);
+    res.writeHead(200, { "Content-Type": TYPES[extname(name)] || "application/octet-stream" });
     res.end(body);
   } catch {
     // Not a file, so it is a page route: let the app handle it

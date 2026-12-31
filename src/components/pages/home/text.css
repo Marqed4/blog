@@ -872,7 +872,10 @@ body.has-home-video .home-intro-card { opacity: 0; }
   gap: 1px;
   max-height: 250px;
   margin: 0;
-  padding: 0 6px 10px;
+  /* 8px at the sides leaves room for Element 3D's pulse (it grows 7%), and the list never
+     scrolls sideways, so the pulse cannot add a horizontal scroll */
+  padding: 0 8px 10px;
+  overflow-x: hidden;
   overflow-y: auto;
   list-style: none;
 }
@@ -925,12 +928,7 @@ body.has-home-video .home-intro-card { opacity: 0; }
 
 /* Element 3D calls for a click: it pulses between the theme's stroke and fill colors and
    pops forward a little (7%), until it is turned on */
-.ae-effect-toggle--call:not([aria-pressed="true"]) {
-  position: relative;
-  z-index: 1;
-  animation: ae-call 1.6s ease-in-out infinite alternate;
-}
-
+/* The pulse that says "click me" (used by the File menu button, see file-menu.js) */
 @keyframes ae-call {
   from {
     border-color: hsl(calc(248 + var(--a-shift)) calc(88% * var(--a-sat)) 73%);
@@ -950,9 +948,6 @@ body.has-home-video .home-intro-card { opacity: 0; }
   to { border-color: hsl(calc(199 + var(--b-shift)) calc(48% * var(--b-sat)) 48%); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ae-effect-toggle--call:not([aria-pressed="true"]) { animation-name: ae-call-still; }
-}
 
 .ae-effect-marker {
   color: hsl(calc(251.5 + var(--a-shift)) calc(62.9% * var(--a-sat)) 75.7%);
@@ -1627,26 +1622,6 @@ body.has-home-video .home-intro-card { opacity: 0; }
   overflow-y: auto;
   overscroll-behavior: contain;
   list-style: none;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ae-accent-border) transparent;
-}
-
-/* Slim rounded scrollbar in the accent color instead of the default gray one */
-.ae-book-contents::-webkit-scrollbar {
-  width: 6px;
-}
-
-.ae-book-contents::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.ae-book-contents::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: var(--ae-accent-border);
-}
-
-.ae-book-contents::-webkit-scrollbar-thumb:hover {
-  background: var(--ae-accent);
 }
 
 .ae-book-contents-item {
@@ -1942,6 +1917,41 @@ body.has-home-video .home-intro-card { opacity: 0; }
   opacity: 1;
 }
 
+/* Imported layers (File > Import): footage in a calm teal, like an After Effects footage label */
+.ae-track-name--import {
+  overflow: hidden;
+  color: #bfe9e4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-right: 6px;
+}
+
+.ae-layer-bar--import {
+  border: 1px solid rgba(150, 230, 220, 0.45);
+  background: linear-gradient(90deg, rgba(70, 160, 150, 0.7), rgba(50, 120, 115, 0.55));
+  color: #effffd;
+  animation: ae-layer-in 260ms ease-out;
+}
+
+/* The Kaiju Solid: filled with the site's own gradient, with an "fx" badge for Element 3D */
+.ae-layer-bar--solid {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: var(--fruit);
+  color: #1b1820;
+  font-weight: 700;
+  animation: ae-layer-in 260ms ease-out;
+}
+
+.ae-layer-fx {
+  padding: 0 3px;
+  border-radius: 2px;
+  background: rgba(20, 18, 24, 0.75);
+  color: #f2eefb;
+  font-style: italic;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .ae-layer-bar--adjust { animation: none; }
+  .ae-layer-bar--adjust,
+  .ae-layer-bar--import,
+  .ae-layer-bar--solid { animation: none; }
 }

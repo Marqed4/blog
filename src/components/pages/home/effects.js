@@ -6,7 +6,6 @@
 // (which changes the button order) can never mix up which effect a name means.
 export const TWIXTOR = "Twixtor";
 export const RSMB = "RSMB";
-export const ELEMENT_3D = "Element 3D";
 export const FILM_GRADE = "FilmConvert Nitrate";
 export const GLOW = "Glow";
 export const SHINE = "Shine";
@@ -15,5 +14,6 @@ export const S_CLAMP_CHROMA = "S_ClampChroma";
 export const MOCHA_AE = "Mocha AE";
 export const VR_GLITCH = "VR Digital Glitch";
 
-// The buttons, in the order they show on the homepage
-export const EFFECTS = [TWIXTOR, RSMB, ELEMENT_3D, FILM_GRADE, GLOW, SHINE, TRANSFORM, S_CLAMP_CHROMA, MOCHA_AE, VR_GLITCH];
+// The buttons, in the order they show on the homepage. Element 3D is not one of them any more:
+// it is the effect on the Kaiju Solid layer (File > Import), which brings the big monster.
+export const EFFECTS = [TWIXTOR, RSMB, FILM_GRADE, GLOW, SHINE, TRANSFORM, S_CLAMP_CHROMA, MOCHA_AE, VR_GLITCH];

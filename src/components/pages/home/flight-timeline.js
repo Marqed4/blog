@@ -5,8 +5,11 @@
 // ruler or the clips sends "world:seek", and the camera glides to that spot.
 // Layers stack like an After Effects comp, top to bottom: the pink Camera layer (its keyframes
 // are the stops), one adjustment layer per Effects button that is on (newest on top, and like in
-// After Effects each one changes everything below it), then the flight footage and the audio.
+// After Effects each one changes everything below it), one layer per File > Import that is on (the
+// Kaiju Solid first, filled with the site gradient and carrying Element 3D), then the flight footage
+// and the audio.
 import { useEffect, useRef, useState } from "react";
+import { WORLD_LAYERS, readSettings, writeSettings } from "../../layout/settings.js";
 
 // Seconds as an After Effects timecode, hours:minutes:seconds:frames at 30 frames a second
 const timecode = (s) => {
@@ -22,6 +25,16 @@ const FlightTimeline = ({ song, effects = [], onRemoveEffect }) => {
   const [now, setNow] = useState({ u: 0, seconds: 0 });
   const lane = useRef(null);
   const dragging = useRef(false);
+  // The imported layers (File > Import), kept in step with the settings
+  const [layers, setLayers] = useState(() => readSettings().layers);
+  useEffect(() => {
+    const onChange = (e) => setLayers((e.detail || readSettings()).layers);
+    window.addEventListener("settings:change", onChange);
+    return () => window.removeEventListener("settings:change", onChange);
+  }, []);
+  const removeLayer = (id) => writeSettings({ layers: { ...layers, [id]: false } });
+  // The Kaiju Solid sits on top of the other imports, the rest keep the menu's order
+  const imported = WORLD_LAYERS.filter((l) => layers[l.id]).sort((a, b) => (b.id === "kaiju") - (a.id === "kaiju"));
 
   // Listen to the world, and ask it for the stops (it may have started before this page)
   useEffect(() => {
@@ -101,6 +114,25 @@ const FlightTimeline = ({ song, effects = [], onRemoveEffect }) => {
             </span>
           </div>
         ))}
+        {/* Imported layers: one per File > Import item that is on. The x removes it again. The
+            Kaiju is a Solid (site gradient) with the Element 3D effect on it, like in After Effects. */}
+        {imported.map((l) => {
+          const solid = l.id === "kaiju";
+          const name = solid ? "Kaiju Solid" : l.label;
+          return (
+            <div className={`ae-timeline-track ae-timeline-track--import${solid ? " ae-timeline-track--solid" : ""}`} key={l.id}>
+              <span className="ae-track-name ae-track-name--import" title={solid ? "Solid layer with Element 3D" : `Imported layer: ${name}`}>{name}</span>
+              <span className={`ae-layer-bar ${solid ? "ae-layer-bar--solid" : "ae-layer-bar--import"}`}>
+                <span className="ae-layer-bar-label">
+                  {solid ? <>Solid &middot; <span className="ae-layer-fx">fx</span> Element 3D</> : <>Footage &middot; {name}</>}
+                </span>
+                <button type="button" className="ae-layer-remove" aria-label={`Remove ${name}`} onClick={() => removeLayer(l.id)}>
+                  &times;
+                </button>
+              </span>
+            </div>
+          );
+        })}
         <div className="ae-timeline-track">
           <span className="ae-track-name">FLIGHT PATH</span>
           {/* The scrub lane: one clip per stop, sized by how long the camera spends there */}

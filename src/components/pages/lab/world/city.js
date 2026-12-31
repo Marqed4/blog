@@ -94,9 +94,16 @@ const fragmentShader = `
     win = mix(win, glass ? 0.85 : 0.42, blur);
     win *= step(4.0, vUv.y) * (1.0 - roof);                   // no windows at street level or on roofs
     float lit = step(hash(cell + sd * 517.0), 0.02 + litBoost) * win;
-    // Far away the windows blur into an average; kept low so night towers read as dark walls
-    // with a few lights, not as glowing orange blocks
-    lit = mix(lit, (0.02 + litBoost) * win * 0.18, blur);
+    // Far away single windows are smaller than a pixel, and their plain average turns a tower into
+    // a flat orange wall. So the far view uses a coarser grid instead (each cell 4 by 4 windows):
+    // some cells are lit as one point of light, which still reads as windows from across the
+    // harbor. Only at the very far end does that grid blur into an average too.
+    vec2 g4 = g / 4.0;
+    vec2 f4 = fract(g4);
+    float blur4 = clamp(max(fwidth(g4.x), fwidth(g4.y)) * 1.5, 0.0, 1.0);
+    float spot = step(0.3, f4.x) * step(f4.x, 0.7) * step(0.35, f4.y) * step(f4.y, 0.75);
+    float far = step(hash(floor(g4) + sd * 91.0), 0.02 + litBoost) * mix(spot, 0.16, blur4);
+    lit = mix(lit, far * step(4.0, vUv.y) * (1.0 - roof), blur);
 
     // Light: the sun on the faces turned toward it, plus the sky's fill light (set by the time of
     // day: warm at sunset, dim blue at night), weaker on faces that point down; darker near the street

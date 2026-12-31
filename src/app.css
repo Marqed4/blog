@@ -151,56 +151,22 @@
 html, body {
   overflow-x: hidden;
   overflow-y: auto;
-  /* Firefox: thin bar, light thumb against the dark page track */
-  scrollbar-width: thin;
-  scrollbar-color: #e9e9ee transparent;
   background: linear-gradient(135deg, #10131d 0%, #171a27 52%, #10151d 100%);
   color: var(--ae-text);
 }
 
 
-/* Vista Aero-style scrollbar: thin white pill thumb, glassy highlight, grip dots */
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-  width: 16px;
+/* No visible scrollbars anywhere on the site. Everything still scrolls with the mouse
+   wheel, touch and the keyboard; only the bar itself is hidden. (Chrome and Firefox read
+   scrollbar-width, older Safari needs the ::-webkit-scrollbar rule.) */
+* {
+  scrollbar-width: none !important;
 }
 
-html::-webkit-scrollbar-track,
-body::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.04);
-  border-radius: 8px;
-}
-
-html::-webkit-scrollbar-thumb,
-body::-webkit-scrollbar-thumb {
-  border-radius: 8px;
-  border: 3px solid transparent;
-  background-clip: padding-box;
-  /* Grip texture: three short horizontal lines centered on the thumb, over the glassy gradient */
-  background-image:
-    repeating-linear-gradient(0deg, rgba(90, 92, 108, 0.45) 0 1px, transparent 1px 4px),
-    linear-gradient(180deg, #ffffff 0%, #f1f1f5 45%, #dcdce4 55%, #e9e9ee 100%);
-  background-size: 8px 9px, 100% 100%;
-  background-position: center center, center center;
-  background-repeat: no-repeat, no-repeat;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.9),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.12),
-    0 0 3px rgba(0, 0, 0, 0.25);
-}
-
-html::-webkit-scrollbar-thumb:hover,
-body::-webkit-scrollbar-thumb:hover {
-  background-image:
-    repeating-linear-gradient(0deg, rgba(70, 95, 120, 0.45) 0 1px, transparent 1px 4px),
-    linear-gradient(180deg, #ffffff 0%, #eef6ff 45%, #cfe4fb 55%, #dceefc 100%);
-  background-size: 8px 9px, 100% 100%;
-  background-position: center center, center center;
-  background-repeat: no-repeat, no-repeat;
-}
-
-html::-webkit-scrollbar-button {
+*::-webkit-scrollbar {
   display: none;
+  width: 0;
+  height: 0;
 }
 
 body {

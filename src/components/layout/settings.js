@@ -27,17 +27,21 @@ export const isSmallScreen = () => {
 };
 
 // The parts of the 3D world the visitor can import or remove (File > Import on the home page).
-// The sea monster is not one of them: it is always there (it only shows at night and under water).
-// Phones start with none of them; computers start with the trees and the cars.
+// The Kaiju Solid is an After Effects solid with Element 3D on it: importing it brings the big
+// monster out of the harbor. While it is attacking, the Sea Creature (the small one) stays hidden.
+// Phones start with none of them; computers start with the trees, the cars and the Sea Creature.
+// The Kaiju Solid always starts off: it is a whole attack, so the visitor asks for it.
 export const WORLD_LAYERS = [
   { id: "trees", label: "Trees" },
   { id: "cars", label: "Cars" },
   { id: "people", label: "People" },
   { id: "chelsea", label: "Chelsea district" },
+  { id: "sea", label: "Sea Creature" },
+  { id: "kaiju", label: "Kaiju Solid (Element 3D)" },
 ];
 export const defaultLayers = () => {
   const small = isSmallScreen();
-  return { trees: !small, cars: !small, people: false, chelsea: false };
+  return { trees: !small, cars: !small, people: false, chelsea: false, sea: !small, kaiju: false };
 };
 
 export const DEFAULT_SETTINGS = {

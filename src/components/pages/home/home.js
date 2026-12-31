@@ -9,7 +9,7 @@ import { applyThemeAnimated, loadTheme, resetTheme, saveTheme } from "../../../t
 import { useFloatingBoxesGL } from "./floating-boxes-gl.js";
 import FlightTimeline from "./flight-timeline.js";
 import FileMenu from "./file-menu.js";
-import { EFFECTS as Effects, ELEMENT_3D } from "./effects.js";
+import { EFFECTS as Effects } from "./effects.js";
 
 import Navbar from "../../layout/navbar.js";
 import Footer from "../../layout/footer.jsx";
@@ -310,7 +310,7 @@ const Home = () => {
                   <li key={effect}>
                     <button
                       type="button"
-                      className={effect === ELEMENT_3D ? "ae-effect-toggle ae-effect-toggle--call" : "ae-effect-toggle"}
+                      className="ae-effect-toggle"
                       aria-pressed={activeEffects.has(effect)}
                       onClick={toggleEffect(effect)}
                     >

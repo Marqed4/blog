@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Highlight from "./highlight.js";
 
@@ -42,6 +42,8 @@ const LeetCodeDex = () => {
   const [pageIndex, setPageIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [showCode, setShowCode] = useState(null);
+  const pendingScrollTop = useRef(false);
+  const bookStageRef = useRef(null);
 
   const [problems, setProblems] = useState(null);
 
@@ -63,10 +65,33 @@ const LeetCodeDex = () => {
   const turnTo = (index) => {
     if (index < 0 || index >= chapters.length || index === pageIndex) return;
     setDirection(index > pageIndex ? 1 : -1);
+    // Chapters are very different lengths (3 problems to 76). Without this, staying at
+    // whatever scroll depth the visitor was at before the turn either drops them into the
+    // middle of a chapter they haven't read yet, or - if the new chapter is shorter than
+    // that depth - the browser clamps the scroll down on its own, which reads as a hard
+    // snap to the bottom of the page. Like turning a real page, always show the top of the
+    // new chapter instead (scrollToChapterTop below).
+    pendingScrollTop.current = true;
     setPageIndex(index);
   };
 
   const flip = reduceMotion ? 0 : 1;
+
+  // Scroll so the book's top sits just under the fixed top nav, measuring the nav's real
+  // height instead of a guessed number so this keeps working if the nav's size ever changes.
+  const scrollToChapterTop = useCallback(() => {
+    if (!pendingScrollTop.current) return;
+    const stage = bookStageRef.current;
+    if (!stage) return;
+    const nav = document.querySelector(".ae-top-nav");
+    const navH = nav ? nav.getBoundingClientRect().height + 32 : 90;
+    const targetY = stage.getBoundingClientRect().top + window.scrollY - navH;
+    window.scrollTo({ top: Math.max(0, targetY), behavior: reduceMotion ? "auto" : "smooth" });
+    pendingScrollTop.current = false;
+  }, [reduceMotion]);
+  useLayoutEffect(() => {
+    scrollToChapterTop();
+  }, [pageIndex, scrollToChapterTop]);
 
   return (
     <section
@@ -88,7 +113,7 @@ const LeetCodeDex = () => {
         Every time I deploy this site, a small script scans my solutions folder and tells me which problems I finished since last time.
       </p>
 
-      <div className="ae-book-stage">
+      <div className="ae-book-stage" ref={bookStageRef}>
         <AnimatePresence mode="wait" initial={false}>
           {!isOpen ? (
             <motion.button
@@ -151,7 +176,11 @@ const LeetCodeDex = () => {
               <div className="ae-book-page ae-book-page--right">
                 {chapter ? (
                   <>
-                    <AnimatePresence mode="wait" initial={false}>
+                    <AnimatePresence
+                      mode="wait"
+                      initial={false}
+                      onExitComplete={scrollToChapterTop}
+                    >
                       <motion.div
                         key={chapter.topic}
                         className="ae-book-chapter"
