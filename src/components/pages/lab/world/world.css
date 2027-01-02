@@ -1,7 +1,13 @@
 /* The NYC world canvas: fixed behind every page, never scrolls itself */
 .lab-world {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* The largest viewport height (address bar hidden), so the phone's address bar sliding in and
+     out while scrolling never resizes the canvas. 100vh is the fallback for older browsers. */
+  height: 100vh;
+  height: 100lvh;
   z-index: -1; /* behind the page, which sits above it in the body */
   overflow: hidden;
   pointer-events: none;

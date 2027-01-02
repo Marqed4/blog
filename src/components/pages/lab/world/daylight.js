@@ -8,10 +8,10 @@ import * as THREE from "three";
 // The five looks. sunset is the site's warm sunset: orange at the horizon, dusky violet overhead.
 const LOOKS = {
   night: {
-    top: "#0b1026", mid: "#1b2340", hor: "#2e3650", sun: "#b8c8e8",
-    deep: "#0a1a22", shallow: "#1d3340", fog: "#1d2436",
-    hemiSky: "#6b7ca8", hemiGround: "#0a1418", hemi: 0.5, light: "#8fa6d0", lightPower: 0.35,
-    windows: 0.2, stars: 1, moon: 1, exposure: 0.95,
+    top: "#1c2650", mid: "#38467a", hor: "#5a6890", sun: "#b8c8e8",
+    deep: "#143a46", shallow: "#345a6a", fog: "#3a4566",
+    hemiSky: "#9aa9cf", hemiGround: "#223640", hemi: 1.15, light: "#a8bce0", lightPower: 0.85,
+    windows: 0.2, stars: 1, moon: 1, exposure: 1.3,
   },
   sunrise: {
     top: "#6d7fa8", mid: "#e8b3a0", hor: "#f6d2b8", sun: "#ffc48a",

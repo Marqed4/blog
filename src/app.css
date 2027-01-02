@@ -149,8 +149,9 @@
 /* Page background: WebGL nebula layer behind everything; CSS keeps only the
    base dark gradient as a fallback if the canvas fails to init */
 html, body {
-  overflow-x: hidden;
-  overflow-y: auto;
+  /* clip, not hidden: hidden (with overflow-y auto) makes the body its own scroll box, and iOS
+     then scrolls it badly (no momentum, stuck). clip only cuts off the sideways overflow. */
+  overflow-x: clip;
   background: linear-gradient(135deg, #10131d 0%, #171a27 52%, #10151d 100%);
   color: var(--ae-text);
 }
@@ -192,14 +193,10 @@ pre {
 
 /* Ligatures: common ones on for site text, off where exact characters matter.
    z-index: this element's own transform (the parallax spring in app.js) already makes
-   it a real stacking context; without an explicit z-index it was comparing as 0 against
-   the ASCII intro overlay's z-index:10, so the whole page (navbar included, despite its
-   own z-index:9999) painted BEHIND the intro overlay. Giving this context a higher
-   value than the overlay's keeps the navbar genuinely visible at all times, as asked.
+   it a real stacking context, so it gets an explicit z-index above the world canvas.
 
    Site-wide z-index order (low to high), so the next full-page layer knows where it
-   sits without guessing: World canvas 0 (app.js) < SiteAscii intro 10 (site-ascii.css)
-   < .ae-site 20 (here) < FilmGrain 50 (film-grain.css) < guide/tape panels 9000
+   sits without guessing: World canvas 0 (app.js) < .ae-site 20 (here) < FilmGrain 50 (film-grain.css) < guide/tape panels 9000
    (guide.css, tape.css) < navbar 9999 (navbar.css) < settings popover 10000
    (settings-panel.css). */
 .ae-site {

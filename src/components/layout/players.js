@@ -39,21 +39,40 @@ const youtube = async (url, host, on) => {
   const id = youtubeId(url);
   let ready;
   const whenReady = new Promise((resolve) => { ready = resolve; });
+  // Some videos (often official music-label uploads) are not allowed to play inside another
+  // site at all. YouTube shows its own "Watch on YouTube" card and, unhelpfully, reports
+  // nothing: no onError, and the state stays -1 (unstarted) forever, even after playVideo().
+  // Without this watchdog the tape sits on a song that can never play and never skips on.
+  // A real start (playing, paused or buffering) cancels it.
+  const UNSTARTED = -1;
+  let watchdog = 0;
+  const stopWatchdog = () => { clearTimeout(watchdog); watchdog = 0; };
+  const startWatchdog = () => {
+    stopWatchdog();
+    watchdog = setTimeout(() => {
+      let state = UNSTARTED;
+      try { state = player.getPlayerState(); } catch { /* player already gone */ }
+      if (state === UNSTARTED) on.error();
+    }, 4000);
+  };
   const player = new YT.Player(mount, {
     width: "100%", height: "100%", videoId: id,
     // No control bar, keyboard keys or fullscreen button inside the card. The tape's own keys do it.
     playerVars: { autoplay: on.auto ? 1 : 0, playsinline: 1, rel: 0, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3 },
     events: {
-      onReady: ready,
+      onReady: () => { ready(); startWatchdog(); },
       // The browser often blocks autoplay-with-sound on a freshly created iframe, even
       // right after a real click, because the click happened on the parent page and the
       // player itself only exists once an async script/API load finishes, by which point
       // the browser no longer counts it as "from" that click. This is a distinct signal
       // from a real pause, so tape.js can show a clear "tap play" hint instead of the
-      // song silently looking like it never changed.
-      onAutoplayBlocked: () => on.blocked(),
-      onError: () => on.error(),
+      // song silently looking like it never changed. It also means the video is simply
+      // waiting for a tap, which is a legitimate state, so the unplayable watchdog stands
+      // down here and starts again on that tap (see play below).
+      onAutoplayBlocked: () => { stopWatchdog(); on.blocked(); },
+      onError: () => { stopWatchdog(); on.error(); },
       onStateChange: (e) => {
+        if (e.data !== UNSTARTED) stopWatchdog();
         if (e.data === 1) {
           on.play({ title: player.getVideoData().title, art: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` });
         } else if (e.data === 2) on.pause();
@@ -64,10 +83,14 @@ const youtube = async (url, host, on) => {
   });
   // The player has no destroy before it is ready, so then we just empty the card
   return {
-    play: () => whenReady.then(() => player.playVideo()),
-    pause: () => whenReady.then(() => player.pauseVideo()),
+    // A tap on Play is also a fresh chance for the video to start, so the watchdog runs again
+    play: () => whenReady.then(() => { startWatchdog(); player.playVideo(); }),
+    pause: () => whenReady.then(() => { stopWatchdog(); player.pauseVideo(); }),
     setVolume: (v) => whenReady.then(() => player.setVolume(v)),
-    destroy: () => (player.destroy ? player.destroy() : host.replaceChildren()),
+    destroy: () => {
+      stopWatchdog();
+      return player.destroy ? player.destroy() : host.replaceChildren();
+    },
   };
 };
 

@@ -56,6 +56,22 @@ const FlightTimeline = ({ song, effects = [], onRemoveEffect }) => {
     setNow((n) => ({ ...n, u }));
     window.dispatchEvent(new CustomEvent("world:seek", { detail: { u } }));
   };
+  // Scrubbing works anywhere in the timeline body, over every layer row, the way the playhead
+  // line looks like it should. Two things are left alone: clicks on a real control (the x that
+  // removes a layer), and the layer-name column on the left, which is not part of the time area.
+  const scrubTarget = (e) => {
+    if (e.target.closest("button")) return false;
+    const r = lane.current?.getBoundingClientRect();
+    return !!r && e.clientX >= r.left;
+  };
+  const onBodyDown = (e) => {
+    if (!scrubTarget(e)) return;
+    dragging.current = true;
+    // Touch keeps its normal behaviour so the page can still be scrolled with a finger on
+    // the timeline; a tap still seeks, it just does not start a drag.
+    if (e.pointerType !== "touch") e.currentTarget.setPointerCapture(e.pointerId);
+    seekAt(e.clientX);
+  };
   const onDown = (e) => {
     dragging.current = true;
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -86,7 +102,14 @@ const FlightTimeline = ({ song, effects = [], onRemoveEffect }) => {
         <strong>Timeline</strong>
         <span>NYC_FLIGHT&nbsp; | &nbsp;{timecode(now.seconds)}{current ? ` | ${current.name}` : ""}</span>
       </div>
-      <div className="ae-timeline-body" style={{ "--u": now.u }}>
+      <div
+        className="ae-timeline-body"
+        style={{ "--u": now.u }}
+        onPointerDown={onBodyDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onUp}
+      >
         <div className="ae-timeline-ruler" aria-hidden="true">
           {ticks.map((t, i) => <span key={i}>{t}</span>)}
         </div>

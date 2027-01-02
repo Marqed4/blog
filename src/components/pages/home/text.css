@@ -1210,13 +1210,10 @@ body.has-home-video .home-intro-card { opacity: 0; }
   border-radius: 3px;
 }
 
-/* Bigger hit area: an invisible strip the same height as the playhead needle (22px above the
-   lane, 32px below), so anywhere along the needle's height scrubs. Clicks on it count as lane clicks. */
-.ae-flight-lane::before {
-  content: "";
-  position: absolute;
-  inset: -22px 0 -32px;
-}
+/* No hit strip here any more. It used to reach 22px above and 32px below the lane to widen the
+   scrub area, which both fell short (the rows higher up stayed dead) and reached too far (it
+   covered the x button on the row above). The whole timeline body scrubs now, see
+   flight-timeline.js, so the lane only needs its own box. */
 
 .ae-flight-lane:focus-visible {
   outline: 2px solid var(--scene-sun, #a8844a);
@@ -1252,6 +1249,13 @@ body.has-home-video .home-intro-card { opacity: 0; }
 .ae-timeline-body {
   --name-w: 124px; /* width of the layer-name column, matches the track grid */
   position: relative;
+  /* The scrub cursor over the whole time area, since clicking any row moves the playhead */
+  cursor: ew-resize;
+}
+
+/* The layer-name column is not part of the time area, so it keeps the normal cursor */
+.ae-track-name {
+  cursor: default;
 }
 
 .ae-playhead {
@@ -1388,6 +1392,15 @@ body.has-home-video .home-intro-card { opacity: 0; }
     padding: 12px;
   }
 
+  /* Contact form is the page's one real CTA on phones: worth the full 44px target */
+  .ae-contact-form input {
+    min-height: 44px;
+  }
+
+  .ae-send-button {
+    min-height: 44px;
+  }
+
   /* Phones keep only the File menu, so the world's layers can still be imported */
   .ae-workspace-menubar-rest {
     display: none;
@@ -1397,6 +1410,7 @@ body.has-home-video .home-intro-card { opacity: 0; }
     overflow: hidden;
     padding: 0 5px;
     font-size: 0.55rem;
+    min-height: 44px;
   }
 
   .ae-panel-tabs span {
@@ -1407,6 +1421,7 @@ body.has-home-video .home-intro-card { opacity: 0; }
   .ae-panel-tab {
     padding: 0 7px;
     white-space: nowrap;
+    min-height: 44px;
   }
 
   .home-content {

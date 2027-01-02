@@ -1,12 +1,18 @@
 // Resume page (route /Resume): a download button and the PDF shown in an iframe.
-import { useEffect } from "react";
+// Phones show a picture of the resume instead: their browsers draw a PDF in an iframe as one
+// tiny page in a big empty box. Tapping the picture opens the real PDF.
+import { useEffect, useState } from "react";
 import Footer from "../layout/footer.jsx";
 import Navbar from "../layout/navbar.js";
+import { isSmallScreen } from "../layout/settings.js";
 
 // PUBLIC_URL keeps the path right if the site is hosted in a subfolder
 const RESUME_URL = `${process.env.PUBLIC_URL}/documents/zacheryfrancis-resume-12-22-2026.pdf`;
+// The same page as a picture (made from the PDF), for phones
+const RESUME_IMAGE = `${process.env.PUBLIC_URL}/documents/zacheryfrancis-resume-12-22-2026.png`;
 
 const Resume = () => {
+  const [small] = useState(isSmallScreen);
   // Sets the browser tab title when the page loads
   useEffect(() => {
     document.title = "Zachery Francis - Resume";
@@ -21,11 +27,17 @@ const Resume = () => {
         Download .pdf
       </a>
 
-      <iframe
-        className="resume-pdf-viewer"
-        src={`${RESUME_URL}#toolbar=0&navpanes=0&view=FitH`}
-        title="Zachery Francis Resume"
-      />
+      {small ? (
+        <a className="resume-image-link" href={RESUME_URL}>
+          <img className="resume-image" src={RESUME_IMAGE} alt="Zachery Francis resume (tap to open the PDF)" />
+        </a>
+      ) : (
+        <iframe
+          className="resume-pdf-viewer"
+          src={`${RESUME_URL}#toolbar=0&navpanes=0&view=FitH`}
+          title="Zachery Francis Resume"
+        />
+      )}
       <Footer />
     </div>
   );

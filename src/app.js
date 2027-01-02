@@ -4,7 +4,7 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import './components/pages/missing.css';
 import NotFound from "./components/pages/missing.jsx";
-import { prefersReducedMotion as getPrefersReducedMotion } from "./components/layout/settings.js";
+import { isSmallScreen, prefersReducedMotion as getPrefersReducedMotion } from "./components/layout/settings.js";
 
 import './app.css';
 
@@ -84,9 +84,7 @@ import { useMusic } from "./components/layout/tapevisible.js";
 // <---- Animated background (replaced by the NYC World, site-wide, see below) ---->
 import World from "./components/pages/lab/world.js";
 import FilmGrain from "./components/layout/film-grain.js";
-import SiteAscii from "./components/layout/site-ascii.js";
 import { startArtView } from "./components/layout/art-view.js";
-import "./components/layout/site-ascii.css";
 
 
 
@@ -147,7 +145,9 @@ const App = () => {
   // Tracks the mouse across the whole window and feeds it to the springs
   useEffect(() => {
     const handleMouseMove = (e) => {
-      if (prefersReducedMotion) {
+      // No parallax on phones and narrow windows: the 50px shift pushed the After Effects
+      // workspace off the left edge of the screen, and a phone's tap also counts as a mouse move
+      if (prefersReducedMotion || isSmallScreen()) {
         rawX.set(0);
         rawY.set(0);
         return;
@@ -165,7 +165,6 @@ const App = () => {
     <>
       <ScrollToTop />
       <World />
-      <SiteAscii />
       <FilmGrain />
       <motion.div className="ae-site" style={{ x: contentX, y: contentY }}>
         <Routes>

@@ -113,14 +113,14 @@ const Tape = () => {
   // The play key: the first press loads the scripts, after that it pauses and resumes
   const press = () => {
     clearPreview();
-    if (status === "idle" || status === "error") shuffle();
+    if (status === "idle" || status === "error") shuffle(true);
     else if (status === "playing") player.current.pause();
     else if (status === "paused") player.current.play();
   };
   // The deck's own keys: play starts or resumes, pause pauses. A key that is already down does nothing.
   const playKey = () => {
     clearPreview();
-    if (status === "idle" || status === "error") shuffle();
+    if (status === "idle" || status === "error") shuffle(true);
     else if (status === "paused") player.current.play();
   };
   const pauseKey = () => { if (status === "playing") player.current.pause(); };
@@ -154,8 +154,12 @@ const Tape = () => {
   const flag = today.getMonth() === 11 ? "firstInDecember" : today.getMonth() === 9 && today.getDate() === 10 ? "firstOnOctober10" : "";
   const special = flag ? list.findIndex((track) => track[flag]) : -1;
   const firstPick = special !== -1 ? special : 0;
-  const shuffle = () => {
-    const pick = status === "idle" ? firstPick : randomOther(index);
+  // first is true only for the Play key's first press (it plays the song on the label). The
+  // Shuffle key always changes song: before anything has played, "the current one" is the song on
+  // the label, so it picks a different one (it used to replay the label's song, so the first
+  // shuffle after the tape appeared seemed to do nothing)
+  const shuffle = (first = false) => {
+    const pick = first && status === "idle" ? firstPick : randomOther(status === "idle" ? firstPick : index);
     start(pick);
     clearTimeout(spinTimer.current);
     let step = 0;

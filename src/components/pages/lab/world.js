@@ -27,7 +27,6 @@ import { lightAt, makeLight, hourNow, DAY_HOUR, NIGHT_HOUR } from "./world/dayli
 import { subscribeNow } from "../../layout/nowplaying.js";
 // The visitor's choices from the settings cog (one shared reader, so the defaults live in one place)
 import { readSettings, isSmallScreen } from "../../layout/settings.js";
-import { setWorldCanvas, worldFrameDrawn } from "../../layout/world-canvas.js";
 // The Effects button names, from the one shared list the homepage buttons use
 import { TWIXTOR, RSMB, FILM_GRADE, GLOW, SHINE, TRANSFORM, S_CLAMP_CHROMA, MOCHA_AE, VR_GLITCH } from "../home/effects.js";
 import "./world/world.css";
@@ -67,7 +66,6 @@ const KAIJU_BLEND_S = 5;
 // The lighthouse, on a rock in the Upper Bay
 const LIGHTHOUSE_AT = [1750, 0, 751];
 // The still intro gives way to the live world on the first scroll, or after this long
-const REVEAL_MS = 5000; // the ASCII intro (site-ascii.js) also leaves after 5 s
 
 
 const World = () => {
@@ -83,8 +81,6 @@ const World = () => {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     el.appendChild(renderer.domElement);
-    // Let the ASCII intro find this canvas (layout/world-canvas.js)
-    setWorldCanvas(renderer.domElement);
 
     // Quality step: 0 full, 1 lighter, 2 lightest. Phones start one step down.
     const START_QUALITY = isSmallScreen() ? 1 : 0;
@@ -325,21 +321,7 @@ const World = () => {
     const raycaster = new THREE.Raycaster();
     const onMove = (e) => mouse.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
     window.addEventListener("pointermove", onMove);
-    // Click open water: a big fish leaps there. Clicks on the page's own buttons, links, text and
-    // panels belong to them, so only clicks that land on bare background count.
-    const waterPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-    const hit = new THREE.Vector3();
-    const onClick = (e) => {
-      if (calm || e.target.closest("a, button, input, textarea, select, label, nav, footer, p, h1, h2, h3, h4, h5, h6, li, img, video, iframe, canvas, pre, code, [role='button'], .ae-tape")) return;
-      // Ignore clicks on text the visitor might be selecting
-      if (window.getSelection && String(window.getSelection()).length) return;
-      raycaster.setFromCamera(new THREE.Vector2((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1), camera);
-      if (!raycaster.ray.intersectPlane(waterPlane, hit) || hit.distanceTo(camera.position) > 3500) return;
-      // No fish on land: skip clicks that land on the ground of the boroughs or the islands
-      if (city.land && raycaster.intersectObject(city.land, false).length) return;
-      life.fishJump(hit.x, hit.z);
-    };
-    window.addEventListener("click", onClick);
+    // The background is scenery only: clicking or tapping it does nothing (owner's call)
 
     // Settings panel changes apply right away
     const onSettings = (e) => {
@@ -382,17 +364,6 @@ const World = () => {
       computeFxTargets();
     };
     window.addEventListener("scene:fx", onFx);
-
-    // The still intro (the ASCII ocean) gives way to the live world
-    let revealed = false;
-    const reveal = () => {
-      if (revealed) return;
-      revealed = true;
-      window.dispatchEvent(new CustomEvent("world:reveal"));
-    };
-    const onFirstScroll = () => { if (window.scrollY > 4) reveal(); };
-    window.addEventListener("scroll", onFirstScroll, { passive: true });
-    const revealTimer = setTimeout(reveal, REVEAL_MS);
 
     // Quality steps for slow machines: every 2 seconds, if the average frame rate was under
     // 40 fps, draw fewer pixels (100%, then 75%, then 50% of the screen's resolution) and lighten the
@@ -698,8 +669,6 @@ const World = () => {
       if (fxCurrent.mocha > 0.01) drawWireframes(fxCurrent.mocha);
       renderer.setRenderTarget(null);
       renderer.render(post.scene, post.camera);
-      // Hand the finished frame to the ASCII intro while it is still on the canvas
-      worldFrameDrawn();
       if (!ready) { ready = true; readyAt = now; window.dispatchEvent(new CustomEvent("world:ready")); }
       if (stillAfterFrame) still = true;
     };
@@ -735,15 +704,12 @@ const World = () => {
       watch.disconnect();
       cancelAnimationFrame(sizeFrame);
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("scroll", onFirstScroll);
       window.removeEventListener("settings:change", onSettings);
       wireMat.dispose();
       unsubNow();
       window.removeEventListener("world:tour-request", sendTourInfo);
       window.removeEventListener("world:seek", onSeek);
       window.removeEventListener("scene:fx", onFx);
-      window.removeEventListener("click", onClick);
-      clearTimeout(revealTimer);
       [scene, post.scene].forEach((sc) => sc.traverse((o) => {
         if (o.geometry) o.geometry.dispose();
         if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); }
@@ -751,7 +717,6 @@ const World = () => {
       post.target.dispose();
       renderer.dispose();
       renderer.domElement.remove();
-      setWorldCanvas(null);
     };
   }, []);
 

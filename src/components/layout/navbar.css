@@ -111,7 +111,9 @@ body {
   }
 }
 
-/* Phone: hide the link row, show the hamburger and its dropdown */
+/* Phone: hide the link row, show the hamburger and its dropdown.
+   Also: bump every nav button up to a proper touch target (44px, the accessible
+   minimum) now that the link row is gone and there's room to spare. */
 @media (max-width: 700px) {
   .ae-top-nav {
     top: 10px;
@@ -122,6 +124,7 @@ body {
     width: 100%;
     min-height: 50px;
     padding: 6px 9px;
+    --ae-nav-btn-h: 44px;
   }
 
   .ae-nav-toolbar {
@@ -134,6 +137,7 @@ body {
 
   .ae-site .ae-button.ae-menu-toggle {
     display: inline-flex;
+    font-size: 1.15rem;
   }
 
   .ae-mobile-menu {
@@ -153,7 +157,7 @@ body {
   .ae-mobile-menu .ae-button {
     justify-content: flex-start;
     width: 100%;
-    min-height: 36px;
+    min-height: 44px;
     padding: 8px 10px;
   }
 }

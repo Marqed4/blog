@@ -180,6 +180,23 @@ body { padding-bottom: var(--tape-clear, 0); }
 .ae-tape-play { left: 84.1%; }
 .ae-tape-editor:disabled { cursor: default; }
 
+/* Phone: the real buttons stay exactly where the drawing needs them, but each gets an
+   invisible ::before that pads its tappable area out toward 44px (the accessible minimum)
+   without changing how big the button looks over the cassette art. The buttons are already
+   position: absolute (above), which is enough to contain an absolutely-positioned ::before
+   too, so their own left/top/width/height percentages are untouched here. */
+@media (max-width: 700px) {
+  .ae-tape-shuffle::before,
+  .ae-tape-list-key::before,
+  .ae-tape-editor::before,
+  .ae-tape-pause::before,
+  .ae-tape-play::before {
+    content: "";
+    position: absolute;
+    inset: -10px;
+  }
+}
+
 /* A clear nudge when the browser silently blocked autoplay on a freshly picked song:
    pulses the real Play key so the next tap (a genuine click, always allowed) actually
    starts it. Not just text, since the title line can be easy to miss. */
